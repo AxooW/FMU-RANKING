@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMU Club Trophy Ranking</title>
+<style>
+:root{--bg:#eef1f5;--ink:#14213d;--mute:#5b6577;--line:#d3d9e3;--row:#fff;--c0:#d64545;--c1:#3b6fd4;--c2:#c99a00;--c3:#2f8f52;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-family:system-ui,sans-serif;font-size:.9rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.92rem}
+th{text-align:left;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);background:var(--row);vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;color:var(--mute)}
+td.tot{font:700 1.5rem Georgia,serif;text-align:right}
+img.logo{width:36px;height:36px;object-fit:contain;display:block}
+img.t{width:22px;height:22px;object-fit:contain;vertical-align:middle}
+a{color:inherit;font-weight:600}
+.chip{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:99px;border:1.5px solid;white-space:nowrap}
+.k0{color:var(--c0)}.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
+.flag{font-size:1.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>FMU Club Trophy Ranking</h1>
+<p class="sub" id="sub">Chargement…</p>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th></th><th></th><th>Club</th><th>Trophées</th><th>Dernier trophée</th><th>Total</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</main>
+<script>
+const BASE = "https://footballmanagementultra.com";
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const flag = cc => /^[a-z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt())) : cc.toUpperCase();
+fetch("clubs.json?t=" + Date.now()).then(r => r.json()).then(({ updated, clubs }) => {
+  document.getElementById("sub").textContent = clubs.length + " clubs · mis à jour le " + new Date(updated).toLocaleString("fr-FR");
+  const tbody = document.getElementById("rows");
+  for (const c of clubs) {
+    const logo = el("img", { className: "logo", loading: "lazy", alt: "",
+      src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") });
+    logo.onerror = () => logo.remove();
+    const trophies = el("td", {}, ...c.trophies.map(t => el("span", { className: "chip k" + t.tier }, `${t.name} (${t.count})`)));
+    const timg = el("img", { className: "t", alt: "", src: `${BASE}/pics/trophies/${c.last.img}.png` });
+    timg.onerror = () => timg.remove();
+    tbody.append(el("tr", {},
+      el("td", { className: "n" }, String(c.rank)),
+      el("td", {}, logo),
+      el("td", { className: "flag", title: c.country }, flag(c.country)),
+      el("td", {}, el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name)),
+      trophies,
+      el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
+      el("td", { className: "tot" }, String(c.total))));
+  }
+}).catch(() => { document.getElementById("sub").textContent = "Impossible de charger clubs.json."; });
+</script>
+</body>
+</html>
