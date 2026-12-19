@@ -1,6 +1,840 @@
-,LAST UPDATE : 19/12/2026 - 10h35 -                                                                              Update Club Value Ranking,
-SAISON 178,"Welcome to the new clubs entering in the trophy ranking : CroatiaHrco (Montenegro), Sovki (Ukraine), Manchester City (United Arab Emirates), GELİBOLU RUMELİ SK (Lebanon), Pink Panter Keriauwan Football (Malaysia), × •TRUJILLANOS FC• × (Venezuela), Master X (Egypt), Arroz e Feijão (Brasil), ReaL CF (Azerbaijan), HoLic (Turkey)",10
-SAISON 178,No clubs have been removed from the trophy ranking,0
-SAISON 177,"Welcome to the new clubs entering in the trophy ranking : METALIK PERNIK (Bulgaria), Ghanzi I.K (Botswana), FENERBAHÇE (Bolivia), cxorowyu f.c (West Indies), Aloja I.F (Latvia), TRUVA SPOR (Jamaica), JALS.GEORGIA (Cuba), UNION AIT BAAMRAN (Morocco), Ballarat City (Australia), F.C.Toulouse (Panama), ASD VALLE MARTELLA (Italy), RULLZ CLUJ (Romania) ",12
-SAISON 177,Congratulations to Greece → The World Champion on FMU S177,
-SAISON 177,"Clubs removed from the club trophy ranking due to inactivity or ban : Real Илинден (Macedonia), 皇家圣鲁迅公园巡游者 (China), RADOMIAK RADOM (Poland), ♛ K.P.T 2018 ♛ (Albania), Neilston Star F.C. (Scotland), DEFENSIVE DWARFS FC (Armenia), *** SININEN SALAMA *** (Finland), Fc Groeibriljantjes (Netherlands)",8
+1,,Atlantas Klaipėda,https://footballmanagementultra.com/club/21563/,,UETA Cup (2) | A Lyga (152) | Lietuvos Taure. (125),,A Lyga S178,279
+2,,ＤＥＭＯ ＦＣ,https://footballmanagementultra.com/club/4186226/,,WI Premier League (119) | National Cup (108),,WI Premier League S169,227
+3,,Superiors,https://footballmanagementultra.com/club/11123660/,,FITA RoW League (1) | FITA RoW Cup (8) | Saudi Pro League (107) | Saudi Crown Prince Cup (101),,Saudi Pro League S178,217
+4,,Penbrynian Chickens,https://footballmanagementultra.com/club/2839688/,,Welsh Premier League (105) | Welsh Cup (98),,Welsh Premier League S178,203
+5,,Torpedo Lind,https://footballmanagementultra.com/club/4055842,,UETA Champions Cup (4) | UETA Cup (5) | ÖF-Bundesliga (106) | Pokal von Österreich (84),,ÖF-Bundesliga S164,199
+6,,F.C. Duckburg,https://footballmanagementultra.com/club/13104112/,,FITA RoW Cup (1) | OFC Premier League (102) | National Cup (89),,OFC Premier League S178,192
+7,,St Hungaro,https://footballmanagementultra.com/club/12068844/,,FATA Liberty League (4) | Campeonato Uruguayo (87) | Copa Uruguay (76),,Campeonato Uruguayo S178,167
+8,,BlackStarAccra,https://footballmanagementultra.com/club/15521960/,,FITA RoW League (4) | FITA RoW Cup (4) | Premier League (88) | GFA Cup (60),,Premier League S178,156
+9,,Black Sheep FC,https://footballmanagementultra.com/club/3367607/,,Effodeildin (82) | Pokalturneringen (74),,Pokalturneringen S160,156
+10,,FC ST Pauli 1910,https://footballmanagementultra.com/club/5920650,,UETA Champions Cup (9) | Superligaen (76) | Pokalturneringen (69),,Pokalturneringen S178,154
+11,,CLUB,https://footballmanagementultra.com/club/13669512/,,FITA RoW Cup (2) | Premier League (79) | NFA Cup (71),,Premier League S178,152
+12,,SL BENFICA,https://footballmanagementultra.com/club/17724676/,,TT Pro League (79) | TT Cup (72),,TT Pro League S178,151
+13,,S.S.Panthers,https://footballmanagementultra.com/club/6240905,,Scottish Premier League (81) | The Scottish Cup (66),,Scottish Premier League S178,147
+14,,TonnatakFC,https://footballmanagementultra.com/club/7520613/,,Úrvalsdeild Karla (74) | Cup of Iceland (73),,Úrvalsdeild Karla S178,147
+15,,Elαsmθραlρus F.C. ™,https://footballmanagementultra.com/club/11778573/,,FATA Liberty League (10) | FATA Copa Americana (4) | Descentralizado (71) | Copa Peru (52),,Descentralizado S178,137
+16,,TÜRKiYEM SPOR,https://footballmanagementultra.com/club/16007667,,Premyer Liqa (68) | Azerbaijan Cup (62),,Azerbaijan Cup S178,130
+17,,Racing Club,https://footballmanagementultra.com/club/6921832/,,1. Liga (74) | Pohár CMFS (54),,Pohár CMFS S177,128
+18,,THE STEPPE ™,https://footballmanagementultra.com/club/19588427/,,UETA Champions Cup (1) | UETA Cup (1) | Premier League (62) | Cup of Kazakhstan (58),,Premier League S175,122
+19,,FC Levski Zlolonia,https://footballmanagementultra.com/club/12375231/,,Liga Panameña de Fútbol (64) | National Cup (55),,Liga Panameña de Fútbol S154,119
+20,,Vitesse,https://footballmanagementultra.com/club/17904877/,,UETA Champions Cup (2) | UETA Cup (5) | Eredivisie (63) | Nederlandse Beker (45),,Eredivisie S174,115
+21,,Genesis FC,https://footballmanagementultra.com/club/380155/,,FATA Liberty League (2) | FATA Copa Americana (2) | Puerto Rico Soccer League (55) | National Cup (53),,Puerto Rico Soccer League S178,112
+22,,Tsifoutis F.C.,https://footballmanagementultra.com/club/62212,,UETA Champions Cup (2) | Cypriot 1. Division (56) | Kýpello Kýprou (54),,Cypriot 1. Division S104,112
+23,,Russeignies,https://footballmanagementultra.com/club/18028869,,UETA Cup (5) | Pro League (53) | Beker / La Coupe (52),,Pro League S178,110
+24,,L.V. ⭐ Milan ⭐ ™,https://footballmanagementultra.com/club/2847636,,Premijer liga (51) | Kup BiH (54),,Kup BiH S178,105
+25,,1919,https://footballmanagementultra.com/club/10524634/,,UETA Cup (1) | Eliteserien (52) | Norgesmesterskapet (51),,Eliteserien S178,104
+26,,FC_ARIS_SALONIKA_GREECE,https://footballmanagementultra.com/club/5605288/,,Liga Nacional (57) | National Cup (45),,Liga Nacional S175,102
+27,,A.C. Milan,https://footballmanagementultra.com/club/20916999/,,FITA RoW League (1) | FITA RoW Cup (1) | Dawri Al-Nokhba (58) | National Cup (41),,Dawri Al-Nokhba S178,101
+28,,Maystro United,https://footballmanagementultra.com/club/4041142/,,Premier League (55) | Al-Amir Cup (46),,Premier League S166,101
+29,,CLUB ATLÉTICO PANTOJA,https://footballmanagementultra.com/club/19748022/,,Liga Mayor (50) | National Cup (48),,Liga Mayor S174,98
+30,,Dracs Mi Rancho SC,https://footballmanagementultra.com/club/12026187/,,LFPB (54) | National Cup (43),,LFPB S178,97
+31,,MAURIENNE 73,https://footballmanagementultra.com/club/16510007/,,Qatar Stars League (46) | Amir Cup (51),,Qatar Stars League S168,97
+32,,***Oslo Galacticos***,https://footballmanagementultra.com/club/10048433/,,Eliteserien (52) | Norgesmesterskapet (45),,Eliteserien S167,97
+33,,BHV 1973,https://footballmanagementultra.com/club/10552741,,UETA Champions Cup (1) | UETA Cup (2) | Bundesliga (51) | DFB-Pokal (42),,Bundesliga S173,96
+34,,F.C. Athl. Kilkís,https://footballmanagementultra.com/club/1391298/,,UETA Champions Cup (9) | UETA Cup (2) | Α Εθνικη (46) | Hellas Cup (38),,Hellas Cup S171,95
+35,,Devil's kingdom20,https://footballmanagementultra.com/club/16842661/,,FITA RoW League (1) | Première division (46) | Coupe d'Algérie (46),,Coupe d'Algérie S170,93
+36,,Big Gun FC,https://footballmanagementultra.com/club/78152/,,Thai Premier League (49) | Queen's Cup (42),,Queen's Cup S177,91
+37,,Inter Milan,https://footballmanagementultra.com/club/17692367/,,FATA Copa Americana (6) | Serie A (44) | Campeonato Ecuatoriano (40),,Serie A S178,90
+38,,BubuTeam,https://footballmanagementultra.com/club/23676610,,Meistriliiga (46) | Eesti Karikas (42),,Eesti Karikas S178,88
+39,,Nacka FF,https://footballmanagementultra.com/club/14763018/,,UETA Cup (2) | Allsvenskan (48) | Svenska Cupen (38),,Svenska Cupen S169,88
+40,,Bad Company,https://footballmanagementultra.com/club/565789/,,Bahraini Premier League (48) | King's Cup (39),,King's Cup S160,87
+41,,Thessalonica Byzantium,https://footballmanagementultra.com/club/10423883/,,FATA Liberty League (3) | FATA Copa Americana (8) | Primera División (40) | Copa Argentina (35),,Copa Argentina S174,86
+42,,F.C Ntamaria Lamias,https://footballmanagementultra.com/club/17987715,,Meistriliiga (40) | Eesti Karikas (41),,Meistriliiga S178,81
+43,,AMTA[BARCA] RETURNS™,https://footballmanagementultra.com/club/25898889/,,FITA RoW Cup (3) | I-League (41) | Cup of India (35),,I-League S178,79
+44,,HARB-IS SPOR,https://footballmanagementultra.com/club/19398592/,,S-League (39) | Cup of Singapore (40),,Cup of Singapore S177,79
+45,,Amateur,https://footballmanagementultra.com/club/11130419/,,Premyer Liha (46) | Ukraina Cup (30),,Premyer Liha S153,76
+46,,FIGLI DEL VESUVIO FC,https://footballmanagementultra.com/club/16369127/,,Premier League (39) | National Cup (34),,Premier League S178,73
+47,,AlkoGórka Łazy,https://footballmanagementultra.com/club/11610448/,,UETA Champions Cup (1) | Ekstraklasa (40) | Puchar Polski (30),,Ekstraklasa S178,71
+48,,ÇANAKKALE SPOR FK,https://footballmanagementultra.com/club/20967789/,,Libyan Premier League (35) | National Cup (35),,Libyan Premier League S178,70
+49,,fc sapapa werewolves,https://footballmanagementultra.com/club/21760864/,,Oman Mobile League (37) | Sultan Qaboos Cup (33),,Sultan Qaboos Cup S172,70
+50,,Three Star Club,https://footballmanagementultra.com/club/16261953/,,A-Division League (36) | National Cup (34),,A-Division League S168,70
+51,,F.C. King's Landing,https://footballmanagementultra.com/club/7939909/,,FATA Copa Americana (1) | Primera División (37) | Copa Venezuela (32),,Copa Venezuela S111,70
+52,,ORDER OF MALTA,https://footballmanagementultra.com/club/25228295/,,UETA Champions Cup (4) | UETA Cup (3) | Premier League (31) | Tazza Ta' Malta (31),,Premier League S173,69
+53,,Soná U.C,https://footballmanagementultra.com/club/1184136/,,Liga Panameña de Fútbol (39) | National Cup (30),,Liga Panameña de Fútbol S173,69
+54,,Mookane Vultures,https://footballmanagementultra.com/club/568413/,,Premier League (34) | FA Challenge Cup (35),,Premier League S147,69
+55,,ГазМяс,https://footballmanagementultra.com/club/15956613/,,РФПЛ (37) | Cup of Russia (31),,РФПЛ S178,68
+56,,Electrico Futebol Clube,https://footballmanagementultra.com/club/14215360/,,UETA Cup (4) | Primeira Liga (34) | Taça de Portugal (30),,Taça de Portugal S178,68
+57,,I looove FMU,https://footballmanagementultra.com/club/15121005/,,National Football League (31) | Battle of the Giants (37),,National Football League S175,68
+58,,Mika AC,https://footballmanagementultra.com/club/14537339/,,MTN Elite One (36) | National Cup (31),,MTN Elite One S177,67
+59,,f..k fmu,https://footballmanagementultra.com/club/21737217,,Cypriot 1. Division (35) | Kýpello Kýprou (32),,Kýpello Kýprou S165,67
+60,,Disney Land FWC,https://footballmanagementultra.com/club/12091037/,,UETA Champions Cup (1) | UETA Cup (5) | უმაღლესი ლიგა (31) | Georgian Cup (28),,უმაღლესი ლიგა S178,65
+61,,OUTCAST,https://footballmanagementultra.com/club/24550306/,,Premier League (36) | Cup of Afghanistan (29),,Premier League S178,65
+62,,Nottingham Forrest Gumb,https://footballmanagementultra.com/club/12560513/,,Premier League (27) | Cup of Afghanistan (38),,Cup of Afghanistan S153,65
+63,,Deportivo Takuruty,https://footballmanagementultra.com/club/19933147/,,FATA Copa Americana (2) | División de Honor (36) | Copa Defensores del Chaco (26),,División de Honor S172,64
+64,,AJAX HOCHIMINH CITY,https://footballmanagementultra.com/club/13183084/,,FITA RoW Cup (2) | V-League (26) | Cúp Quốc Gia Việt Nam (36),,Cúp Quốc Gia Việt Nam S164,64
+65,,Dream Killers,https://footballmanagementultra.com/club/3825976/,,Прва Лига (39) | Cup of Macedonia (25),,Прва Лига S113,64
+66,,El Greco,https://footballmanagementultra.com/club/14800/,,UETA Cup (4) | Α Εθνικη (30) | Hellas Cup (29),,Α Εθνικη S176,63
+67,,NK ŠMARTNO 1928,https://footballmanagementultra.com/club/5729860/,,SNL (32) | Pokal Hervis (29),,SNL S177,61
+68,,MARCO JUVE FC,https://footballmanagementultra.com/club/19183902/,,Liga Nacional de Fútbol de Guatemala (31) | National Cup (30),,National Cup S172,61
+69,,UE Rubí,https://footballmanagementultra.com/club/10349485,,UETA Champions Cup (1) | UETA Cup (2) | Primera División (29) | Copa del Rey (29),,Primera División S160,61
+70,,Tortilla Fc,https://footballmanagementultra.com/club/13098269/,,Virslīga (34) | Latvijas kauss (25),,Latvijas kauss S178,59
+71,,FC Vaslui,https://footballmanagementultra.com/club/22511546/,,UETA Champions Cup (8) | UETA Cup (2) | Liga I (29) | Cupa României (20),,Liga I S166,59
+72,,F.C Racing Asmar,https://footballmanagementultra.com/club/26678347/,,FITA RoW League (2) | Bangladesh League (30) | Federation Cup (26),,Bangladesh League S178,58
+73,,Tzahi Barak Netanya,https://footballmanagementultra.com/club/11308697/,,Ligat HaAl (28) | Gevi'ah Ha'Medina (30),,Ligat HaAl S177,58
+74,,✠ ™FC Amity Hall™ ✠,https://footballmanagementultra.com/club/14352881/,,Premier League (34) | Jamaican Cup (24),,Jamaican Cup S124,58
+75,,Strendur G.S.,https://footballmanagementultra.com/club/27304293/,,Effodeildin (30) | Pokalturneringen (27),,Effodeildin S178,57
+76,,☠️CrOkY RaCiNg ClUb☠️,https://footballmanagementultra.com/club/22471109,,Campionat de Lliga (25) | Copa Constitució (32),,Campionat de Lliga S178,57
+77,,SÜTLÜCE SPOR,https://footballmanagementultra.com/club/24131611/,,Pakistan Premier League (29) | Challenge Cup (26),,Pakistan Premier League S178,55
+78,,Green Bay,https://footballmanagementultra.com/club/28083051/,,FITA RoW League (7) | FITA RoW Cup (1) | Premier League (24) | Lebanon Cup (22),,Premier League S178,54
+79,,Darwin Crocs,https://footballmanagementultra.com/club/21537680/,,A-League (28) | Australian Cup (26),,A-League S176,54
+80,,BlackEagleJK,https://footballmanagementultra.com/club/11640989/,,UETA Champions Cup (6) | UETA Cup (3) | Süper Lig (26) | Türkiye Kupasi (19),,Türkiye Kupasi S166,54
+81,,BAYIRKÖY SPOR,https://footballmanagementultra.com/club/24147699/,,Super Liga Girabola (28) | Copa de Angola (25),,Super Liga Girabola S178,53
+82,,FC DARZEZA,https://footballmanagementultra.com/club/6714965/,,UETA Cup (2) | Superliga (25) | Kupa e Shqipërisë (26),,Kupa e Shqipërisë S178,53
+83,,North river,https://footballmanagementultra.com/club/19000734/,,FITA RoW League (5) | FITA RoW Cup (3) | 中超联赛 (25) | China Supercup (20),,中超联赛 S175,53
+84,,F.C Cobra,https://footballmanagementultra.com/club/26306470/,,FITA RoW League (2) | Thai Premier League (26) | Queen's Cup (25),,Thai Premier League S166,53
+85,,Buffalo,https://footballmanagementultra.com/club/7572731,,Pro League (27) | Beker / La Coupe (26),,Beker / La Coupe S143,53
+86,,Tropa Do Salvador FC,https://footballmanagementultra.com/club/24646796/,,Primera División (30) | National Cup (22),,National Cup S177,52
+87,,Teen Spirit FC,https://footballmanagementultra.com/club/3930669/,,Campeonato Nacional (26) | Copa Chile (26),,Campeonato Nacional S167,52
+88,,Пирин Гд,https://footballmanagementultra.com/club/20767654,,UETA Champions Cup (1) | А-Професионална Футболна Група (31) | Cup of Bulgaria (19),,А-Професионална Футболна Група S178,51
+89,,VaVaLy13,https://footballmanagementultra.com/club/19996401/,,FITA RoW League (3) | FITA RoW Cup (3) | V-League (21) | Cúp Quốc Gia Việt Nam (24),,Cúp Quốc Gia Việt Nam S178,51
+90,,RŎyal ADONKOi★1978,https://footballmanagementultra.com/club/18364204/,,Premier Division (27) | Coupe de Côte d'Ivoire (24),,Coupe de Côte d'Ivoire S172,51
+91,,L.F.C.H.K.,https://footballmanagementultra.com/club/8046758/,,香港超級足球聯賽 (25) | HKFA Cup (25),,HKFA Cup S173,50
+92,,FC LOVE this game,https://footballmanagementultra.com/club/26209342,,Premier League (28) | Armenia Cup (21),,Premier League S178,49
+93,,F.C. SAN MARINO,https://footballmanagementultra.com/club/27046982/,,Campionato Sammarinese (24) | Coppa Titano (25),,Campionato Sammarinese S178,49
+94,,Kelmendi FC,https://footballmanagementultra.com/club/21725499/,,UETA Champions Cup (1) | Superliga (27) | Kupa e Shqipërisë (21),,Kupa e Shqipërisë S176,49
+95,,FC DuDu,https://footballmanagementultra.com/club/16246287/,,UETA Champions Cup (1) | UETA Cup (1) | უმაღლესი ლიგა (26) | Georgian Cup (21),,Georgian Cup S163,49
+96,,Real JMC,https://footballmanagementultra.com/club/4102840/,,FITA RoW Cup (1) | Premier League (27) | NFA Cup (21),,NFA Cup S151,49
+97,,El Fortin fc,https://footballmanagementultra.com/club/23835110/,,Premier League (27) | Jamaican Cup (20),,Premier League S178,47
+98,,Panda Po,https://footballmanagementultra.com/club/15965942/,,V-League (26) | Cúp Quốc Gia Việt Nam (21),,Cúp Quốc Gia Việt Nam S174,47
+99,,CF Real Zenica,https://footballmanagementultra.com/club/3087,,Premijer liga (28) | Kup BiH (19),,Premijer liga S105,47
+100,,Los Itäkeskus 2.0,https://footballmanagementultra.com/club/25391359,,Veikkausliiga (24) | Suomen Cup (22),,Veikkausliiga S178,46
+101,,NK Žocpah legends,https://footballmanagementultra.com/club/26369074/,,SNL (24) | Pokal Hervis (22),,SNL S178,46
+102,,Etfs ™Tomi™ Club,https://footballmanagementultra.com/club/26916850/,,Premier League (21) | NZ Cup (25),,Premier League S174,46
+103,,Malvinas 2.0,https://footballmanagementultra.com/club/23808396/,,FATA Liberty League (10) | Descentralizado (20) | Copa Peru (16),,Descentralizado S167,46
+104,,Torpedo Rangers™,https://footballmanagementultra.com/club/24093103/,,IFA Premiership (22) | The Irish Cup (24),,IFA Premiership S166,46
+105,,BRASIL,https://footballmanagementultra.com/club/17825403/,,FATA Liberty League (7) | Campeonato Brasileiro (21) | Copa do Brasil (17),,Campeonato Brasileiro S178,45
+106,,__™♡ TeNGeRüD fc ♡™__,https://footballmanagementultra.com/club/25542569/,,Premier Division (23) | Coupe de Côte d'Ivoire (22),,Premier Division S178,45
+107,,Havel Piraten,https://footballmanagementultra.com/club/23674743,,Bundesliga (28) | DFB-Pokal (17),,Bundesliga S177,45
+108,,FK DOMAGNANO,https://footballmanagementultra.com/club/21822859/,,Premier League (23) | Chad Cup (22),,Chad Cup S173,45
+109,,Csorna City I.F,https://footballmanagementultra.com/club/27107780/,,Belize Premier Football League (25) | Belize Football Cup (19),,Belize Premier Football League S178,44
+110,,ÇANAKKALE DARDANEL,https://footballmanagementultra.com/club/19018261/,,Premier League (22) | Al-Amir Cup (22),,Premier League S178,44
+111,,Gumare United EP,https://footballmanagementultra.com/club/23816382/,,Premier League (26) | FA Challenge Cup (18),,FA Challenge Cup S178,44
+112,,Berdang FC,https://footballmanagementultra.com/club/3256177/,,Liga Super Malaysia (22) | Cup of Malaysia (22),,Liga Super Malaysia S161,44
+113,,"C.F. Gapan, N.E.",https://footballmanagementultra.com/club/8063114/,,Philippine Football League (24) | Philippines Cup (20),,Philippine Football League S159,44
+114,,McG F.C.,https://footballmanagementultra.com/club/7685753,,UETA Champions Cup (3) | UETA Cup (3) | Premier League (22) | The English Cup (16),,The English Cup S133,44
+115,,EVREŞE SPOR,https://footballmanagementultra.com/club/24118490/,,Persian Gulf Cup (22) | Hazfi Cup (21),,Persian Gulf Cup S178,43
+116,,FC RAV,https://footballmanagementultra.com/club/25987488/,,Super Liga (22) | Cupa Moldovei (21),,Super Liga S178,43
+117,,The Fire Legends,https://footballmanagementultra.com/club/20218414/,,Unión Nacional de Fútbol (21) | National Cup (22),,Unión Nacional de Fútbol S178,43
+118,,SUPERNATURAL CITY,https://footballmanagementultra.com/club/27334016/,,城市A級聯賽 (23) | National Cup (20),,城市A級聯賽 S177,43
+119,,F.C.*DRAGONS*,https://footballmanagementultra.com/club/18045169/,,Super League (21) | Swiss Cup (22),,Swiss Cup S160,43
+120,,Frareipa B.K,https://footballmanagementultra.com/club/12886691/,,Liga Mayor (21) | National Cup (21),,National Cup S131,42
+121,,ロアッソ熊本,https://footballmanagementultra.com/club/3950944/,,J. League Division 1 (20) | Cup of Japan (21),,Cup of Japan S175,41
+122,,União Dos Palmares FC,https://footballmanagementultra.com/club/16815728/,,Puerto Rico Soccer League (22) | National Cup (19),,Puerto Rico Soccer League S173,41
+123,,Montreal Lover,https://footballmanagementultra.com/club/23021/,,Botola (19) | Coupe du Trône (21),,Coupe du Trône S166,40
+124,,Sportivo Luqueño,https://footballmanagementultra.com/club/17811676/,,División de Honor (18) | Copa Defensores del Chaco (22),,Copa Defensores del Chaco S166,40
+125,,Vasa's Finest,https://footballmanagementultra.com/club/13085543,,Veikkausliiga (21) | Suomen Cup (19),,Suomen Cup S145,40
+126,,ZV17,https://footballmanagementultra.com/club/9914/,,1. Liga (20) | Pohár CMFS (20),,1. Liga S120,40
+127,,FC ERMAK,https://footballmanagementultra.com/club/27211877/,,Premier League (21) | Syrian Cup (18),,Premier League S178,39
+128,,SimonseN Team,https://footballmanagementultra.com/club/2507474,,UETA Champions Cup (1) | Ligue 1 (25) | Coupe de France (13),,Coupe de France S113,39
+129,,Deportivo Oduponkpehe,https://footballmanagementultra.com/club/54911/,,Premier League (22) | GFA Cup (17),,GFA Cup S42,39
+130,,Skandar FC,https://footballmanagementultra.com/club/11435797/,,FATA Copa Americana (1) | Primera División (22) | Copa Venezuela (15),,Primera División S178,38
+131,,Bluesolution FC,https://footballmanagementultra.com/club/27803510/,,Qatar Stars League (20) | Amir Cup (18),,Qatar Stars League S178,38
+132,,กาญจนบุรี เอฟซี,https://footballmanagementultra.com/club/19658747/,,Thai Premier League (16) | Queen's Cup (22),,Thai Premier League S178,38
+133,,Paris 93,https://footballmanagementultra.com/club/14781199/,,Belize Premier Football League (18) | Belize Football Cup (20),,Belize Football Cup S178,38
+134,,Arabian Samurai,https://footballmanagementultra.com/club/4246307/,,UAE Pro-League (16) | Emir Cup (22),,Emir Cup S171,38
+135,,镇江赤岸,https://footballmanagementultra.com/club/22345207/,,FITA RoW League (4) | FITA RoW Cup (4) | 中超联赛 (11) | China Supercup (18),,中超联赛 S178,37
+136,,Pormouro FC,https://footballmanagementultra.com/club/8339595,,Primera División (21) | Copa del Rey (16),,Primera División S178,37
+137,,Ojo Dumeh FC,https://footballmanagementultra.com/club/17954202/,,FITA RoW League (1) | FITA RoW Cup (1) | Liga Premier Indonesia (19) | Piala Indonesia (16),,Liga Premier Indonesia S176,37
+138,,Galacticos,https://footballmanagementultra.com/club/26892797/,,Super Liga (19) | Slovenský Pohár (18),,Super Liga S171,37
+139,,Бешалма ФК,https://footballmanagementultra.com/club/7268258/,,Super Liga (24) | Cupa Moldovei (13),,Cupa Moldovei S151,37
+140,,Team Curtis,https://footballmanagementultra.com/club/17880536/,,FITA RoW League (9) | FITA RoW Cup (2) | 中超联赛 (15) | China Supercup (11),,FITA RoW Cup S134,37
+141,,U.F.C. Rapid,https://footballmanagementultra.com/club/8922521/,,UETA Champions Cup (1) | UETA Cup (2) | Liga I (21) | Cupa României (13),,Liga I S104,37
+142,,Catraia Futebol Clube,https://footballmanagementultra.com/club/16013200/,,UETA Cup (2) | Primeira Liga (14) | Taça de Portugal (20),,Primeira Liga S178,36
+143,,Fanatic Football Team,https://footballmanagementultra.com/club/26325520/,,Professionals League (20) | Palestinian Cup (16),,Professionals League S178,36
+144,,Terrington Glory,https://footballmanagementultra.com/club/24058983,,UETA Champions Cup (1) | Premier League (20) | The English Cup (15),,The English Cup S174,36
+145,,McLucky F.C,https://footballmanagementultra.com/club/2865375,,UETA Cup (1) | Premier League (18) | The English Cup (17),,The English Cup S165,36
+146,,ФК Молодечно,https://footballmanagementultra.com/club/7532062,,Vysshaya Liga (21) | Cup of Belarus (15),,Cup of Belarus S118,36
+147,,CD Atlético Huila,https://footballmanagementultra.com/club/27651387/,,FATA Liberty League (1) | Categoría Primera A (19) | Copa Colombia (15),,Categoría Primera A S177,35
+148,,Edinburgh Thistle,https://footballmanagementultra.com/club/12031617,,Scottish Premier League (16) | The Scottish Cup (19),,The Scottish Cup S150,35
+149,,GEORGIAN CRUSADERS,https://footballmanagementultra.com/club/7613504/,,UETA Cup (1) | უმაღლესი ლიგა (18) | Georgian Cup (16),,უმაღლესი ლიგა S142,35
+150,,Torpedo,https://footballmanagementultra.com/club/9766597/,,Nemzeti Bajnokság I (18) | Magyar Kupa (17),,Magyar Kupa S112,35
+151,,Saboon Island FC,https://footballmanagementultra.com/club/28159452/,,Philippine Football League (19) | Philippines Cup (15),,Philippine Football League S178,34
+152,,Kimberley Killers,https://footballmanagementultra.com/club/26429556/,,RSA Premiership (16) | Cup of South Africa (18),,Cup of South Africa S178,34
+153,,DRAGON FMU INDONESIA,https://footballmanagementultra.com/club/23972235/,,FITA RoW League (2) | FITA RoW Cup (4) | Liga Premier Indonesia (18) | Piala Indonesia (10),,Liga Premier Indonesia S177,34
+154,,★★ The Warriors ★★,https://footballmanagementultra.com/club/19664763/,,Egyptian Premier League (19) | Egypt Cup (15),,Egypt Cup S176,34
+155,,Aldehidos FC,https://footballmanagementultra.com/club/17811685/,,FATA Copa Americana (1) | División de Honor (17) | Copa Defensores del Chaco (16),,División de Honor S169,34
+156,,Efrîn FC,https://footballmanagementultra.com/club/11278431/,,Premier League (17) | Syrian Cup (17),,Premier League S169,34
+157,,Jarabacoa FC,https://footballmanagementultra.com/club/24910004/,,Liga Mayor (16) | National Cup (17),,Liga Mayor S178,33
+158,,FC Jonava,https://footballmanagementultra.com/club/14719939/,,A Lyga (12) | Lietuvos Taure. (21),,Lietuvos Taure. S178,33
+159,,Beautiful Mind FC,https://footballmanagementultra.com/club/14914909/,,Major League (18) | All-Canadian Cup (15),,All-Canadian Cup S177,33
+160,,PAOK SALONIKA FC,https://footballmanagementultra.com/club/22295350,,Cypriot 1. Division (16) | Kýpello Kýprou (17),,Kýpello Kýprou S176,33
+161,,灰化申花会发黑,https://footballmanagementultra.com/club/55548/,,FITA RoW Cup (1) | 中超联赛 (17) | China Supercup (15),,China Supercup S175,33
+162,,HajAli Fc,https://footballmanagementultra.com/club/19015237/,,Persian Gulf Cup (16) | Hazfi Cup (17),,Hazfi Cup S152,33
+163,,Giangiroma,https://footballmanagementultra.com/club/29018990/,,FATA Liberty League (1) | Major League (15) | All-Canadian Cup (16),,Major League S178,32
+164,,Tetin Tigers,https://footballmanagementultra.com/club/8497295/,,1. Liga (18) | Pohár CMFS (14),,1. Liga S178,32
+165,,Crystal Fc,https://footballmanagementultra.com/club/15890780/,,K-League (16) | Cup of Korea (16),,Cup of Korea S178,32
+166,,SCHowodo,https://footballmanagementultra.com/club/10663083,,ÖF-Bundesliga (15) | Pokal von Österreich (17),,Pokal von Österreich S175,32
+167,,Black Gold Gaza FC,https://footballmanagementultra.com/club/20132809/,,Super League (17) | Swiss Cup (15),,Swiss Cup S163,32
+168,,FK Sandzak,https://footballmanagementultra.com/club/7755006/,,UETA Champions Cup (1) | UETA Cup (1) | Super Liga Srbije (14) | Kup Srbije (15),,Super Liga Srbije S178,31
+169,,Horus SC,https://footballmanagementultra.com/club/28481590/,,UAE Pro-League (17) | Emir Cup (14),,UAE Pro-League S178,31
+170,,FC Asturias Central,https://footballmanagementultra.com/club/4102039/,,Liga Azteca (18) | Copa Maya (13),,Liga Azteca S177,31
+171,,90 SEASONS,https://footballmanagementultra.com/club/14905644/,,Prva Crnogorska Fudbalska Liga (13) | Cup of Montenegro (18),,Cup of Montenegro S177,31
+172,,Qurum F.C.,https://footballmanagementultra.com/club/12375007/,,Oman Mobile League (14) | Sultan Qaboos Cup (17),,Sultan Qaboos Cup S166,31
+173,,Songwriters Local Club,https://footballmanagementultra.com/club/16337,,1. HNL (17) | Cup of Croatia (14),,1. HNL S161,31
+174,,THE EAGLES,https://footballmanagementultra.com/club/22938983/,,Liga Nacional (15) | National Cup (15),,Liga Nacional S178,30
+175,,ATLETICO CHISINAU,https://footballmanagementultra.com/club/12369791/,,Super Liga (16) | Cupa Moldovei (14),,Cupa Moldovei S178,30
+176,,Barnet FC,https://footballmanagementultra.com/club/22235794/,,Premier League (15) | National Cup (15),,Premier League S170,30
+177,,P.S.G,https://footballmanagementultra.com/club/12357474,,Ligue 1 (18) | Coupe de France (12),,Ligue 1 S164,30
+178,,FC Stagor,https://footballmanagementultra.com/club/61489/,,Super Liga Srbije (9) | Kup Srbije (21),,Kup Srbije S156,30
+179,,C.S.K.A. Tritenii de Jos,https://footballmanagementultra.com/club/17489926/,,UETA Champions Cup (6) | UETA Cup (1) | Liga I (11) | Cupa României (12),,Cupa României S155,30
+180,,⭐⚡✨™Sonora United™✨⚡⭐ |,https://footballmanagementultra.com/club/2202005,,А-Професионална Футболна Група (15) | Cup of Bulgaria (15),,А-Професионална Футболна Група S117,30
+181,,Boca Seniors,https://footballmanagementultra.com/club/17189755/,,FATA Liberty League (1) | FATA Copa Americana (1) | Primera División (16) | Copa Argentina (11),,Primera División S178,29
+182,,Vân Anh FC,https://footballmanagementultra.com/club/17345931/,,FITA RoW Cup (2) | V-League (19) | Cúp Quốc Gia Việt Nam (8),,V-League S178,29
+183,,Deportes Iquique,https://footballmanagementultra.com/club/25004628/,,Campeonato Nacional (19) | Copa Chile (10),,Campeonato Nacional S178,29
+184,,Dendy team,https://footballmanagementultra.com/club/16602448/,,FITA RoW Cup (2) | Egyptian Premier League (12) | Egypt Cup (15),,Egypt Cup S178,29
+185,,Tampa Bay Rowdies,https://footballmanagementultra.com/club/23170398/,,FATA Liberty League (1) | Major League (17) | US Open Cup (11),,Major League S177,29
+186,,VÁR FC ;),https://footballmanagementultra.com/club/16562628/,,IFA Premiership (15) | The Irish Cup (14),,IFA Premiership S177,29
+187,,aslamabad fc,https://footballmanagementultra.com/club/17445119/,,Pakistan Premier League (15) | Challenge Cup (14),,Challenge Cup S174,29
+188,,Santiago De Cuba FC,https://footballmanagementultra.com/club/23063758/,,Cuba Campeonato Nacional (17) | National Cup (12),,Cuba Campeonato Nacional S173,29
+189,,Villa Coapa CF,https://footballmanagementultra.com/club/19507143/,,Liga Azteca (16) | Copa Maya (13),,Copa Maya S173,29
+190,,Pera Club hibernating,https://footballmanagementultra.com/club/14850352/,,UETA Cup (3) | Α Εθνικη (13) | Hellas Cup (13),,UETA Cup S169,29
+191,,FCM RESITA,https://footballmanagementultra.com/club/5708450/,,OFC Premier League (13) | National Cup (15),,National Cup S68,28
+192,,FC Ukraine-Kherson vs Odawar,https://footballmanagementultra.com/club/26824000/,,FITA RoW Cup (1) | J. League Division 1 (16) | Cup of Japan (10),,J. League Division 1 S178,27
+193,,GCRagnarök,https://footballmanagementultra.com/club/28016176,,UETA Cup (1) | Superligaen (15) | Pokalturneringen (11),,Superligaen S178,27
+194,,FC Belasica - STRUMICA,https://footballmanagementultra.com/club/18387383/,,Прва Лига (14) | Cup of Macedonia (13),,Прва Лига S178,27
+195,,Fc Zürich,https://footballmanagementultra.com/club/23733797/,,Super League (13) | Swiss Cup (14),,Swiss Cup S178,27
+196,,JUVENTUS,https://footballmanagementultra.com/club/14677647/,,V-League (15) | Cúp Quốc Gia Việt Nam (12),,Cúp Quốc Gia Việt Nam S177,27
+197,,Новый Сокал,https://footballmanagementultra.com/club/7549411,,Vysshaya Liga (13) | Cup of Belarus (14),,Cup of Belarus S175,27
+198,,frysian outlaws,https://footballmanagementultra.com/club/26164554/,,Jordanian Pro League (14) | Jordan Cup (13),,Jordanian Pro League S167,27
+199,,Woolwich Arsenal,https://footballmanagementultra.com/club/9105685,,UETA Cup (1) | Premier League (11) | The English Cup (15),,Premier League S140,27
+200,,killallpaedos,https://footballmanagementultra.com/club/158328,,UETA Champions Cup (2) | UETA Cup (4) | Premier League (11) | The English Cup (10),,Premier League S103,27
+201,,Banovani,https://footballmanagementultra.com/club/13400955/,,Super Liga Srbije (18) | Kup Srbije (9),,Super Liga Srbije S102,27
+202,,RIVERFULL FC,https://footballmanagementultra.com/club/110482/,,FITA RoW Cup (2) | Liga Premier Indonesia (13) | Piala Indonesia (11),,Piala Indonesia S163,26
+203,,JUVENTUS,https://footballmanagementultra.com/club/1997935,,Superliga (12) | Kupa e Shqipërisë (14),,Kupa e Shqipërisë S139,26
+204,,Warriors,https://footballmanagementultra.com/club/6973655,,UETA Champions Cup (3) | UETA Cup (2) | Premier League (11) | The English Cup (10),,Premier League S105,26
+205,,C.D. Real Aguilas Atletico,https://footballmanagementultra.com/club/12629,,Primera División (12) | Copa del Rey (14),,Copa del Rey S71,26
+206,,ORA F.K.,https://footballmanagementultra.com/club/354421,,UETA Cup (1) | Superliga (15) | Kupa e Shqipërisë (10),,Superliga S31,26
+207,,SUNDERLAND AFC,https://footballmanagementultra.com/club/27345866,,Vysshaya Liga (16) | Cup of Belarus (9),,Vysshaya Liga S178,25
+208,,MarksmeN Team,https://footballmanagementultra.com/club/27401932/,,Premier League (13) | FA Challenge Cup (12),,Premier League S178,25
+209,,DREAM CF,https://footballmanagementultra.com/club/4048702/,,FATA Liberty League (1) | FATA Copa Americana (1) | Descentralizado (7) | Copa Peru (16),,Copa Peru S178,25
+210,,CHANGO LEÓN (América de Cali),https://footballmanagementultra.com/club/4016903/,,Categoría Primera A (13) | Copa Colombia (12),,Copa Colombia S178,25
+211,,Villa Nueva,https://footballmanagementultra.com/club/13290885/,,FATA Copa Americana (7) | Primera División (5) | Copa Argentina (13),,Copa Argentina S175,25
+212,,Sparta Parkdale,https://footballmanagementultra.com/club/2466/,,FITA RoW Cup (2) | A-League (8) | Australian Cup (15),,Australian Cup S128,25
+213,,SV 1960 Seltendorf,https://footballmanagementultra.com/club/8091404,,Bundesliga (14) | DFB-Pokal (11),,Bundesliga S113,25
+214,,Skellefteå,https://footballmanagementultra.com/club/12328688/,,Allsvenskan (15) | Svenska Cupen (9),,Allsvenskan S178,24
+215,,Tok Guru fc,https://footballmanagementultra.com/club/590299/,,Liga Super Malaysia (10) | Cup of Malaysia (14),,Liga Super Malaysia S178,24
+216,,AJ Cañazas,https://footballmanagementultra.com/club/16655929/,,Liga Panameña de Fútbol (9) | National Cup (15),,National Cup S173,24
+217,,Struer IF.,https://footballmanagementultra.com/club/26151694,,Superligaen (13) | Pokalturneringen (11),,Superligaen S161,24
+218,,Liverpool,https://footballmanagementultra.com/club/28486974/,,Bahraini Premier League (11) | King's Cup (12),,King's Cup S178,23
+219,,Desert Warriors,https://footballmanagementultra.com/club/14921368/,,FITA RoW Cup (1) | Première division (10) | Coupe d'Algérie (12),,Coupe d'Algérie S177,23
+220,,F.C Struga Merlina,https://footballmanagementultra.com/club/13926403/,,Virslīga (13) | Latvijas kauss (10),,Virslīga S174,23
+221,,OLYMPIACOS F.C,https://footballmanagementultra.com/club/11360780/,,UETA Champions Cup (1) | Α Εθνικη (13) | Hellas Cup (9),,Hellas Cup S174,23
+222,,1.F.C. Nacionale,https://footballmanagementultra.com/club/19043929,,Premier League (10) | Armenia Cup (13),,Armenia Cup S168,23
+223,,Independiente Cartanal,https://footballmanagementultra.com/club/12019242/,,Primera División (11) | Copa Venezuela (12),,Primera División S165,23
+224,,USG Grottazzolina Calcio,https://footballmanagementultra.com/club/10648748/,,Serie A (13) | Coppa Italia (10),,Serie A S155,23
+225,,halsubaghah,https://footballmanagementultra.com/club/6490564/,,Premier League (9) | Al-Amir Cup (14),,Premier League S147,23
+226,,Blue Lions,https://footballmanagementultra.com/club/26248448/,,Liga I (12) | Cupa României (10),,Liga I S178,22
+227,,Riga Rangers,https://footballmanagementultra.com/club/16469006/,,Virslīga (10) | Latvijas kauss (12),,Virslīga S178,22
+228,,Maquina da mal,https://footballmanagementultra.com/club/27331256/,,FATA Copa Americana (1) | Primera División (14) | National Cup (7),,National Cup S178,22
+229,,RealMadridCF1902,https://footballmanagementultra.com/club/9814538,,ÖF-Bundesliga (9) | Pokal von Österreich (13),,Pokal von Österreich S178,22
+230,,Dark Elf 2,https://footballmanagementultra.com/club/14732553,,Scottish Premier League (12) | The Scottish Cup (10),,The Scottish Cup S176,22
+231,,THE SaintS,https://footballmanagementultra.com/club/5407055,,А-Професионална Футболна Група (12) | Cup of Bulgaria (10),,Cup of Bulgaria S176,22
+232,,BYZANTINE EMPIRE STRIKES BACK,https://footballmanagementultra.com/club/26105685/,,UETA Champions Cup (4) | Α Εθνικη (15) | Hellas Cup (3),,Α Εθνικη S175,22
+233,,Titans,https://footballmanagementultra.com/club/21798373/,,Liga Nacional (13) | National Cup (9),,National Cup S174,22
+234,,Furia Leordeni,https://footballmanagementultra.com/club/2668779/,,UETA Champions Cup (1) | Liga I (10) | Cupa României (11),,Liga I S139,22
+235,,JaJa,https://footballmanagementultra.com/club/9013508/,,UETA Cup (1) | Eredivisie (4) | Nederlandse Beker (16),,Nederlandse Beker S174,21
+236,,Galaxy Team FC,https://footballmanagementultra.com/club/26246745/,,FATA Copa Americana (2) | Puerto Rico Soccer League (8) | National Cup (11),,Puerto Rico Soccer League S172,21
+237,,⚡️The InFerNo,https://footballmanagementultra.com/club/19324862/,,UETA Champions Cup (1) | Süper Lig (12) | Türkiye Kupasi (8),,Süper Lig S170,21
+238,,FC Spartak Blagoevgrad,https://footballmanagementultra.com/club/26252732/,,Professionals League (12) | Palestinian Cup (9),,Professionals League S165,21
+239,,KF MIRDITA,https://footballmanagementultra.com/club/3778602,,UETA Cup (1) | Superliga (11) | Kupa e Shqipërisë (9),,UETA Cup S163,21
+240,,CrOkY RaCiNg,https://footballmanagementultra.com/club/24449120,,Campionat de Lliga (14) | Copa Constitució (7),,Campionat de Lliga S160,21
+241,,AC米兰,https://footballmanagementultra.com/club/18020119/,,城市A級聯賽 (10) | National Cup (11),,National Cup S148,21
+242,,Royal,https://footballmanagementultra.com/club/6667642/,,Dawri Al-Nokhba (11) | National Cup (10),,National Cup S143,21
+243,,Zyga FC,https://footballmanagementultra.com/club/16740644/,,Ekstraklasa (8) | Puchar Polski (13),,Puchar Polski S135,21
+244,,SK Rapid Wien 1899,https://footballmanagementultra.com/club/11744054,,ÖF-Bundesliga (10) | Pokal von Österreich (10),,ÖF-Bundesliga S178,20
+245,,Vincenzo F. C. from Italia,https://footballmanagementultra.com/club/28744990/,,K-League (10) | Cup of Korea (10),,K-League S178,20
+246,,Almozara K.V,https://footballmanagementultra.com/club/11447185,,Primera División (10) | Copa del Rey (10),,Primera División S177,20
+247,,Yunque,https://footballmanagementultra.com/club/10104983/,,Puerto Rico Soccer League (15) | National Cup (5),,National Cup S177,20
+248,,H.S.L.,https://footballmanagementultra.com/club/25398337/,,Dawri Al-Nokhba (6) | National Cup (14),,National Cup S173,20
+249,,Pichicuás FC,https://footballmanagementultra.com/club/7490566/,,Liga Azteca (8) | Copa Maya (12),,Copa Maya S99,20
+250,,RoerlangheFC,https://footballmanagementultra.com/club/28027695/,,UETA Cup (1) | Serie A (10) | Coppa Italia (8),,Serie A S178,19
+251,,FC MILAN,https://footballmanagementultra.com/club/28258898/,,National Football League (9) | Battle of the Giants (10),,National Football League S178,19
+252,,Asjemenou,https://footballmanagementultra.com/club/22475758,,Pro League (11) | Beker / La Coupe (8),,Pro League S175,19
+253,,Black Ants,https://footballmanagementultra.com/club/28514746/,,Liga Super Malaysia (10) | Cup of Malaysia (9),,Cup of Malaysia S175,19
+254,,Deportivo Maina,https://footballmanagementultra.com/club/26712775/,,FATA Liberty League (1) | FATA Copa Americana (2) | Puerto Rico Soccer League (5) | National Cup (11),,National Cup S171,19
+255,,ФК Сутјеска Никшић,https://footballmanagementultra.com/club/22314145/,,Prva Crnogorska Fudbalska Liga (10) | Cup of Montenegro (9),,Prva Crnogorska Fudbalska Liga S169,19
+256,,ShipSquad,https://footballmanagementultra.com/club/17709241/,,Прва Лига (8) | Cup of Macedonia (11),,Прва Лига S167,19
+257,,ulysse 21,https://footballmanagementultra.com/club/23368461/,,Premier League (9) | FA Challenge Cup (10),,Premier League S162,19
+258,,⚡Peaky Blinders⚡,https://footballmanagementultra.com/club/19984169/,,UETA Champions Cup (2) | UETA Cup (2) | Ekstraklasa (8) | Puchar Polski (7),,UETA Champions Cup S161,19
+259,,Giallorossi,https://footballmanagementultra.com/club/29568399/,,UETA Champions Cup (2) | 1. HNL (9) | Cup of Croatia (7),,1. HNL S178,18
+260,,PFC Nikol’skoe,https://footballmanagementultra.com/club/27733955/,,РФПЛ (12) | Cup of Russia (6),,РФПЛ S177,18
+261,,Akatsuki,https://footballmanagementultra.com/club/14551945/,,I-League (9) | Cup of India (9),,I-League S173,18
+262,,Portobelo Conquistadors,https://footballmanagementultra.com/club/23449955/,,Liga Panameña de Fútbol (8) | National Cup (10),,National Cup S167,18
+263,,Olympic Club Safi,https://footballmanagementultra.com/club/28324235/,,Botola (12) | Coupe du Trône (5),,Botola S178,17
+264,,Ismailia City,https://footballmanagementultra.com/club/28994592/,,Oman Mobile League (9) | Sultan Qaboos Cup (8),,Oman Mobile League S178,17
+265,,Debrecen SC,https://footballmanagementultra.com/club/22861246/,,Nemzeti Bajnokság I (6) | Magyar Kupa (11),,Nemzeti Bajnokság I S177,17
+266,,CS Puerto Tranquilo,https://footballmanagementultra.com/club/20121351/,,Campeonato Nacional (7) | Copa Chile (10),,Copa Chile S177,17
+267,,FK Lietava,https://footballmanagementultra.com/club/15531756/,,A Lyga (7) | Lietuvos Taure. (10),,Lietuvos Taure. S176,17
+268,,CHELSEA,https://footballmanagementultra.com/club/19074116/,,Prva Crnogorska Fudbalska Liga (9) | Cup of Montenegro (8),,Prva Crnogorska Fudbalska Liga S170,17
+269,,internazionalefc,https://footballmanagementultra.com/club/29916/,,Liga I (9) | Cupa României (8),,Cupa României S133,17
+270,,New Team,https://footballmanagementultra.com/club/6000460/,,Botola (10) | Coupe du Trône (7),,Coupe du Trône S115,17
+271,,☆☆☆☆G@L@T@S@R@Y☆☆☆☆,https://footballmanagementultra.com/club/15735229/,,Premier League (10) | National Cup (7),,Premier League S103,17
+272,,FC RAPID BUCURESTI,https://footballmanagementultra.com/club/19139/,,Serie A (11) | Coppa Italia (6),,Serie A S39,17
+273,,FC Shakhtar Donetsk,https://footballmanagementultra.com/club/26608345/,,FATA Copa Americana (1) | Major League (6) | US Open Cup (9),,Major League S178,16
+274,,GF Rovers,https://footballmanagementultra.com/club/24738168/,,S-League (11) | Cup of Singapore (5),,S-League S178,16
+275,,zenit,https://footballmanagementultra.com/club/17390049/,,A-Division League (6) | National Cup (10),,A-Division League S178,16
+276,,Real Fez CiTy FC,https://footballmanagementultra.com/club/18271024/,,Botola (7) | Coupe du Trône (9),,Coupe du Trône S177,16
+277,,G.F. Guanajay,https://footballmanagementultra.com/club/28662648/,,FATA Copa Americana (1) | Cuba Campeonato Nacional (8) | National Cup (7),,National Cup S176,16
+278,,Kocaelispor,https://footballmanagementultra.com/club/23948501/,,A-Division League (9) | National Cup (7),,A-Division League S174,16
+279,,Patriotas Boyacá FC,https://footballmanagementultra.com/club/22533928/,,Categoría Primera A (8) | Copa Colombia (8),,Copa Colombia S168,16
+280,,Kf Pogradeci,https://footballmanagementultra.com/club/20763643,,UETA Cup (1) | Superliga (7) | Kupa e Shqipërisë (8),,UETA Cup S159,16
+281,,Nun's Island FC,https://footballmanagementultra.com/club/16492898/,,LOI Premier Division (8) | FAI Cup (8),,LOI Premier Division S156,16
+282,,Blue Moon FC,https://footballmanagementultra.com/club/13858446,,Premier League (8) | The English Cup (8),,The English Cup S145,16
+283,,Honey Badgers FC,https://footballmanagementultra.com/club/14083291/,,FATA Copa Americana (1) | Major League (7) | US Open Cup (5),,Major League S142,16
+284,,BÉKÉSCSABA 1912 ELŐRE,https://footballmanagementultra.com/club/114477/,,Nemzeti Bajnokság I (10) | Magyar Kupa (6),,Magyar Kupa S53,16
+285,,MENGOBOLL FC,https://footballmanagementultra.com/club/30119119/,,FATA Liberty League (1) | División de Honor (6) | Copa Defensores del Chaco (8),,División de Honor S178,15
+286,,Valyrian Dragons,https://footballmanagementultra.com/club/14887114/,,Liga Azteca (9) | Copa Maya (6),,Liga Azteca S178,15
+287,,Casino Boys,https://footballmanagementultra.com/club/24431076/,,Eredivisie (8) | Nederlandse Beker (7),,Eredivisie S178,15
+288,,Nikolics Nemanja fc,https://footballmanagementultra.com/club/24865739/,,UETA Cup (1) | Nemzeti Bajnokság I (7) | Magyar Kupa (7),,Magyar Kupa S178,15
+289,,All Players For Sale,https://footballmanagementultra.com/club/11586890/,,FITA RoW Cup (1) | Egyptian Premier League (3) | Egypt Cup (11),,Egyptian Premier League S177,15
+290,,FC Dordrecht,https://footballmanagementultra.com/club/11267460/,,Eredivisie (5) | Nederlandse Beker (10),,Eredivisie S177,15
+291,,North Eagle,https://footballmanagementultra.com/club/14797/,,Α Εθνικη (8) | Hellas Cup (7),,Hellas Cup S177,15
+292,,JC Decin FC,https://footballmanagementultra.com/club/62324/,,1. Liga (4) | Pohár CMFS (11),,Pohár CMFS S171,15
+293,,FC Yere1,https://footballmanagementultra.com/club/4132839,,Premier League (7) | Armenia Cup (8),,Premier League S170,15
+294,,FC Kovach,https://footballmanagementultra.com/club/11093353/,,Super Liga Srbije (8) | Kup Srbije (7),,Kup Srbije S168,15
+295,,New Kirkby Academy,https://footballmanagementultra.com/club/12491519/,,Liga Premier Indonesia (6) | Piala Indonesia (9),,Piala Indonesia S168,15
+296,,Bi CiSiM YAKLAŞIYOR,https://footballmanagementultra.com/club/16300549/,,UETA Cup (1) | Süper Lig (7) | Türkiye Kupasi (7),,Süper Lig S167,15
+297,,Al-Duhail SC,https://footballmanagementultra.com/club/20308880/,,FATA Copa Americana (1) | Descentralizado (6) | Copa Peru (8),,Copa Peru S161,15
+298,,Shakthar Amager,https://footballmanagementultra.com/club/10476,,UETA Champions Cup (1) | UETA Cup (4) | Superligaen (7) | Pokalturneringen (3),,Pokalturneringen S116,15
+299,,Forest Brothers FC,https://footballmanagementultra.com/club/6659258/,,Premyer Liha (5) | Ukraina Cup (10),,Ukraina Cup S96,15
+300,,Fast Eleven FC,https://footballmanagementultra.com/club/6199518/,,RSA Premiership (9) | Cup of South Africa (6),,Cup of South Africa S91,15
+301,,Ballaghaderreen F.C,https://footballmanagementultra.com/club/29218527/,,LOI Premier Division (10) | FAI Cup (4),,LOI Premier Division S178,14
+302,,__ ♡ ™ SmaLL MiraCLe of Life ♡,https://footballmanagementultra.com/club/28366827/,,Bahraini Premier League (9) | King's Cup (5),,Bahraini Premier League S178,14
+303,,Gelibolu Spor,https://footballmanagementultra.com/club/24774140/,,Jordanian Pro League (7) | Jordan Cup (7),,Jordanian Pro League S178,14
+304,,zululand citizens,https://footballmanagementultra.com/club/18354261/,,RSA Premiership (5) | Cup of South Africa (9),,RSA Premiership S178,14
+305,,Maholar,https://footballmanagementultra.com/club/24493892/,,Professionals League (9) | Palestinian Cup (5),,Palestinian Cup S178,14
+306,,Ikebukuro,https://footballmanagementultra.com/club/7561102/,,S-League (8) | Cup of Singapore (6),,Cup of Singapore S178,14
+307,,Deportivo Marsascala,https://footballmanagementultra.com/club/25458763/,,Premier League (7) | Tazza Ta' Malta (7),,Tazza Ta' Malta S178,14
+308,,ExeCutiOneR,https://footballmanagementultra.com/club/13425383/,,Süper Lig (4) | Türkiye Kupasi (10),,Türkiye Kupasi S178,14
+309,,Grifoni 1893,https://footballmanagementultra.com/club/22864383/,,Serie A (6) | Coppa Italia (8),,Serie A S176,14
+310,,Red Star Dingli,https://footballmanagementultra.com/club/7303357/,,Premier League (7) | Tazza Ta' Malta (7),,Premier League S175,14
+311,,Descubra F.C,https://footballmanagementultra.com/club/16174350/,,Primera División (6) | National Cup (8),,National Cup S175,14
+312,,Черно море,https://footballmanagementultra.com/club/25880003,,А-Професионална Футболна Група (6) | Cup of Bulgaria (8),,Cup of Bulgaria S175,14
+313,,FC Nyva V,https://footballmanagementultra.com/club/22745104/,,Premyer Liha (8) | Ukraina Cup (6),,Premyer Liha S173,14
+314,,Valandovo,https://footballmanagementultra.com/club/11061954/,,Прва Лига (7) | Cup of Macedonia (7),,Прва Лига S173,14
+315,,GALATA SPOR KULÜBÜ,https://footballmanagementultra.com/club/24092543/,,Bahraini Premier League (4) | King's Cup (10),,King's Cup S173,14
+316,,RCD Hilster Santí del Sol,https://footballmanagementultra.com/club/26813933,,Primera División (8) | Copa del Rey (6),,Copa del Rey S172,14
+317,,Al-Weehdat,https://footballmanagementultra.com/club/2883773/,,Jordanian Pro League (5) | Jordan Cup (9),,Jordan Cup S167,14
+318,,Szeszcsavarantyú FC,https://footballmanagementultra.com/club/28090684/,,Liga Panameña de Fútbol (9) | National Cup (5),,Liga Panameña de Fútbol S166,14
+319,,Golden51,https://footballmanagementultra.com/club/15478417/,,UETA Champions Cup (1) | UETA Cup (1) | Süper Lig (7) | Türkiye Kupasi (5),,Süper Lig S164,14
+320,,black buls,https://footballmanagementultra.com/club/26617228/,,Bahraini Premier League (9) | King's Cup (5),,Bahraini Premier League S156,14
+321,,LUCEAFARUL TARGOVISTE,https://footballmanagementultra.com/club/8365768/,,Liga I (8) | Cupa României (6),,Liga I S127,14
+322,,La chapelle de Guinchay,https://footballmanagementultra.com/club/16680741/,,Campeonato Nacional (6) | Copa Chile (8),,Campeonato Nacional S125,14
+323,,Black Cat,https://footballmanagementultra.com/club/10167,,Bundesliga (8) | DFB-Pokal (6),,DFB-Pokal S25,14
+324,,TJ Tekovské Nemce,https://footballmanagementultra.com/club/29356712/,,Super Liga (8) | Slovenský Pohár (5),,Super Liga S178,13
+325,,AL AMERAT F.C,https://footballmanagementultra.com/club/9634597/,,Oman Mobile League (2) | Sultan Qaboos Cup (11),,Sultan Qaboos Cup S178,13
+326,,COLE PALⓂ️ER F.C,https://footballmanagementultra.com/club/26216900/,,Premier Division (8) | Coupe de Côte d'Ivoire (5),,Premier Division S177,13
+327,,TITANES DE SOCOPÓ,https://footballmanagementultra.com/club/17262584/,,Primera División (7) | Copa Venezuela (6),,Primera División S177,13
+328,,Y.N.W.A,https://footballmanagementultra.com/club/28099968/,,Premier League (7) | Chad Cup (6),,Premier League S173,13
+329,,Start Up,https://footballmanagementultra.com/club/22120293/,,Eredivisie (6) | Nederlandse Beker (7),,Eredivisie S173,13
+330,,AsteriaS ™️ NaxoS,https://footballmanagementultra.com/club/26579498/,,UETA Champions Cup (1) | Α Εθνικη (5) | Hellas Cup (7),,Α Εθνικη S170,13
+331,,P.N.E,https://footballmanagementultra.com/club/26194838,,UETA Champions Cup (1) | UETA Cup (1) | Premier League (6) | The English Cup (5),,The English Cup S155,13
+332,,América Huancayre FC.,https://footballmanagementultra.com/club/15206168/,,FATA Copa Americana (2) | Descentralizado (5) | Copa Peru (6),,Copa Peru S152,13
+333,,♧Maurienne A.C♧,https://footballmanagementultra.com/club/16561724/,,Qatar Stars League (8) | Amir Cup (5),,Amir Cup S115,13
+334,,FC Shtrov,https://footballmanagementultra.com/club/1179787/,,Ligat HaAl (8) | Gevi'ah Ha'Medina (5),,Gevi'ah Ha'Medina S115,13
+335,,F.C Racing Club Pumanqui,https://footballmanagementultra.com/club/8763296/,,Campeonato Nacional (6) | Copa Chile (7),,Copa Chile S82,13
+336,,VLORA,https://footballmanagementultra.com/club/28718244/,,Superliga (6) | Kupa e Shqipërisë (6),,Superliga S178,12
+337,,☆Y.N.W.A☆,https://footballmanagementultra.com/club/19131816,,Premier League (6) | The English Cup (6),,Premier League S178,12
+338,,Liverpool FC,https://footballmanagementultra.com/club/24442851/,,Premier League (5) | Chad Cup (7),,Premier League S178,12
+339,,★ Chapecó ™ ☆,https://footballmanagementultra.com/club/20053735/,,FATA Liberty League (1) | FATA Copa Americana (2) | Campeonato Brasileiro (6) | Copa do Brasil (3),,FATA Copa Americana S176,12
+340,,Grasshoppers,https://footballmanagementultra.com/club/20655114/,,Super League (7) | Swiss Cup (5),,Swiss Cup S176,12
+341,,Mirjoe Bulls,https://footballmanagementultra.com/club/24603310/,,Super Liga Girabola (4) | Copa de Angola (8),,Super Liga Girabola S175,12
+342,,Spartanos F.C.,https://footballmanagementultra.com/club/27149631/,,Primera División (6) | Copa Venezuela (6),,Primera División S174,12
+343,,Bressuire F.C.,https://footballmanagementultra.com/club/13370896,,Ligue 1 (5) | Coupe de France (7),,Coupe de France S174,12
+344,,Juvess,https://footballmanagementultra.com/club/23759756/,,CLP-1 (5) | Coupe de Tunisie (7),,Coupe de Tunisie S171,12
+345,,LaciJuve,https://footballmanagementultra.com/club/19162369,,Superliga (6) | Kupa e Shqipërisë (6),,Kupa e Shqipërisë S165,12
+346,,⚡Moroccan Wolves C.F™⚡,https://footballmanagementultra.com/club/18333992/,,Botola (5) | Coupe du Trône (7),,Coupe du Trône S140,12
+347,,محمد العبوسي,https://footballmanagementultra.com/club/2877759/,,Dawri Al-Nokhba (5) | National Cup (7),,National Cup S75,12
+348,,F.C. Deadly Soldiers ☠,https://footballmanagementultra.com/club/2255290/,,Eredivisie (7) | Nederlandse Beker (5),,Eredivisie S42,12
+349,,MSILA ACADÉMIE CLUB,https://footballmanagementultra.com/club/23823995/,,FITA RoW Cup (1) | Première division (5) | Coupe d'Algérie (5),,Première division S178,11
+350,,F.C Guaripa Salvadorenho,https://footballmanagementultra.com/club/25419245/,,Primera División (6) | National Cup (5),,Primera División S178,11
+351,,Summer,https://footballmanagementultra.com/club/22332420/,,WI Premier League (6) | National Cup (5),,WI Premier League S178,11
+352,,1977,https://footballmanagementultra.com/club/28986832/,,Premier League (5) | Cup of Kazakhstan (6),,Premier League S178,11
+353,,MINDENT BELE,https://footballmanagementultra.com/club/8898742/,,Nemzeti Bajnokság I (5) | Magyar Kupa (6),,Nemzeti Bajnokság I S178,11
+354,,Lanus,https://footballmanagementultra.com/club/27841794/,,Premier League (6) | Jamaican Cup (5),,Jamaican Cup S178,11
+355,,Newlands/Castle Park F.C,https://footballmanagementultra.com/club/19239010/,,LOI Premier Division (2) | FAI Cup (9),,FAI Cup S178,11
+356,,© Camisa 7 © - ES,https://footballmanagementultra.com/club/24228261/,,FATA Copa Americana (3) | Campeonato Brasileiro (3) | Copa do Brasil (5),,FATA Copa Americana S177,11
+357,,Monsluxe,https://footballmanagementultra.com/club/27228449/,,FITA RoW League (1) | 中超联赛 (4) | China Supercup (6),,中超联赛 S177,11
+358,,Vlatko United,https://footballmanagementultra.com/club/27011895/,,Allsvenskan (4) | Svenska Cupen (7),,Svenska Cupen S177,11
+359,,™ Ř€ΔŁ ΜΔĐŘƗĐ. ĐŽ ™,https://footballmanagementultra.com/club/21857673/,,FITA RoW Cup (1) | Première division (7) | Coupe d'Algérie (3),,Première division S176,11
+360,,FC KÜLT,https://footballmanagementultra.com/club/29158244/,,Nationaldivisioun (6) | Coupe de Luxembourg (5),,Nationaldivisioun S176,11
+361,,FC Lang Holz Bitburg e.V.,https://footballmanagementultra.com/club/11582730,,Bundesliga (5) | DFB-Pokal (6),,Bundesliga S176,11
+362,,Real Panamà,https://footballmanagementultra.com/club/18008879/,,Liga Panameña de Fútbol (7) | National Cup (4),,Liga Panameña de Fútbol S175,11
+363,,FC Movers,https://footballmanagementultra.com/club/19093925/,,RSA Premiership (5) | Cup of South Africa (6),,RSA Premiership S172,11
+364,,Бакаджик,https://footballmanagementultra.com/club/7934942,,А-Професионална Футболна Група (4) | Cup of Bulgaria (7),,Cup of Bulgaria S171,11
+365,,sollefteå gif,https://footballmanagementultra.com/club/10480212/,,Allsvenskan (5) | Svenska Cupen (6),,Svenska Cupen S170,11
+366,,Lokomotiv Septemvri,https://footballmanagementultra.com/club/19898726,,А-Професионална Футболна Група (6) | Cup of Bulgaria (5),,А-Професионална Футболна Група S169,11
+367,,GALLARDETA.FC,https://footballmanagementultra.com/club/22751352/,,FATA Copa Americana (2) | Primera División (3) | Copa Argentina (6),,Primera División S168,11
+368,,S.E. Nemveno,https://footballmanagementultra.com/club/26015246/,,FATA Liberty League (1) | FATA Copa Americana (2) | Campeonato Brasileiro (3) | Copa do Brasil (5),,Copa do Brasil S165,11
+369,,A.S Roma,https://footballmanagementultra.com/club/3914760/,,V-League (7) | Cúp Quốc Gia Việt Nam (4),,Cúp Quốc Gia Việt Nam S132,11
+370,,BVB09,https://footballmanagementultra.com/club/7057283/,,Unión Nacional de Fútbol (3) | National Cup (8),,National Cup S107,11
+371,,©Boca Juniors®,https://footballmanagementultra.com/club/12082996/,,Unión Nacional de Fútbol (3) | National Cup (8),,National Cup S94,11
+372,,Fc. Rotterdam,https://footballmanagementultra.com/club/11267054/,,Eredivisie (7) | Nederlandse Beker (4),,Eredivisie S86,11
+373,,MP Oran,https://footballmanagementultra.com/club/2302254,,Ligue 1 (7) | Coupe de France (4),,Ligue 1 S31,11
+374,,☜☆☞FⒸ PⒽⓄⒺⓃⒾⓍ☜☆☞,https://footballmanagementultra.com/club/26475214/,,Prva Crnogorska Fudbalska Liga (5) | Cup of Montenegro (5),,Prva Crnogorska Fudbalska Liga S178,10
+375,,SC Germania Hamburg,https://footballmanagementultra.com/club/16535342,,Bundesliga (4) | DFB-Pokal (6),,Bundesliga S178,10
+376,,RB Bear Team,https://footballmanagementultra.com/club/11875232,,Ligue 1 (2) | Coupe de France (8),,Coupe de France S178,10
+377,,БИЗОНЫ,https://footballmanagementultra.com/club/22567541/,,Premier League (3) | National Cup (7),,Premier League S177,10
+378,,FC XEVSURETI,https://footballmanagementultra.com/club/10013037/,,უმაღლესი ლიგა (4) | Georgian Cup (6),,Georgian Cup S177,10
+379,,Club Deportivo Municipal,https://footballmanagementultra.com/club/10869512/,,Liga Nacional de Fútbol de Guatemala (3) | National Cup (7),,National Cup S177,10
+380,,Atletico Stars,https://footballmanagementultra.com/club/12605884/,,Premier League (2) | Chad Cup (8),,Chad Cup S167,10
+381,,FC PERSEPOLIS,https://footballmanagementultra.com/club/25610236/,,Persian Gulf Cup (5) | Hazfi Cup (5),,Hazfi Cup S162,10
+382,,SPARTANS F.C,https://footballmanagementultra.com/club/16830857/,,A-League (4) | Australian Cup (6),,Australian Cup S160,10
+383,,Luchadores,https://footballmanagementultra.com/club/20359956/,,Botola (5) | Coupe du Trône (5),,Botola S158,10
+384,,Newells,https://footballmanagementultra.com/club/10851673/,,FATA Copa Americana (2) | Primera División (3) | Copa Argentina (5),,Primera División S155,10
+385,,Big Cat Father,https://footballmanagementultra.com/club/25541062,,Vysshaya Liga (6) | Cup of Belarus (4),,Vysshaya Liga S144,10
+386,,FC Juventus Štrbské Pleso,https://footballmanagementultra.com/club/3443206/,,Super Liga (3) | Slovenský Pohár (7),,Slovenský Pohár S144,10
+387,,Maiac US,https://footballmanagementultra.com/club/70854/,,Super Liga (4) | Cupa Moldovei (6),,Cupa Moldovei S93,10
+388,,Blau Grana,https://footballmanagementultra.com/club/31751/,,SNL (7) | Pokal Hervis (3),,SNL S83,10
+389,,FAST AND FURIOUS F.C,https://footballmanagementultra.com/club/576712,,Primera División (5) | Copa del Rey (5),,Copa del Rey S30,10
+390,,Racing Club de Brunei City,https://footballmanagementultra.com/club/28487358/,,Premier League (7) | National Cup (2),,Premier League S178,9
+391,,Deportivo Linopetra,https://footballmanagementultra.com/club/29208110/,,Cypriot 1. Division (6) | Kýpello Kýprou (3),,Kýpello Kýprou S178,9
+392,,Brunei Warriors,https://footballmanagementultra.com/club/28656405/,,Premier League (3) | National Cup (6),,National Cup S176,9
+393,,Gharbin FC,https://footballmanagementultra.com/club/13035646/,,Premier League (3) | GFA Cup (6),,GFA Cup S176,9
+394,,Alania Seria,https://footballmanagementultra.com/club/27053787/,,Premier League (5) | National Cup (4),,Premier League S175,9
+395,,Red Dogs DDB,https://footballmanagementultra.com/club/21254878/,,UETA Cup (1) | Liga I (2) | Cupa României (6),,Liga I S162,9
+396,,Derry Boyz,https://footballmanagementultra.com/club/25863580/,,IFA Premiership (6) | The Irish Cup (3),,The Irish Cup S159,9
+397,,AC Steelers Roudnice,https://footballmanagementultra.com/club/15703971/,,1. Liga (4) | Pohár CMFS (5),,1. Liga S151,9
+398,,FK Gladiators Trenčín,https://footballmanagementultra.com/club/17255999/,,Super Liga (6) | Slovenský Pohár (3),,Super Liga S149,9
+399,,?? ??????,https://footballmanagementultra.com/club/18031968,,Vysshaya Liga (4) | Cup of Belarus (5),,Cup of Belarus S138,9
+400,,Dinamo Minsk,https://footballmanagementultra.com/club/13244028,,Vysshaya Liga (3) | Cup of Belarus (6),,Vysshaya Liga S135,9
+401,,1994 Nazl4e Ultimate Ultra,https://footballmanagementultra.com/club/4133286/,,Super Liga Girabola (5) | Copa de Angola (4),,Super Liga Girabola S127,9
+402,,"Pubiruusut,TURKU",https://footballmanagementultra.com/club/8501507,,Veikkausliiga (5) | Suomen Cup (4),,Suomen Cup S119,9
+403,,Σιμωνίδης München,https://footballmanagementultra.com/club/116717,,Bundesliga (4) | DFB-Pokal (5),,DFB-Pokal S94,9
+404,,TurboKozak Legionowo,https://footballmanagementultra.com/club/2906026/,,Ekstraklasa (3) | Puchar Polski (6),,Puchar Polski S83,9
+405,,Zulfi United,https://footballmanagementultra.com/club/597993/,,FITA RoW League (1) | FITA RoW Cup (3) | Saudi Crown Prince Cup (5),,Saudi Crown Prince Cup S35,9
+406,,Narkotika FC,https://footballmanagementultra.com/club/16948/,,FITA RoW Cup (2) | Liga Premier Indonesia (3) | Piala Indonesia (4),,Liga Premier Indonesia S27,9
+407,,Yong Sports Academy (YOSA),https://footballmanagementultra.com/club/27176058/,,MTN Elite One (5) | National Cup (3),,MTN Elite One S178,8
+408,,Sporting Strabane F.C.,https://footballmanagementultra.com/club/11507206/,,IFA Premiership (3) | The Irish Cup (5),,IFA Premiership S178,8
+409,,Mong Kok United,https://footballmanagementultra.com/club/29216284/,,香港超級足球聯賽 (3) | HKFA Cup (5),,HKFA Cup S178,8
+410,,sporting KAYSERi sk,https://footballmanagementultra.com/club/19147135/,,Süper Lig (4) | Türkiye Kupasi (4),,Süper Lig S177,8
+411,,FC Dorenskyi,https://footballmanagementultra.com/club/26607914/,,Premyer Liha (5) | Ukraina Cup (3),,Ukraina Cup S177,8
+412,,Castle Of Locks,https://footballmanagementultra.com/club/20282852/,,Unión Nacional de Fútbol (2) | National Cup (6),,National Cup S177,8
+413,,ЦСКА,https://footballmanagementultra.com/club/11903294/,,РФПЛ (2) | Cup of Russia (6),,Cup of Russia S177,8
+414,,FC Mokrino Macedonia,https://footballmanagementultra.com/club/13462906/,,Прва Лига (4) | Cup of Macedonia (4),,Прва Лига S176,8
+415,,ElMass,https://footballmanagementultra.com/club/26132397/,,CLP-1 (3) | Coupe de Tunisie (5),,Coupe de Tunisie S176,8
+416,,West Albany GS,https://footballmanagementultra.com/club/27387051/,,Major League (2) | US Open Cup (6),,US Open Cup S175,8
+417,,The Hunters,https://footballmanagementultra.com/club/14313462/,,Egyptian Premier League (5) | Egypt Cup (3),,Egyptian Premier League S174,8
+418,,FC Barcelona,https://footballmanagementultra.com/club/12605827/,,Premier League (5) | Chad Cup (3),,Premier League S166,8
+419,,Hajrá Magyarok,https://footballmanagementultra.com/club/21441349/,,OFC Premier League (2) | National Cup (6),,National Cup S159,8
+420,,Chibchas FC,https://footballmanagementultra.com/club/13977220/,,Copa Venezuela (8),,Copa Venezuela S157,8
+421,,Nennius_Hotspur,https://footballmanagementultra.com/club/6391564/,,RSA Premiership (2) | Cup of South Africa (6),,Cup of South Africa S148,8
+422,,F.C. Iraklis 1908,https://footballmanagementultra.com/club/13419126/,,Α Εθνικη (3) | Hellas Cup (5),,Hellas Cup S139,8
+423,,Inter Club Georgia,https://footballmanagementultra.com/club/579040/,,უმაღლესი ლიგა (1) | Georgian Cup (7),,Georgian Cup S108,8
+424,,F.F.F,https://footballmanagementultra.com/club/9678534/,,Premier League (5) | Al-Amir Cup (3),,Premier League S97,8
+425,,FC ANNECY,https://footballmanagementultra.com/club/10791072,,Ligue 1 (5) | Coupe de France (2),,Ligue 1 S178,7
+426,,FK Srbija Luzern,https://footballmanagementultra.com/club/24864034/,,Super League (5) | Swiss Cup (2),,Super League S178,7
+427,,IRON MAIDEN,https://footballmanagementultra.com/club/30451936/,,Premier League (4) | NZ Cup (3),,Premier League S178,7
+428,,RaNiVoLi,https://footballmanagementultra.com/club/28914644/,,Ligat HaAl (3) | Gevi'ah Ha'Medina (4),,Ligat HaAl S178,7
+429,,Tebet United,https://footballmanagementultra.com/club/27715716/,,Liga Premier Indonesia (2) | Piala Indonesia (5),,Liga Premier Indonesia S178,7
+430,,RED WOLF,https://footballmanagementultra.com/club/28859343/,,Liga Nacional de Fútbol de Guatemala (6) | National Cup (1),,National Cup S178,7
+431,,Beginner FC,https://footballmanagementultra.com/club/27880572/,,Premier League (2) | The English Cup (5),,The English Cup S178,7
+432,,The Polemarch,https://footballmanagementultra.com/club/29329720/,,Premier League (5) | The English Cup (2),,Premier League S177,7
+433,,F.K.SINAN SAKIĆ,https://footballmanagementultra.com/club/20958085/,,Super League (4) | Swiss Cup (3),,Super League S177,7
+434,,Muszynianka Magnezowo,https://footballmanagementultra.com/club/25195437/,,WI Premier League (3) | National Cup (4),,National Cup S175,7
+435,,"FC""Chornobay""",https://footballmanagementultra.com/club/15665219/,,Premyer Liha (4) | Ukraina Cup (3),,Premyer Liha S174,7
+436,,Borussia Dortmund,https://footballmanagementultra.com/club/26458295/,,Première division (4) | Coupe d'Algérie (3),,Coupe d'Algérie S174,7
+437,,A.C. MILAN,https://footballmanagementultra.com/club/4042185/,,Super Liga (3) | Slovenský Pohár (4),,Slovenský Pohár S171,7
+438,,SRS United,https://footballmanagementultra.com/club/6303129/,,I-League (3) | Cup of India (4),,Cup of India S171,7
+439,,Westbury United,https://footballmanagementultra.com/club/13631564,,Premier League (4) | The English Cup (3),,Premier League S170,7
+440,,România Revoluțion C.F.,https://footballmanagementultra.com/club/25983017/,,Jordanian Pro League (5) | Jordan Cup (2),,Jordanian Pro League S169,7
+441,,NK Mika Zagreb,https://footballmanagementultra.com/club/27121819,,1. HNL (3) | Cup of Croatia (4),,1. HNL S168,7
+442,,One Piece,https://footballmanagementultra.com/club/12579701/,,GFA Cup (7),,GFA Cup S168,7
+443,,A.C Tucupita,https://footballmanagementultra.com/club/26085159/,,Primera División (4) | Copa Venezuela (3),,Copa Venezuela S167,7
+444,,Berazategui,https://footballmanagementultra.com/club/25373101/,,Premier League (1) | Jamaican Cup (6),,Jamaican Cup S167,7
+445,,Bourdj Bou Arreridj City,https://footballmanagementultra.com/club/24463868/,,Première division (3) | Coupe d'Algérie (4),,Coupe d'Algérie S151,7
+446,,Bara Fc,https://footballmanagementultra.com/club/17997174/,,Persian Gulf Cup (4) | Hazfi Cup (3),,Hazfi Cup S148,7
+447,,Tegal Bahari Fc,https://footballmanagementultra.com/club/23540588/,,J. League Division 1 (3) | Cup of Japan (4),,J. League Division 1 S141,7
+448,,Piter United,https://footballmanagementultra.com/club/12721989/,,РФПЛ (2) | Cup of Russia (5),,РФПЛ S141,7
+449,,Scottish Fc,https://footballmanagementultra.com/club/12571811,,Scottish Premier League (2) | The Scottish Cup (5),,The Scottish Cup S123,7
+450,,Fier.city,https://footballmanagementultra.com/club/10713717,,Superliga (4) | Kupa e Shqipërisë (3),,Kupa e Shqipërisë S96,7
+451,,Bakır Gençlerbirliği,https://footballmanagementultra.com/club/13178263/,,Süper Lig (6) | Türkiye Kupasi (1),,Süper Lig S94,7
+452,,Nieva,https://footballmanagementultra.com/club/9088911/,,FATA Copa Americana (2) | Primera División (2) | Copa Argentina (3),,FATA Copa Americana S71,7
+453,,Dinamo Bucuresti,https://footballmanagementultra.com/club/579112/,,Premier League (1) | GFA Cup (6),,GFA Cup S46,7
+454,,PANATHINAIKOS,https://footballmanagementultra.com/club/26105643/,,Α Εθνικη (4) | Hellas Cup (2),,Α Εθνικη S178,6
+455,,ChesleaFC,https://footballmanagementultra.com/club/6958719/,,A-League (3) | Australian Cup (3),,A-League S178,6
+456,,FC Lux,https://footballmanagementultra.com/club/29106130/,,Nationaldivisioun (3) | Coupe de Luxembourg (3),,Nationaldivisioun S178,6
+457,,FK Volja,https://footballmanagementultra.com/club/8440053,,Premijer liga (3) | Kup BiH (3),,Premijer liga S178,6
+458,,War Eagles F.C.,https://footballmanagementultra.com/club/30281421/,,城市A級聯賽 (3) | National Cup (3),,城市A級聯賽 S178,6
+459,,Bogotà Rangers FC,https://footballmanagementultra.com/club/28012679/,,Categoría Primera A (2) | Copa Colombia (4),,Categoría Primera A S178,6
+460,,Carthage United,https://footballmanagementultra.com/club/24596156/,,CLP-1 (2) | Coupe de Tunisie (4),,CLP-1 S178,6
+461,,C.C Tseung Kwan O,https://footballmanagementultra.com/club/15884372/,,香港超級足球聯賽 (3) | HKFA Cup (3),,香港超級足球聯賽 S177,6
+462,,FC Auvinyà,https://footballmanagementultra.com/club/28360753/,,Campionat de Lliga (3) | Copa Constitució (3),,Campionat de Lliga S177,6
+463,,The End Story,https://footballmanagementultra.com/club/30078049/,,香港超級足球聯賽 (3) | HKFA Cup (3),,香港超級足球聯賽 S176,6
+464,,shevardeni,https://footballmanagementultra.com/club/7854953/,,უმაღლესი ლიგა (1) | Georgian Cup (5),,Georgian Cup S176,6
+465,,Bhumi-Skye-Sea,https://footballmanagementultra.com/club/19481263/,,FITA RoW Cup (1) | Liga Premier Indonesia (1) | Piala Indonesia (4),,FITA RoW Cup S175,6
+466,,Casagrande FC,https://footballmanagementultra.com/club/8298805/,,Norgesmesterskapet (6),,Norgesmesterskapet S174,6
+467,,ZAMALEK SC,https://footballmanagementultra.com/club/29456892/,,Jordanian Pro League (3) | Jordan Cup (3),,Jordanian Pro League S171,6
+468,,WOLVES F.C.,https://footballmanagementultra.com/club/20132471/,,Liga Nacional de Fútbol de Guatemala (2) | National Cup (4),,National Cup S171,6
+469,,1. FC Entenhausen,https://footballmanagementultra.com/club/6700407,,Bundesliga (1) | DFB-Pokal (5),,DFB-Pokal S160,6
+470,,FK Buducnost Podgorica,https://footballmanagementultra.com/club/26916782/,,Prva Crnogorska Fudbalska Liga (4) | Cup of Montenegro (2),,Prva Crnogorska Fudbalska Liga S154,6
+471,,R.C. de Baton Rouge,https://footballmanagementultra.com/club/604048/,,US Open Cup (6),,US Open Cup S151,6
+472,,The Reds,https://footballmanagementultra.com/club/17398732/,,Super Liga (1) | Slovenský Pohár (5),,Slovenský Pohár S133,6
+473,,Blynd Alley Botswana,https://footballmanagementultra.com/club/18362312/,,Premier League (3) | FA Challenge Cup (3),,Premier League S124,6
+474,,ФК «Цемент»,https://footballmanagementultra.com/club/17626414/,,РФПЛ (3) | Cup of Russia (3),,РФПЛ S117,6
+475,,Mellieħa S.C.,https://footballmanagementultra.com/club/110843/,,Ekstraklasa (3) | Puchar Polski (3),,Puchar Polski S48,6
+476,,Metallurg Protaras,https://footballmanagementultra.com/club/27828660/,,Cypriot 1. Division (2) | Kýpello Kýprou (3),,Cypriot 1. Division S178,5
+477,,UTA ARAD,https://footballmanagementultra.com/club/26673029/,,香港超級足球聯賽 (2) | HKFA Cup (3),,香港超級足球聯賽 S178,5
+478,,Industriales La Habana,https://footballmanagementultra.com/club/29442651/,,Cuba Campeonato Nacional (2) | National Cup (3),,National Cup S178,5
+479,,Aiello del Sabato,https://footballmanagementultra.com/club/25839835/,,Veikkausliiga (3) | Suomen Cup (2),,Veikkausliiga S177,5
+480,,Kelantan United FC,https://footballmanagementultra.com/club/29280780/,,Liga Super Malaysia (2) | Cup of Malaysia (3),,Cup of Malaysia S177,5
+481,,** Freebird Cpt FC **,https://footballmanagementultra.com/club/24401923,,Beker / La Coupe (5),,Beker / La Coupe S174,5
+482,,FC Steaua,https://footballmanagementultra.com/club/21020403/,,Super Liga (3) | Cupa Moldovei (2),,Cupa Moldovei S173,5
+483,,The Beef,https://footballmanagementultra.com/club/13856105,,Premier League (1) | The English Cup (4),,The English Cup S170,5
+484,,club nebun,https://footballmanagementultra.com/club/9678848/,,Premier League (1) | Cup of Kazakhstan (4),,Cup of Kazakhstan S169,5
+485,,LA RAZITA F.C.,https://footballmanagementultra.com/club/15242349/,,Liga Azteca (1) | Copa Maya (4),,Copa Maya S167,5
+486,,Cremonese,https://footballmanagementultra.com/club/12924891/,,Serie A (3) | Coppa Italia (2),,Serie A S165,5
+487,,F.C Olymp,https://footballmanagementultra.com/club/12722686/,,РФПЛ (3) | Cup of Russia (2),,Cup of Russia S165,5
+488,,Zorros de Ecatepec F.C.,https://footballmanagementultra.com/club/22819413/,,Liga Azteca (1) | Copa Maya (4),,Copa Maya S164,5
+489,,pitbull hardcore,https://footballmanagementultra.com/club/24695308,,Campionat de Liiga (3) | Copa Constitució (2),,Campionat de Lliga S163,5
+490,,KOSHA (TAYPAK ZKO),https://footballmanagementultra.com/club/10877425/,,Premier League (1) | Cup of Kazakhstan (4),,Cup of Kazakhstan S163,5
+491,,Perna de Anão FC,https://footballmanagementultra.com/club/24594772/,,National Cup (5),,National Cup S161,5
+492,,FC Costa binks,https://footballmanagementultra.com/club/25372844/,,Premier Division (1) | Coupe de Côte d'Ivoire (4),,Premier Division S159,5
+493,,Falcons Al Kharj,https://footballmanagementultra.com/club/19533738/,,Saudi Pro League (2) | Saudi Crown Prince Cup (3),,Saudi Pro League S158,5
+494,,Delta Academy™,https://footballmanagementultra.com/club/17838186/,,Α Εθνικη (2) | Hellas Cup (3),,Hellas Cup S155,5
+495,,AMAL Hay Mohammadi,https://footballmanagementultra.com/club/12530689/,,Botola (3) | Coupe du Trône (2),,Coupe du Trône S146,5
+496,,Norðskáli I.F.,https://footballmanagementultra.com/club/25698445/,,Effodeildin (4) | Pokalturneringen (1),,Effodeildin S145,5
+497,,Brösöc,https://footballmanagementultra.com/club/12094131/,,Nemzeti Bajnokság I (2) | Magyar Kupa (3),,Nemzeti Bajnokság I S143,5
+498,,RAYADOS,https://footballmanagementultra.com/club/2090252/,,Liga Azteca (3) | Copa Maya (2),,Liga Azteca S142,5
+499,,Gimnasia y Tiro Salta,https://footballmanagementultra.com/club/14031737/,,FATA Copa Americana (3) | Copa Argentina (2),,FATA Copa Americana S130,5
+500,,DIAS FC,https://footballmanagementultra.com/club/9551215/,,UETA Champions Cup (1) | Α Εθνικη (1) | Hellas Cup (3),,Hellas Cup S125,5
+501,,Deportivo Pelotazo,https://footballmanagementultra.com/club/6382878/,,Campeonato Uruguayo (2) | Copa Uruguay (3),,Copa Uruguay S81,5
+502,,Black@White,https://footballmanagementultra.com/club/3009331,,А-Професионална Футболна Група (3) | Cup of Bulgaria (2),,Cup of Bulgaria S48,5
+503,,Calcio Champagne,https://footballmanagementultra.com/club/26829473/,,Premier League (3) | Tazza Ta' Malta (1),,Premier League S178,4
+504,,"FC,,Odesa,,",https://footballmanagementultra.com/club/27503499/,,Premyer Liha (3) | Ukraina Cup (1),,Premyer Liha S178,4
+505,,BULLET CLUB,https://footballmanagementultra.com/club/9683599/,,Copa Maya (4),,Copa Maya S178,4
+506,,The Carthage,https://footballmanagementultra.com/club/29758045/,,CLP-1 (4),,CLP-1 S177,4
+507,,Pfk Kompany,https://footballmanagementultra.com/club/14634249/,,Ekstraklasa (1) | Puchar Polski (3),,Ekstraklasa S177,4
+508,,Royal Barcelona FC,https://footballmanagementultra.com/club/28597421/,,Philippines Cup (4),,Philippines Cup S177,4
+509,,frankieFC,https://footballmanagementultra.com/club/5599114/,,A-League (1) | Australian Cup (3),,Australian Cup S176,4
+510,,IFK Inter Astara,https://footballmanagementultra.com/club/17026426,,Premyer Liqa (1) | Azerbaijan Cup (3),,Azerbaijan Cup S176,4
+511,,F.C. Volgar Astrakhan,https://footballmanagementultra.com/club/5157940/,,РФПЛ (1) | Cup of Russia (3),,РФПЛ S175,4
+512,,N.K. Klokočevac,https://footballmanagementultra.com/club/10621190,,1. HNL (1) | Cup of Croatia (3),,Cup of Croatia S175,4
+513,,βα7αƦ Ŧc,https://footballmanagementultra.com/club/18684405/,,Dawri Al-Nokhba (1) | National Cup (3),,National Cup S175,4
+514,,Saint Andrew Athl,https://footballmanagementultra.com/club/29923136/,,Premier League (3) | NZ Cup (1),,Premier League S173,4
+515,,Troyes - ESTAC,https://footballmanagementultra.com/club/27184899/,,Ligue 1 (3) | Coupe de France (1),,Ligue 1 S172,4
+516,,KF Besa,https://footballmanagementultra.com/club/28596854/,,UETA Champions Cup (1) | Superliga (1) | Kupa e Shqipërisë (2),,UETA Champions Cup S171,4
+517,,FC Wien,https://footballmanagementultra.com/club/7276097,,Pokal von Österreich (4),,Pokal von Österreich S171,4
+518,,EranioFc,https://footballmanagementultra.com/club/27664139/,,Ligat HaAl (2) | Gevi'ah Ha'Medina (2),,Ligat HaAl S170,4
+519,,Zmarnowane Talenty,https://footballmanagementultra.com/club/20440553/,,Ekstraklasa (4),,Ekstraklasa S169,4
+520,,FC Gouxie,https://footballmanagementultra.com/club/27620671/,,城市A級聯賽 (2) | National Cup (2),,National Cup S169,4
+521,,Ouarzazat G.S,https://footballmanagementultra.com/club/26526425/,,Botola (1) | Coupe du Trône (3),,Coupe du Trône S169,4
+522,,Nelson F.C,https://footballmanagementultra.com/club/8571438/,,Premier League (2) | NZ Cup (2),,Premier League S168,4
+523,,Ultras Bodö,https://footballmanagementultra.com/club/28640400/,,Allsvenskan (1) | Svenska Cupen (3),,Svenska Cupen S168,4
+524,,HavreAC,https://footballmanagementultra.com/club/13149755,,Ligue 1 (1) | Coupe de France (3),,Ligue 1 S167,4
+525,,Alba's Pride FC,https://footballmanagementultra.com/club/25017433,,Scottish Premier League (2) | The Scottish Cup (2),,The Scottish Cup S167,4
+526,,J.B Padu,https://footballmanagementultra.com/club/23547244/,,Liga Super Malaysia (2) | Cup of Malaysia (2),,Liga Super Malaysia S163,4
+527,,FC STARDEK,https://footballmanagementultra.com/club/19923531/,,Latvijas kauss (4),,Latvijas kauss S163,4
+528,,F.C.SalahKing,https://footballmanagementultra.com/club/18454050/,,Botola (1) | Coupe du Trône (3),,Coupe du Trône S161,4
+529,,FC Molodechno,https://footballmanagementultra.com/club/14334374,,Vysshaya Liga (1) | Cup of Belarus (3),,Cup of Belarus S160,4
+530,,Seria F.C.V.,https://footballmanagementultra.com/club/4059236/,,Premier League (1) | National Cup (3),,Premier League S158,4
+531,,Megas Alexandros Xiropotamou,https://footballmanagementultra.com/club/10376067/,,Α Εθνικη (1) | Hellas Cup (3),,Hellas Cup S157,4
+532,,Borussia Dortmund,https://footballmanagementultra.com/club/24454691/,,Bahraini Premier League (2) | King's Cup (2),,King's Cup S151,4
+533,,BvB@dZ,https://footballmanagementultra.com/club/14272391/,,Première division (1) | Coupe d'Algérie (3),,Première division S148,4
+534,,F.C. Barcelona,https://footballmanagementultra.com/club/25291215/,,SNL (1) | Pokal Hervis (3),,Pokal Hervis S147,4
+535,,FC Bots,https://footballmanagementultra.com/club/5626675,,Pro League (1) | Beker / La Coupe (3),,Beker / La Coupe S145,4
+536,,F.C Kul-Sport Toruń,https://footballmanagementultra.com/club/14308951/,,Ekstraklasa (3) | Puchar Polski (1),,Ekstraklasa S143,4
+537,,FC PRISHTINA,https://footballmanagementultra.com/club/14290059,,Superliga (2) | Kupa e Shqipërisë (2),,Superliga S137,4
+538,,CURE,https://footballmanagementultra.com/club/7824379/,,Super Liga Srbije (1) | Kup Srbije (3),,Kup Srbije S135,4
+539,,C.D. Los Pájaros,https://footballmanagementultra.com/club/11148709,,Copa del Rey (4),,Copa del Rey S125,4
+540,,ESTEGHLAL TEHRAN FC,https://footballmanagementultra.com/club/4976112/,,Hazfi Cup (4),,Hazfi Cup S119,4
+541,,Kalniste Rangers,https://footballmanagementultra.com/club/5664883/,,National Football League (1) | Battle of the Giants (3),,Battle of the Giants S118,4
+542,,·Manchester·United·,https://footballmanagementultra.com/club/15404272/,,Primera División (1) | Copa Venezuela (3),,Copa Venezuela S86,4
+543,,Hodász FC,https://footballmanagementultra.com/club/11391991/,,Magyar Kupa (4),,Magyar Kupa S82,4
+544,,Chieti Calcio,https://footballmanagementultra.com/club/3917715/,,Campionato Sammarinese (1) | Coppa Titano (3),,Coppa Titano S34,4
+545,,Złote Kalesony,https://footballmanagementultra.com/club/30380025/,,Liga Panameña de Fútbol (2) | National Cup (1),,Liga Panameña de Fútbol S178,3
+546,,Detona F.C,https://footballmanagementultra.com/club/30306079/,,Liga Nacional de Fútbol de Guatemala (1) | National Cup (2),,Liga Nacional de Fútbol de Guatemala S178,3
+547,,ASD VALLE MARTELLA,https://footballmanagementultra.com/club/27073207/,,Serie A (1) | Coppa Italia (2),,Coppa Italia S178,3
+548,,F.C.Toulouse,https://footballmanagementultra.com/club/30208674/,,Liga Panameña de Fútbol (1) | National Cup (2),,National Cup S178,3
+549,,KF Fortuna Hasanbeg,https://footballmanagementultra.com/club/30484671/,,Прва Лига (1) | Cup of Macedonia (2),,Cup of Macedonia S178,3
+550,,PAOK FC,https://footballmanagementultra.com/club/28367268/,,National Cup (3),,National Cup S178,3
+551,,Hubba FC,https://footballmanagementultra.com/club/21256494/,,Allsvenskan (2) | Svenska Cupen (1),,Allsvenskan S177,3
+552,,✠ VASCAXÚ-ES ✠™,https://footballmanagementultra.com/club/29946771/,,Campeonato Brasileiro (1) | Copa do Brasil (2),,Campeonato Brasileiro S177,3
+553,,Borisfen US,https://footballmanagementultra.com/club/23305074/,,Premyer Liha (1) | Ukraina Cup (2),,Premyer Liha S177,3
+554,,Eintracht Kanye,https://footballmanagementultra.com/club/23668368/,,FA Challenge Cup (3),,FA Challenge Cup S176,3
+555,,FC PHOENIX,https://footballmanagementultra.com/club/29045461/,,National Cup (3),,National Cup S176,3
+556,,Caminito Juniors,https://footballmanagementultra.com/club/27841782/,,Premier League (1) | Jamaican Cup (2),,Jamaican Cup S174,3
+557,,Chaturanga F.C.,https://footballmanagementultra.com/club/13246001/,,Copa Chile (3),,Copa Chile S174,3
+558,,orcasitas f.c,https://footballmanagementultra.com/club/27235139,,Primera División (2) | Copa del Rey (1),,Primera División S173,3
+559,,Sporting Clube Pryamus,https://footballmanagementultra.com/club/16187120/,,National Cup (3),,National Cup S173,3
+560,,TR1920,https://footballmanagementultra.com/club/27641754,,Superliga (2) | Kupa e Shqipërisë (1),,Superliga S172,3
+561,,SC Mils 05,https://footballmanagementultra.com/club/13501519,,Pokal von Österreich (3),,Pokal von Österreich S170,3
+562,,Real Cumpariell,https://footballmanagementultra.com/club/11196700/,,Serie A (1) | Coppa Italia (2),,Coppa Italia S168,3
+563,,Polonia Bytom,https://footballmanagementultra.com/club/10120293/,,Puchar Polski (3),,Puchar Polski S168,3
+564,,Yeranos Futbol Club,https://footballmanagementultra.com/club/25534729/,,Premier League (1) | Armenia Cup (2),,Premier League S167,3
+565,,MENGOBOLL FC,https://footballmanagementultra.com/club/28897824/,,Campeonato Brasileiro (3),,Campeonato Brasileiro S166,3
+566,,Paris Saint Germain,https://footballmanagementultra.com/club/26344754/,,Ligue 1 (2) | Coupe de France (1),,Ligue 1 S166,3
+567,,FC SJENJAK UNITED,https://footballmanagementultra.com/club/4088941,,1. HNL (1) | Cup of Croatia (2),,Cup of Croatia S166,3
+568,,BLACK STARS,https://footballmanagementultra.com/club/17231310/,,უმაღლესი ლიგა (3),,უმაღლესი ლიგა S165,3
+569,,Real Manneo,https://footballmanagementultra.com/club/18737308/,,Úrvalsdeild Karla (2) | Cup of Iceland (1),,Úrvalsdeild Karla S165,3
+570,,Motown ST,https://footballmanagementultra.com/club/18849276/,,GFA Cup (3),,GFA Cup S165,3
+571,,Šrd Miljevci,https://footballmanagementultra.com/club/27837582,,1. HNL (2) | Cup of Croatia (1),,1. HNL S164,3
+572,,MILAN(albania),https://footballmanagementultra.com/club/24449983,,Superliga (1) | Kupa e Shqipërisë (2),,Superliga S164,3
+573,,ALF,https://footballmanagementultra.com/club/16425132/,,Premyer Liha (1) | Ukraina Cup (2),,Ukraina Cup S164,3
+574,,OLYMPIQUE DE YAOUNDÉ,https://footballmanagementultra.com/club/20281437/,,MTN Elite One (1) | National Cup (2),,National Cup S163,3
+575,,CORVINUL HD,https://footballmanagementultra.com/club/24285338/,,Cupa României (3),,Cupa României S160,3
+576,,Hutnik&Magdeburg,https://footballmanagementultra.com/club/9508667,,DFB-Pokal (3),,DFB-Pokal S159,3
+577,,GUABIRA,https://footballmanagementultra.com/club/25254309/,,National Cup (3),,National Cup S158,3
+578,,bakhmaro fc,https://footballmanagementultra.com/club/22650944/,,Premier League (1) | National Cup (2),,Premier League S157,3
+579,,raja outat el haj,https://footballmanagementultra.com/club/9062292/,,Botola (1) | Coupe du Trône (2),,Botola S157,3
+580,,FK Ostravak Hrabovský ultra,https://footballmanagementultra.com/club/20938687,,Premier League (2) | Armenia Cup (1),,Armenia Cup S157,3
+581,,Real Catania,https://footballmanagementultra.com/club/22810016/,,Ligat HaAl (3),,Ligat HaAl S155,3
+582,,Gorica F.C.,https://footballmanagementultra.com/club/8706451,,Superliga (2) | Kupa e Shqipërisë (1),,Kupa e Shqipërisë S153,3
+583,,AC Mahfoud™°,https://footballmanagementultra.com/club/12744098/,,Botola (2) | Coupe du Trône (1),,Coupe du Trône S150,3
+584,,kallang united,https://footballmanagementultra.com/club/24439624/,,Cup of Singapore (3),,Cup of Singapore S149,3
+585,,***GÖKYÜZÜSPOR***,https://footballmanagementultra.com/club/14373663/,,Süper Lig (1) | Türkiye Kupasi (2),,Türkiye Kupasi S148,3
+586,,Turma do Bairro,https://footballmanagementultra.com/club/25645361/,,Campeonato Brasileiro (2) | Copa do Brasil (1),,Campeonato Brasileiro S146,3
+587,,Trueno C.F.,https://footballmanagementultra.com/club/13860275,,Primera División (3),,Primera División S141,3
+588,,Phoenix Rising,https://footballmanagementultra.com/club/15350909/,,Major League (1) | US Open Cup (2),,US Open Cup S140,3
+589,,アビスパ福岡,https://footballmanagementultra.com/club/22550396/,,J. League Division 1 (1) | Cup of Japan (2),,J. League Division 1 S139,3
+590,,*IBiondo*,https://footballmanagementultra.com/club/16753290/,,Coppa Italia (3),,Coppa Italia S132,3
+591,,"F,K. RADNIČKI LUKAVAC",https://footballmanagementultra.com/club/20996933,,Vysshaya Liga (1) | Cup of Belarus (2),,Cup of Belarus S130,3
+592,,Champions,https://footballmanagementultra.com/club/23378245,,Primera División (2) | Copa del Rey (1),,Primera División S129,3
+593,,⭐ © ⭐ ÇORUM FK ⭐ © ⭐,https://footballmanagementultra.com/club/19294076/,,Türkiye Kupasi (3),,Türkiye Kupasi S128,3
+594,,KeadyUtd,https://footballmanagementultra.com/club/13140016,,Premier League (1) | The English Cup (2),,Premier League S121,3
+595,,Club Lerdo de Tejada,https://footballmanagementultra.com/club/11409801/,,Copa Maya (3),,Copa Maya S120,3
+596,,Dunav Rousse,https://footballmanagementultra.com/club/8217202,,Cup of Bulgaria (3),,Cup of Bulgaria S120,3
+597,,• VɅKɅ CLUB ᴬᴸ •,https://footballmanagementultra.com/club/15555391,,Superliga (1) | Kupa e Shqipërisë (2),,Kupa e Shqipërisë S115,3
+598,,Lirabollen BK,https://footballmanagementultra.com/club/8306486/,,Allsvenskan (2) | Svenska Cupen (1),,Svenska Cupen S99,3
+599,,SV Wölfe Euchen,https://footballmanagementultra.com/club/6951806,,Bundesliga (1) | DFB-Pokal (2),,Bundesliga S74,3
+600,,FC GÓRNIK BRZESZCZE,https://footballmanagementultra.com/club/3653832/,,Puchar Polski (3),,Puchar Polski S57,3
+601,,F.C. STEAUA NORDULUI,https://footballmanagementultra.com/club/142834/,,Liga I (2) | Cupa României (1),,Liga I S34,3
+602,,FK Alta,https://footballmanagementultra.com/club/72447/,,Eliteserien (1) | Norgesmesterskapet (2),,Eliteserien S25,3
+603,,Master X,https://footballmanagementultra.com/club/23677210/,,FITA RoW Cup (1) | Egyptian Premier League (1),,Egyptian Premier League S178,2
+604,,JALS.GEORGIA,https://footballmanagementultra.com/club/30517200/,,Cuba Campeonato Nacional (2),,Cuba Campeonato Nacional S178,2
+605,,A.S. A?bak,https://footballmanagementultra.com/club/30342080/,,Premier League (1) | Cup of Afghanistan (1),,Cup of Afghanistan S178,2
+606,,Ballarat City,https://footballmanagementultra.com/club/29198321/,,A-League (1) | Australian Cup (1),,Australian Cup S178,2
+607,,SSC Napoli,https://footballmanagementultra.com/club/25534724/,,Premier League (1) | Armenia Cup (1),,Armenia Cup S178,2
+608,,FC Pulheim 25,https://footballmanagementultra.com/club/28994090/,,National Cup (2),,National Cup S178,2
+609,,FENERBAHÇE,https://footballmanagementultra.com/club/19048700/,,National Cup (2),,National Cup S178,2
+610,,Gwardia Koszalin,https://footballmanagementultra.com/club/14566042/,,Puchar Polski (2),,Puchar Polski S178,2
+611,,RULLZ CLUJ,https://footballmanagementultra.com/club/29353936/,,UETA Cup (1) | Cupa României (1),,UETA Cup S177,2
+612,,Clerry hibernian,https://footballmanagementultra.com/club/29558234/,,The Scottish Cup (2),,The Scottish Cup S177,2
+613,,Armies,https://footballmanagementultra.com/club/28292628/,,RSA Premiership (1) | Cup of South Africa (1),,Cup of South Africa S176,2
+614,,Ancients Of Mu Mu,https://footballmanagementultra.com/club/28480463/,,Al-Amir Cup (2),,Al-Amir Cup S176,2
+615,,Fc Maluca,https://footballmanagementultra.com/club/26325021/,,Superligaen (1) | Pokalturneringen (1),,Superligaen S175,2
+616,,ASD Galliate Calcio 1911,https://footballmanagementultra.com/club/24829211/,,Serie A (1) | Coppa Italia (1),,Coppa Italia S175,2
+617,,OTJ Jamnik,https://footballmanagementultra.com/club/28404653/,,Slovenský Pohár (2),,Slovenský Pohár S175,2
+618,,VENI•VIDI•VICI,https://footballmanagementultra.com/club/26745454/,,Premier League (1) | GFA Cup (1),,GFA Cup S174,2
+619,,FC. Nisporeni,https://footballmanagementultra.com/club/27263858/,,Syrian Cup (2),,Syrian Cup S174,2
+620,,Rat79 FC,https://footballmanagementultra.com/club/13286148/,,National Cup (2),,National Cup S174,2
+621,,Xəzər Lənkəran Fc,https://footballmanagementultra.com/club/22089999,,Azerbaijan Cup (2),,Azerbaijan Cup S174,2
+622,,FC Neeskens,https://footballmanagementultra.com/club/28077923/,,Ligat HaAl (1) | Gevi'ah Ha'Medina (1),,Gevi'ah Ha'Medina S173,2
+623,,GALACTICII,https://footballmanagementultra.com/club/28744964/,,K-League (1) | Cup of Korea (1),,Cup of Korea S173,2
+624,,Kurupeti FC,https://footballmanagementultra.com/club/29208138/,,Cypriot 1. Division (1) | Kýpello Kýprou (1),,Kýpello Kýprou S173,2
+625,,Fc Flers,https://footballmanagementultra.com/club/13034814/,,Coupe de France (2),,Coupe de France S173,2
+626,,Sydney F.C.,https://footballmanagementultra.com/club/44096/,,Puchar Polski (2),,Puchar Polski S173,2
+627,,T.R.O.Y.,https://footballmanagementultra.com/club/16523263/,,Armenia Cup (2),,Armenia Cup S173,2
+628,,SC Minerul Uricani,https://footballmanagementultra.com/club/10691988/,,Super Liga (1) | Cupa Moldovei (1),,Super Liga S172,2
+629,,C.A. Central Yokohama,https://footballmanagementultra.com/club/24842761/,,Copa Maya (2),,Copa Maya S172,2
+630,,ESS,https://footballmanagementultra.com/club/24443694/,,Coupe de Tunisie (2),,Coupe de Tunisie S172,2
+631,,FC Alay Osh,https://footballmanagementultra.com/club/8084333/,,Campeonato Brasileiro (1) | Copa do Brasil (1),,Campeonato Brasileiro S170,2
+632,,Gaborone United Sporting Club,https://footballmanagementultra.com/club/25955227/,,FA Challenge Cup (2),,FA Challenge Cup S170,2
+633,,NEOS PYRGOS ACADEMY,https://footballmanagementultra.com/club/26869359/,,Hellas Cup (2),,Hellas Cup S170,2
+634,,FC Dogs,https://footballmanagementultra.com/club/11784765/,,Slovenský Pohár (2),,Slovenský Pohár S169,2
+635,,A.C.A.B.1312 F.C.,https://footballmanagementultra.com/club/24557200,,Vysshaya Liga (1) | Cup of Belarus (1),,Vysshaya Liga S168,2
+636,,RC STRASBOURG,https://footballmanagementultra.com/club/26344566/,,Ligue 1 (1) | Coupe de France (1),,Ligue 1 S168,2
+637,,Barbastau,https://footballmanagementultra.com/club/12640543/,,Premier League (1) | Cup of Kazakhstan (1),,Cup of Kazakhstan S167,2
+638,,KKS LECCH,https://footballmanagementultra.com/club/24733973/,,Puchar Polski (2),,Puchar Polski S166,2
+639,,Pfeddersheim,https://footballmanagementultra.com/club/18265686/,,Cup of Russia (2),,Cup of Russia S166,2
+640,,⚡ Turbina Ostrołęka ⚡,https://footballmanagementultra.com/club/23360678/,,Ekstraklasa (2),,Ekstraklasa S165,2
+641,,K Kickers F.C.,https://footballmanagementultra.com/club/26846965/,,WI Premier League (1) | National Cup (1),,WI Premier League S165,2
+642,,Alto Barinas AA,https://footballmanagementultra.com/club/2490151/,,Copa Venezuela (2),,Copa Venezuela S165,2
+643,,Bamboutos fc,https://footballmanagementultra.com/club/25884574/,,National Cup (2),,National Cup S164,2
+644,,Burdigala,https://footballmanagementultra.com/club/13744213,,Coupe de France (2),,Coupe de France S163,2
+645,,Fakse Ladeplads IF,https://footballmanagementultra.com/club/25836576,,Pokalturneringen (2),,Pokalturneringen S163,2
+646,,SC Guntersdorf,https://footballmanagementultra.com/club/24750290,,Pokal von Österreich (2),,Pokal von Österreich S162,2
+647,,GaRzY uTd,https://footballmanagementultra.com/club/26558703/,,FITA RoW Cup (1) | GFA Cup (1),,FITA RoW Cup S161,2
+648,,Fockers FC,https://footballmanagementultra.com/club/16059449/,,Eliteserien (1) | Norgesmesterskapet (1),,Eliteserien S160,2
+649,,Colapinto f1,https://footballmanagementultra.com/club/26556739/,,Primera División (1) | Copa Argentina (1),,Primera División S157,2
+650,,RFK Novi Sad,https://footballmanagementultra.com/club/7058730/,,Kup Srbije (2),,Kup Srbije S153,2
+651,,S.K.S. PRAHA 1892 JT,https://footballmanagementultra.com/club/23371083/,,MTN Elite One (1) | National Cup (1),,National Cup S152,2
+652,,ALTINBAŞAK SK,https://footballmanagementultra.com/club/9148482/,,Türkiye Kupasi (2),,Türkiye Kupasi S152,2
+653,,PR 1897 Legnica,https://footballmanagementultra.com/club/12174219/,,Puchar Polski (2),,Puchar Polski S152,2
+654,,Lenta Club,https://footballmanagementultra.com/club/22785602/,,Gevi'ah Ha'Medina (2) ,,Gevi'ah Ha'Medina S149,2
+655,,Puketapu Donkeys,https://footballmanagementultra.com/club/378146/,,Premier League (1) | NZ Cup (1),,Premier League S147,2
+656,,Argja Bóltfelag,https://footballmanagementultra.com/club/21423669/,,Pokalturneringen (2),,Pokalturneringen S147,2
+657,,kapten USOP,https://footballmanagementultra.com/club/21180352/,,Pokalturneringen (2),,Pokalturneringen S145,2
+658,,Leyte Rockets,https://footballmanagementultra.com/club/19771020/,,Philippines Cup (2),,Philippines Cup S145,2
+659,,United Galaxy Zürich,https://footballmanagementultra.com/club/6759809/,,Swiss Cup (2),,Swiss Cup S145,2
+660,,Night2442,https://footballmanagementultra.com/club/22134145/,,城市A級聯賽 (1) | National Cup (1),,城市A級聯賽 S144,2
+661,,Serrinha F.R.,https://footballmanagementultra.com/club/16883682/,,FATA Copa Americana (1) | Copa do Brasil (1),,Copa do Brasil S144,2
+662,,AL-Akramia,https://footballmanagementultra.com/club/25419391/,,Premier League (2),,Premier League S141,2
+663,,FK Glista Terorista,https://footballmanagementultra.com/club/6575422/,,Super Liga Srbije (1) | Kup Srbije (1),,Super Liga Srbije S139,2
+664,,Qatar academy,https://footballmanagementultra.com/club/24935515/,,Qatar Stars League (1) | Amir Cup (1),,Qatar Stars League S138,2
+665,,Ethihad FC,https://footballmanagementultra.com/club/17784932/,,Cup of India (2),,Cup of India S135,2
+666,,FC Phoenix,https://footballmanagementultra.com/club/24556963/,,Premier League (1) | FA Challenge Cup (1),,Premier League S133,2
+667,,Vikings,https://footballmanagementultra.com/club/22996927/,,Cup of Korea (2),,Cup of Korea S133,2
+668,,PUNCH ŁAZY,https://footballmanagementultra.com/club/18959129/,,Puchar Polski (2),,Puchar Polski S132,2
+669,,**BERKUT81**,https://footballmanagementultra.com/club/11845673,,Bundesliga (1) | DFB-Pokal (1),,DFB-Pokal S119,2
+670,,Jeunesse sportive kairounaise,https://footballmanagementultra.com/club/3285311/,,CLP-1 (1) | Coupe de Tunisie (1),,CLP-1 S117,2
+671,,Klinika-Sucidar,https://footballmanagementultra.com/club/11763163,,1. HNL (1) | Cup of Croatia (1),,Cup of Croatia S113,2
+672,,Juventud Cordillera C.D.★S★W★,https://footballmanagementultra.com/club/2437985/,,Campeonato Nacional (1) | Copa Chile (1),,Campeonato Nacional S107,2
+673,,C.F.Endas Atos,https://footballmanagementultra.com/club/9219248/,,Cup of Malaysia (2),,Cup of Malaysia S100,2
+674,,PAN TOTI,https://footballmanagementultra.com/club/13707526,,Kup BiH (2),,Kup BiH S97,2
+675,,ForzaBJK,https://footballmanagementultra.com/club/11382457/,,Türkiye Kupasi (2),,Türkiye Kupasi S80,2
+676,,MezőTúr,https://footballmanagementultra.com/club/9260258/,,Nemzeti Bajnokság I (2),,Nemzeti Bajnokság I S79,2
+677,,juve34,https://footballmanagementultra.com/club/9433910/,,Saudi Crown Prince Cup (2),,Saudi Crown Prince Cup S78,2
+678,,Wimbledon F.C.,https://footballmanagementultra.com/club/7003945/,,LOI Premier Division (1) | FAI Cup (1),,FAI Cup S75,2
+679,,RANGERS F.C.,https://footballmanagementultra.com/club/7993286/,,Hellas Cup (2),,Hellas Cup S73,2
+680,,Boulogne Juniors,https://footballmanagementultra.com/club/3145889/,,Primera División (1) | Copa Argentina (1),,Primera División S58,2
+681,,DLT,https://footballmanagementultra.com/club/3775639,,Eesti Karikas (2),,Eesti Karikas S58,2
+682,,Победа,https://footballmanagementultra.com/club/2048723/,,Cup of Macedonia (2),,Cup of Macedonia S47,2
+683,,PGA 29,https://footballmanagementultra.com/club/222523/,,Liga I (1) | Cupa României (1),,Liga I S35,2
+684,,NK Zelina United,https://footballmanagementultra.com/club/16352,,Cup of Croatia (2),,Cup of Croatia S31,2
+685,,Arroz e Feijão,https://footballmanagementultra.com/club/25307094/,,FATA Copa Americana (1),,FATA Copa Americana S178,1
+686,,HoLic,https://footballmanagementultra.com/club/25779441/,,Süper Lig (1),,Süper Lig S178,1
+687,,ReaL CF,https://footballmanagementultra.com/club/27696221/,,Premyer Liqa (1),,Premyer Liqa S178,1
+688,,× •TRUJILLANOS FC• ×,https://footballmanagementultra.com/club/20864892/,,Copa Venezuela (1),,Copa Venezuela S178,1
+689,,CroatiaHrco,https://footballmanagementultra.com/club/27916927/,,Cup of Montenegro (1),,Cup of Montenegro S178,1
+690,,GELİBOLU RUMELİ SK,https://footballmanagementultra.com/club/24776120/,,Lebanon Cup (1),,Lebanon Cup S178,1
+691,,Manchester City,https://footballmanagementultra.com/club/28481326/,,Emir Cup (1),,Emir Cup S178,1
+692,,Pink Panter Keriauwan Football,https://footballmanagementultra.com/club/29398669/,,Cup of Malaysia (1),,Cup of Malaysia S178,1
+693,,Sovki,https://footballmanagementultra.com/club/23409922/,,Ukraina Cup (1),,Ukraina Cup S178,1
+694,,UNION AIT BAAMRAN,https://footballmanagementultra.com/club/29041515/,,Botola (1),,Botola S177,1
+695,,TRUVA SPOR,https://footballmanagementultra.com/club/24092890/,,Premier League (1),,Premier League S177,1
+696,,Aloja I.F,https://footballmanagementultra.com/club/29158793/,,Latvijas kauss (1),,Latvijas kauss S177,1
+697,,cxorowyu f.c,https://footballmanagementultra.com/club/20632088/,,National Cup (1),,National Cup S177,1
+698,,Ghanzi I.K,https://footballmanagementultra.com/club/28248488/,,FA Challenge Cup (1),,FA Challenge Cup S177,1
+699,,METALIK PERNIK,https://footballmanagementultra.com/club/29194038/,,Cup of Bulgaria (1),,Cup of Bulgaria S177,1
+700,,AC Milan,https://footballmanagementultra.com/club/24494289/,,National Cup (1),,National Cup S176,1
+701,,Ghaxaq st’joseph,https://footballmanagementultra.com/club/26758358/,,Tazza Ta' Malta (1),,Tazza Ta' Malta S176,1
+702,,Nationale FC,https://footballmanagementultra.com/club/30592330/,,Coupe de Luxembourg (1),,Coupe de Luxembourg S176,1
+703,,Seatoun AFC,https://footballmanagementultra.com/club/24584960/,,NZ Cup (1),,NZ Cup S176,1
+704,,Wolf United F.C,https://footballmanagementultra.com/club/26135908/,,Copa Venezuela (1),,Copa Venezuela S176,1
+705,,*JERICHO *,https://footballmanagementultra.com/club/30190396/,,Ligue 1 (1),,Ligue 1 S175,1
+706,,Jamaica Football Academy,https://footballmanagementultra.com/club/29850898/,,Premier League (1),,Premier League S175,1
+707,,AL MAJD ™,https://footballmanagementultra.com/club/26963044/,,Syrian Cup (1),,Syrian Cup S175,1
+708,,Clube Lagoa da Confusão?,https://footballmanagementultra.com/club/25540200/,,Copa do Brasil (1),,Copa do Brasil S175,1
+709,,Fk Vadacelona,https://footballmanagementultra.com/club/30333819/,,National Cup (1),,National Cup S175,1
+710,,Lion's Den,https://footballmanagementultra.com/club/17605650/,,NFA Cup (1),,NFA Cup S175,1
+711,,MEDAN CITY FC,https://footballmanagementultra.com/club/27715414/,,Piala Indonesia (1),,Piala Indonesia S175,1
+712,,Padrão,https://footballmanagementultra.com/club/29771445/,,Copa Chile (1),,Copa Chile S175,1
+713,,shakone.f.c,https://footballmanagementultra.com/club/28391478/,,National Cup (1),,National Cup S175,1
+714,,Teri United,https://footballmanagementultra.com/club/26444916/,,Armenia Cup (1),,Armenia Cup S175,1
+715,,Verva FK,https://footballmanagementultra.com/club/28904338/,,Pohár CMFS (1),,Pohár CMFS S175,1
+716,,C.d.F Mór,https://footballmanagementultra.com/club/11001202/,,Nemzeti Bajnokság I (1),,Nemzeti Bajnokság I S174,1
+717,,Chepi F.C,https://footballmanagementultra.com/club/30119248/,,TT Pro League (1),,TT Pro League S174,1
+718,,MirekFC,https://footballmanagementultra.com/club/26481885/,,Ekstraklasa (1),,Ekstraklasa S174,1
+719,,TRELISSAC APFC,https://footballmanagementultra.com/club/21682899/,,Ligue 1 (1),,Ligue 1 S174,1
+720,,Chicago Cups,https://footballmanagementultra.com/club/14587680/,,Cup of Belarus (1),,Cup of Belarus S174,1
+721,,Kunteynir,https://footballmanagementultra.com/club/27561570/,,Cup of Russia (1),,Cup of Russia S174,1
+722,,Leones Reales FC,https://footballmanagementultra.com/club/29475213/,,National Cup (1),,National Cup S174,1
+723,,Zappatistas F.C.,https://footballmanagementultra.com/club/22786042/,,Copa Uruguay (1),,Copa Uruguay S174,1
+724,,ІНТЕР (Сквира),https://footballmanagementultra.com/club/15845838/,,Ukraina Cup (1),,Ukraina Cup S174,1
+725,,1412,https://footballmanagementultra.com/club/20755423/,,Hellas Cup (1),,Hellas Cup S173,1
+726,,Cullera Xúquer,https://footballmanagementultra.com/club/25442983/,,Copa del Rey (1),,Copa del Rey S173,1
+727,,Green Ghetto Boyz,https://footballmanagementultra.com/club/28838252/,,Cup of Macedonia (1),,Cup of Macedonia S172,1
+728,,NEMEA,https://footballmanagementultra.com/club/10792928/,,Hellas Cup (1),,Hellas Cup S172,1
+729,,V.v.v Nguti,https://footballmanagementultra.com/club/25004641/,,National Cup (1),,National Cup S172,1
+730,,FC DeRodeKip,https://footballmanagementultra.com/club/29151523/,,Liga Premier Indonesia (1),,Liga Premier Indonesia S171,1
+731,,Barbuxcv,https://footballmanagementultra.com/club/28080031/,,Coppa Italia (1),,Coppa Italia S171,1
+732,,Fc Kloksa Samobor,https://footballmanagementultra.com/club/29217475/,,Cup of Croatia (1),,Cup of Croatia S171,1
+733,,Chapéu De Palha,https://footballmanagementultra.com/club/6570446/,,Copa do Brasil (1),,Copa do Brasil S170,1
+734,,F.C.Taghassa,https://footballmanagementultra.com/club/9761253/,,Coupe du Trône (1),,Coupe du Trône S170,1
+735,,FC Haiduc,https://footballmanagementultra.com/club/20936412/,,Cupa Moldovei (1),,Cupa Moldovei S170,1
+736,,Chippenham Superwhites,https://footballmanagementultra.com/club/24660415/,,Premier League (1),,Premier League S169,1
+737,,π MUŞSPOR,https://footballmanagementultra.com/club/23782839/,,Süper Lig (1),,Süper Lig S169,1
+738,,Alaverdi Eagles,https://footballmanagementultra.com/club/25197460/,,Armenia Cup (1),,Armenia Cup S169,1
+739,,Cosmos Moderówka,https://footballmanagementultra.com/club/15208725/,,Puchar Polski (1),,Puchar Polski S169,1
+740,,FC DNIPRO 1918,https://footballmanagementultra.com/club/27095979/,,Ukraina Cup (1),,Ukraina Cup S169,1
+741,,FMU CIRCUS,https://footballmanagementultra.com/club/19350539/,,Coppa Italia (1),,Coppa Italia S169,1
+742,,ФК УРАЛ ЕКБ,https://footballmanagementultra.com/club/27733831/,,Cup of Russia (1),,Cup of Russia S169,1
+743,,amar,https://footballmanagementultra.com/club/13266821/,,National Cup (1),,National Cup S168,1
+744,,C.D. Ronda,https://footballmanagementultra.com/club/10507180/,,Copa del Rey (1),,Copa del Rey S168,1
+745,,الاساطير,https://footballmanagementultra.com/club/26352885/,,Jordan Cup (1),,Jordan Cup S168,1
+746,,Bye,https://footballmanagementultra.com/club/28748325/,,Coupe du Trône (1),,Coupe du Trône S167,1
+747,,los inmortales,https://footballmanagementultra.com/club/22934338/,,Copa del Rey (1),,Copa del Rey S167,1
+748,,V&P Real Grebanu,https://footballmanagementultra.com/club/26300580/,,Cupa României (1),,Cupa României S167,1
+749,,AFC Shelbourne,https://footballmanagementultra.com/club/9886876/,,FAI Cup (1),,FAI Cup S166,1
+750,,Miche Santiago FC,https://footballmanagementultra.com/club/26673432/,,Copa Venezuela (1),,Copa Venezuela S166,1
+751,,Кремень,https://footballmanagementultra.com/club/6699228/,,Ukraina Cup (1),,Ukraina Cup S166,1
+752,,Ballyknockan fc,https://footballmanagementultra.com/club/11764799/,,FAI Cup (1),,FAI Cup S165,1
+753,,FC Aoan,https://footballmanagementultra.com/club/25241054/,,National Cup (1),,National Cup S165,1
+754,,Даянка,https://footballmanagementultra.com/club/26961137/,,Slovenský Pohár (1),,Slovenský Pohár S165,1
+755,,Шулявка Київ,https://footballmanagementultra.com/club/13216328/,,Premyer Liha (1),,Premyer Liha S164,1
+756,,Levada Poltava FC,https://footballmanagementultra.com/club/11223586/,,Ukraina Cup (1),,Ukraina Cup S163,1
+757,,FC.Malaga,https://footballmanagementultra.com/club/25987250/,,Coupe du Trône (1),,Coupe du Trône S162,1
+758,,ISTOK,https://footballmanagementultra.com/club/22493355,,Cup of Croatia (1),,Cup of Croatia S162,1
+759,,Eagles,https://footballmanagementultra.com/club/23504780/,,Egyptian Premier League (1),,Egyptian Premier League S160,1
+760,,FC Uppsala,https://footballmanagementultra.com/club/11440974/,,Svenska Cupen (1),,Svenska Cupen S159,1
+761,,Real Madrid Zr™️,https://footballmanagementultra.com/club/25356744/,,Coupe du Trône (1),,Coupe du Trône S158,1
+762,,F.C Comercial,https://footballmanagementultra.com/club/27165036/,,Super Liga Girabola (1),,Super Liga Girabola S157,1
+763,,- Sunshine ☀️,https://footballmanagementultra.com/club/27497095/,,Saudi Crown Prince Cup (1),,Saudi Crown Prince Cup S157,1
+764,,LURA CF,https://footballmanagementultra.com/club/27285435/,,Cupa României (1),,Cupa României S157,1
+765,,Victory FC,https://footballmanagementultra.com/club/23259606/,,Australian Cup (1),,Australian Cup S157,1
+766,,Bobz United 1888,https://footballmanagementultra.com/club/15323788,,1. HNL (1),,1. HNL S156,1
+767,,FENERBAHÇE FC,https://footballmanagementultra.com/club/14302541/,,Türkiye Kupasi (1),,Türkiye Kupasi S156,1
+768,,Detroit Pistons,https://footballmanagementultra.com/club/157657/,,Nederlandse Beker (1),,Nederlandse Beker S155,1
+769,,Flying Dutchman,https://footballmanagementultra.com/club/21204828/,,Cup of Singapore (1),,Cup of Singapore S154,1
+770,,Macva-Sabac,https://footballmanagementultra.com/club/15313537/,,Kup Srbije (1),,Kup Srbije S154,1
+771,,Parque Roma FC,https://footballmanagementultra.com/club/25828818/,,National Cup (1),,National Cup S154,1
+772,,VANVE SKODA16,https://footballmanagementultra.com/club/14555305/,,Cup of Korea (1),,Cup of Korea S154,1
+773,,Umm al Qaywayn C.F.C,https://footballmanagementultra.com/club/26206864/,,Emir Cup (1),,Emir Cup S153,1
+774,,MARXUQUERA,https://footballmanagementultra.com/club/27355040,,Copa del Rey (1),,Copa del Rey S152,1
+775,,Sporting Xel-Há,https://footballmanagementultra.com/club/15576261/,,National Cup (1),,National Cup S150,1
+776,,Al Mutlaa City,https://footballmanagementultra.com/club/26796336/,,Al-Amir Cup (1),,Al-Amir Cup S148,1
+777,,STALKER,https://footballmanagementultra.com/club/25390828,,Primera División (1),,Primera División S147,1
+778,,★ RE–ZERO ★,https://footballmanagementultra.com/club/13380924/,,Coppa Italia (1),,Coppa Italia S147,1
+779,,Minerul Ocnele Mari,https://footballmanagementultra.com/club/16603198/,,Cupa României (1),,Cupa României S147,1
+780,,Zacktown Football Club,https://footballmanagementultra.com/club/21905482/,,Australian Cup (1),,Australian Cup S146,1
+781,,Athletic Ken,https://footballmanagementultra.com/club/25967079/,,Copa Colombia (1),,Copa Colombia S144,1
+782,,Besiktas JK,https://footballmanagementultra.com/club/18663513,,Azerbaijan Cup (1),,Azerbaijan Cup S144,1
+783,,The Lost Boys of Neverland,https://footballmanagementultra.com/club/24566087,,The English Cup (1),,The English Cup S144,1
+784,,♠︎FK Kukësi ²²♠︎,https://footballmanagementultra.com/club/3779158,,Kupa e Shqipërisë (1),,Kupa e Shqipërisë S143,1
+785,,JuveTz,https://footballmanagementultra.com/club/15919101,,Premijer liga (1),,Premijer liga S142,1
+786,,Ethnikos Piraeus FC,https://footballmanagementultra.com/club/26279955/,,Hellas Cup (1),,Hellas Cup S142,1
+787,,Բագրեւանդ Ո.Ա.,https://footballmanagementultra.com/club/25007276,,Armenia Cup (1),,Armenia Cup S142,1
+788,,CAJU FCNZ,https://footballmanagementultra.com/club/20437833/,,NZ Cup (1),,NZ Cup S141,1
+789,,埃拉斯·希臘-ELLAS,https://footballmanagementultra.com/club/21634738/,,城市A級聯賽 (1),,城市A級聯賽 S139,1
+790,,Atomic Circus,https://footballmanagementultra.com/club/11360370,,Coupe de France (1),,Coupe de France S139,1
+791,,Red Star Internationale,https://footballmanagementultra.com/club/19750964,,Suomen Cup (1),,Suomen Cup S139,1
+792,,PSV Samara FC,https://footballmanagementultra.com/club/13660899/,,Cup of Russia (1),,Cup of Russia S137,1
+793,,Puppybob FC,https://footballmanagementultra.com/club/628817/,,Thai Premier League (1),,Thai Premier League S136,1
+794,,Real Valladolid,https://footballmanagementultra.com/club/12291620,,Cup of Bulgaria (1),,Cup of Bulgaria S133,1
+795,,FC Piepmatz,https://footballmanagementultra.com/club/18177873/,,National Cup (1),,National Cup S132,1
+796,,FC Jhapa Damak,https://footballmanagementultra.com/club/19025414/,,National Cup (1),,National Cup S131,1
+797,,Islanders Of Anglesey,https://footballmanagementultra.com/club/8076523/,,Welsh Cup (1),,Welsh Cup S131,1
+798,,Kroton United,https://footballmanagementultra.com/club/19207601/,,Coppa Titano (1),,Coppa Titano S129,1
+799,,FC POSTAVY,https://footballmanagementultra.com/club/12619849,,Cup of Belarus (1),,Cup of Belarus S127,1
+800,,Twisters 1723,https://footballmanagementultra.com/club/16076055/,,Cup of South Africa (1),,Cup of South Africa S127,1
+801,,Warszawa FC,https://footballmanagementultra.com/club/18527502/,,Puchar Polski (1),,Puchar Polski S126,1
+802,,Haladás VSE,https://footballmanagementultra.com/club/7104278/,,Magyar Kupa (1),,Magyar Kupa S125,1
+803,,ExCore-i5,https://footballmanagementultra.com/club/11266538/,,Cup of Malaysia (1),,Cup of Malaysia S124,1
+804,,Dagol F.C,https://footballmanagementultra.com/club/11830617/,,Copa Peru (1),,Copa Peru S121,1
+805,,PS Sosialis Indonesia,https://footballmanagementultra.com/club/18935052/,,Piala Indonesia (1),,Piala Indonesia S121,1
+806,,RedPool,https://footballmanagementultra.com/club/14613341/,,Cup of Malaysia (1),,Cup of Malaysia S121,1
+807,,Lame Rotanti,https://footballmanagementultra.com/club/7777076/,,Coppa Italia (1),,Coppa Italia S119,1
+808,,Real M.,https://footballmanagementultra.com/club/7758577/,,Magyar Kupa (1),,Magyar Kupa S114,1
+809,,Samwa city,https://footballmanagementultra.com/club/15687812/,,Queen's Cup (1),,Queen's Cup S114,1
+810,,Эйлат Тимна,https://footballmanagementultra.com/club/19239217/,,Gevi'ah Ha'Medina (1),,Gevi'ah Ha'Medina S111,1
+811,,Hully's.,https://footballmanagementultra.com/club/12689471,,The English Cup (1),,The English Cup S110,1
+812,,F.C. ODEK,https://footballmanagementultra.com/club/14098012/,,Ukraina Cup (1),,Ukraina Cup S108,1
+813,,TAWON FC,https://footballmanagementultra.com/club/16058092/,,Cup of Malaysia (1),,Cup of Malaysia S108,1
+814,,Anti-Heroes,https://footballmanagementultra.com/club/18503231,,Pokalturneringen (1),,Pokalturneringen S107,1
+815,,CD Sanpedrano,https://footballmanagementultra.com/club/14197824/,,National Cup (1),,National Cup S106,1
+816,,GilfachRangers,https://footballmanagementultra.com/club/15914133/,,Welsh Cup (1),,Welsh Cup S105,1
+817,,Pietrov F.c,https://footballmanagementultra.com/club/13595203/,,National Cup (1),,National Cup S105,1
+818,,Saigao fc,https://footballmanagementultra.com/club/17860814/,,Cup of Singapore (1),,Cup of Singapore S101,1
+819,,STVV,https://footballmanagementultra.com/club/3367427,,Beker / La Coupe (1),,Beker / La Coupe S97,1
+820,,Caboolture R.S.C.,https://footballmanagementultra.com/club/2422298/,,Australian Cup (1),,Australian Cup S94,1
+821,,AS N&N,https://footballmanagementultra.com/club/11678526,,Ligue 1 (1),,Ligue 1 S92,1
+822,,God's-Angels FC,https://footballmanagementultra.com/club/16972150/,,Cup of South Africa (1),,Cup of South Africa S92,1
+823,,YEŞİLOVA SK,https://footballmanagementultra.com/club/15219626/,,Türkiye Kupasi (1),,Türkiye Kupasi S90,1
+824,,ΑΓΙΩΣ ΑΝΤΩΝΙΟΣ FC ΛΕΩΝΙΔΑΣ,https://footballmanagementultra.com/club/17083402,,Suomen Cup (1),,Suomen Cup S88,1
+825,,IMPERIUM FC,https://footballmanagementultra.com/club/15583473/,,Lietuvos Taure. (1),,Lietuvos Taure. S86,1
+826,,GuManJi,https://footballmanagementultra.com/club/4325088/,,Egypt Cup (1),,Egypt Cup S83,1
+827,,F.C. Nightmare,https://footballmanagementultra.com/club/3945434,,Cup of Croatia (1),,Cup of Croatia S81,1
+828,,Balatonlelle,https://footballmanagementultra.com/club/12308835/,,Magyar Kupa (1),,Magyar Kupa S79,1
+829,,MV Sporting Club,https://footballmanagementultra.com/club/16234415/,,FA Challenge Cup (1),,FA Challenge Cup S78,1
+830,,Apsurdistan FC,https://footballmanagementultra.com/club/128485,,Kup BiH (1),,Kup BiH S74,1
+831,,ФК ШАХТЁР КАРАГАНДА,https://footballmanagementultra.com/club/4455210/,,Cup of Kazakhstan (1),,Cup of Kazakhstan S54,1
+832,,C. Jalhay,https://footballmanagementultra.com/club/3597044,,Beker / La Coupe (1),,Beker / La Coupe S47,1
+833,,Calejados f.c,https://footballmanagementultra.com/club/122501/,,FATA Copa Americana (1),,FATA Copa Americana S45,1
+834,,F.C. CICI,https://footballmanagementultra.com/club/97114/,,Cupa României (1),,Cupa României S37,1
+835,,Sutjeska Foča,https://footballmanagementultra.com/club/564697,,Kup BiH (1),,Kup BiH S37,1
+836,,Bayern F.C.,https://footballmanagementultra.com/club/29957/,,Cupa României (1),,Cupa României S28,1
+837,,ERBAASPOR,https://footballmanagementultra.com/club/659482/,,Türkiye Kupasi (1),,Türkiye Kupasi S28,1
+838,,KILLER,https://footballmanagementultra.com/club/46174/,,Puchar Polski (1),,Puchar Polski S27,1
+839,,Lidingö PP,https://footballmanagementultra.com/club/755884/,,Svenska Cupen (1),,Svenska Cupen S15,1
+840,,JERETOVA SPLIT,https://footballmanagementultra.com/club/16348,,1. HNL (1),,1. HNL S2,1
