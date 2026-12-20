@@ -1,7 +1,7 @@
-"""Met à jour docs/clubs.json (clubs) et docs/nations.json (pays).
+"""Met à jour docs/clubs.json, docs/nations.json et docs/history.json (Last Update).
 
 Entrées : clubs.txt (un identifiant de club par ligne), cups.json (pays -> nom de la coupe),
-seed.csv (facultatif : sert à apprendre le nom des coupes). FMU_EMAIL et FMU_PASSWORD en variables.
+seed.csv (facultatif). FMU_EMAIL et FMU_PASSWORD en variables d'environnement.
 """
 import csv, json, os, re, sys, time
 from collections import Counter
@@ -13,20 +13,27 @@ from playwright.sync_api import sync_playwright
 
 BASE = "https://footballmanagementultra.com"
 ROOT = Path(__file__).parent
-CLUBS, CUPS, SEED = ROOT / "clubs.txt", ROOT / "cups.json", ROOT / "seed.csv"
-OUT, OUT_NT = ROOT / "docs" / "clubs.json", ROOT / "docs" / "nations.json"
-MIN_SEASON_NT = 82  # les compétitions de sélections ont commencé à la saison 82
+CLUBS, CUPS, SEED, STATE = ROOT / "clubs.txt", ROOT / "cups.json", ROOT / "seed.csv", ROOT / "state.json"
+OUT, OUT_NT, OUT_HIST = ROOT / "docs" / "clubs.json", ROOT / "docs" / "nations.json", ROOT / "docs" / "history.json"
+MIN_SEASON_NT = 82
 PAUSE = 1.5
+MAX_FAILS = 4          # échecs consécutifs avant retrait d'un club
+OUTAGE_RATIO = 0.25    # au-delà, on considère que le jeu est en panne : aucun échec n'est compté
+SEASON = None          # saison en cours, lue sur les pages
 
-# Palier : 0 rouge, 1 bleu (intercontinental), 2 jaune (championnat), 3 vert (coupe)
 TIERS = {"UETA Champions Cup": 0, "FATA Liberty League": 0, "FITA RoW League": 0,
          "UETA Cup": 1, "FATA Copa Americana": 1, "FITA RoW Cup": 1}
-NT_NAMES = {"wc": "World Cup", "eu": "EURO Championships", "am": "Cup of America", "af": "African Nations Cup", "asia": "Asian Cup"}
+NT_NAMES = {"wc": "World Cup", "eu": "EURO Championships", "am": "Cup of America",
+            "af": "African Nations Cup", "asia": "Asian Cup"}
 
 
 def club_id(s):
     m = re.search(r"/club/(\d+)", s)
     return m.group(1) if m else s.strip()
+
+
+def jload(p, default):
+    return json.loads(p.read_text("utf-8")) if p.exists() else default
 
 
 def parse(html, cups):
@@ -38,7 +45,7 @@ def parse(html, cups):
     country = m.group(1) if m else ""
     logo = soup.select_one(".big_wings img.club_logo")
     m = re.search(r"md5=(\w+)", logo["src"]) if logo else None
-    wins = []  # (palier, nom, saison, image)
+    wins = []
     for im in soup.select("#trophy_carousel img"):
         mi = re.search(r"/(\d+)\.png", im.get("src", ""))
         if not mi:
@@ -81,7 +88,7 @@ def parse_nation(html, code):
         m = re.search(r"/pics/trophies/(\w+?)_75pct\.png", str(d))
         s = d.select_one("span.subtle")
         if not m or not s or m.group(1).startswith("medal"):
-            continue  # médailles : ignorées
+            continue
         seasons = re.findall(r"\d+", s.get_text())
         if not seasons or int(seasons[-1]) < MIN_SEASON_NT:
             continue
@@ -106,6 +113,43 @@ def nt_key(n):
     return (-n["total"], -n["last"]["season"], n["last"]["tier"], n["name"].casefold())
 
 
+def rank_and_moves(ranked, old):
+    """Numérote et calcule les flèches. Si l'ordre est inchangé, on garde les flèches précédentes."""
+    for n, c in enumerate(ranked, 1):
+        c["rank"] = n
+    same = [c["id" if "id" in c else "code"] for c in ranked] == [k for k in old]
+    for c in ranked:
+        k = c["id" if "id" in c else "code"]
+        o = old.get(k)
+        if o is None:
+            c["move"] = "new"
+        elif same:
+            c["move"] = o.get("move", 0)
+        else:
+            c["move"] = o["rank"] - c["rank"]
+
+
+def diff_events(old, new, label, baseline, removed=()):
+    ev = []
+    if not baseline:
+        return ev
+    for k, n in new.items():
+        o = old.get(k)
+        last = f"{n['last']['name']} (S{n['last']['season']})"
+        if o is None:
+            what = f"its first major trophy: {last}" if n["total"] == 1 else f"{n['total']} major trophies, latest: {last}"
+            ev.append((label, f"{n['name']} enters the ranking with {what}"))
+        elif n["total"] > o["total"]:
+            d = n["total"] - o["total"]
+            what = last if d == 1 else f"{d} major trophies, latest: {last}"
+            ev.append((label, f"{n['name']} wins {what}, now {n['total']} major trophies"))
+    for k in removed:
+        o = old.get(k)
+        if o:
+            ev.append((label, f"{o['name']} is removed from the ranking (page unreadable for {MAX_FAILS} days)"))
+    return ev
+
+
 def login(pg):
     pg.goto(BASE + "/", wait_until="networkidle")
     pw = pg.locator("input[type=password]").first
@@ -126,7 +170,6 @@ def seed_rows():
 
 
 def learn_cups(data, cups):
-    """Déduit le nom de la coupe de chaque pays à partir de ton CSV."""
     for r in seed_rows():
         c = data.get(club_id(r[3]))
         if not c or c["country"] in cups:
@@ -140,39 +183,46 @@ def learn_cups(data, cups):
             cups[c["country"]] = dom[0]
 
 
-def read_club(pg, cid, cups, old, data):
+def read_club(pg, cid, cups, data):
+    """Renvoie True si la page est lisible."""
+    global SEASON
     try:
         pg.goto(f"{BASE}/club/{cid}/", wait_until="domcontentloaded")
-        c = parse(pg.content(), cups)
+        html = pg.content()
+        m = re.search(r"season_max = (\d+)", html)
+        if m:
+            SEASON = int(m.group(1))
+        c = parse(html, cups)
     except Exception as e:
         print(f"[{cid}] erreur : {e}")
         c = None
+    time.sleep(PAUSE)
     if c:
         data[cid] = c
-    elif cid in old:
-        data[cid] = old[cid]
-        print(f"[{cid}] page illisible, ancienne donnée conservée")
-    time.sleep(PAUSE)
+    return bool(c)
 
 
 def main():
     if not CLUBS.exists() and SEED.exists():
         CLUBS.write_text("\n".join(club_id(r[3]) for r in seed_rows()) + "\n", encoding="utf-8")
-    ids = [club_id(l) for l in CLUBS.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-    ids = list(dict.fromkeys(ids))
-    cups = json.loads(CUPS.read_text("utf-8")) if CUPS.exists() else {}
-    old = {c["id"]: c for c in json.loads(OUT.read_text("utf-8"))["clubs"]} if OUT.exists() else {}
-    data, nations, new_clubs, unknown = {}, [], [], set()
+    ids = list(dict.fromkeys(club_id(l) for l in CLUBS.read_text(encoding="utf-8").splitlines()
+                             if l.strip() and not l.startswith("#")))
+    cups = jload(CUPS, {})
+    old = {c["id"]: c for c in jload(OUT, {"clubs": []})["clubs"]}
+    old_nt = {n["code"]: n for n in jload(OUT_NT, {"nations": []})["nations"]}
+    state = jload(STATE, {"fails": {}})
+    fails = state["fails"]
+    data, nations, new_clubs, unknown, failed = {}, [], [], set(), []
     known = set(ids)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         pg = browser.new_page()
         login(pg)
         for i, cid in enumerate(ids, 1):
-            read_club(pg, cid, cups, old, data)
+            if not read_club(pg, cid, cups, data):
+                failed.append(cid)
             if i % 50 == 0:
                 print(f"{i}/{len(ids)} clubs lus", flush=True)
-        # Équipes nationales : tous les pays vus sur les clubs, puis les pays liés entre eux
         queue = sorted({c["country"] for c in data.values() if c["country"]})
         seen = set(queue)
         while queue:
@@ -199,15 +249,31 @@ def main():
                     "trophies": [{"tier": t, "name": n, "count": c} for (t, n), c in sorted(count.items())],
                     "last": {"tier": last[0], "name": last[1], "season": last[2]}})
             time.sleep(PAUSE)
-        # Nouveaux clubs repérés comme champions ou vainqueurs de coupe
         for cid in new_clubs:
-            before = len(data)
-            read_club(pg, cid, cups, old, data)
-            if len(data) > before:
-                with CLUBS.open("a", encoding="utf-8") as f:
-                    f.write(cid + "\n")
+            if read_club(pg, cid, cups, data):
+                ids.append(cid)
                 print(f"Nouveau club ajouté : {data[cid]['name']} ({cid})")
         browser.close()
+
+    # Échecs de lecture : un club n'est retiré qu'après MAX_FAILS jours d'échec consécutifs
+    removed = []
+    outage = len(failed) > OUTAGE_RATIO * max(len(ids), 1)
+    if outage:
+        print(f"{len(failed)} clubs illisibles : panne probable, aucun échec n'est compté.")
+    for cid in ids:
+        if cid in data:
+            fails.pop(cid, None)
+        elif not outage:
+            fails[cid] = fails.get(cid, 0) + 1
+            if fails[cid] >= MAX_FAILS:
+                removed.append(cid)
+                fails.pop(cid)
+        if cid not in data and cid not in removed and cid in old:
+            data[cid] = old[cid]  # on garde l'ancienne donnée en attendant
+    ids = [c for c in ids if c not in removed]
+    CLUBS.write_text("\n".join(ids) + "\n", encoding="utf-8")
+    STATE.write_text(json.dumps(state), encoding="utf-8")
+
     if SEED.exists():
         learn_cups(data, cups)
         CUPS.write_text(json.dumps(cups, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -215,16 +281,26 @@ def main():
         for t in c["trophies"] + [c["last"]]:
             if t["tier"] == 3:
                 t["name"] = cups.get(c["country"], t["name"])
+    for cid in removed:
+        data.pop(cid, None)
+
     ranked = sorted(data.values(), key=sort_key)
-    for n, c in enumerate(ranked, 1):
-        c["rank"] = n
+    rank_and_moves(ranked, old)
     ranked_nt = sorted(nations, key=nt_key)
-    for n, c in enumerate(ranked_nt, 1):
-        c["rank"] = n
+    rank_and_moves(ranked_nt, old_nt)
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs", bool(old), removed)
+              + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries", bool(old_nt)))
+    hist = jload(OUT_HIST, {"events": []})["events"]
+    new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t} for r, t in events]
+    for e in new_ev:
+        print("Last Update :", e["ranking"], "-", e["text"])
     stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"updated": stamp, "clubs": ranked}, ensure_ascii=False), encoding="utf-8")
     OUT_NT.write_text(json.dumps({"updated": stamp, "nations": ranked_nt}, ensure_ascii=False), encoding="utf-8")
+    OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
     missing = sorted({c["country"] for c in ranked if c["country"] not in cups})
     if missing:
         print("Coupe inconnue pour ces pays (à ajouter dans cups.json) :", ", ".join(missing))
