@@ -21,7 +21,7 @@ PAUSE = 1.5
 # Palier : 0 rouge, 1 bleu (intercontinental), 2 jaune (championnat), 3 vert (coupe)
 TIERS = {"UETA Champions Cup": 0, "FATA Liberty League": 0, "FITA RoW League": 0,
          "UETA Cup": 1, "FATA Copa Americana": 1, "FITA RoW Cup": 1}
-NT_NAMES = {"wc": "World Cup", "eu": "EURO Championships"}  # autres codes : signalés dans le journal
+NT_NAMES = {"wc": "World Cup", "eu": "EURO Championships", "am": "Cup of America", "af": "African Nations Cup", "asia": "Asian Cup"}
 
 
 def club_id(s):
