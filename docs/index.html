@@ -42,6 +42,7 @@ table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-
 th{text-align:left;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
 td{padding:6px 8px;border-bottom:1px solid var(--line);background:var(--row);vertical-align:middle}
 td.n{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+td.val{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 td.tot{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
 img.logo{width:36px;height:36px;object-fit:contain;display:block}
 img.t{width:22px;height:22px;object-fit:contain;vertical-align:middle}
@@ -64,6 +65,7 @@ a{color:inherit;font-weight:600}
     <p class="grp">Rankings</p>
     <button id="b-clubs" aria-pressed="false">Clubs Trophies</button>
     <button id="b-nations" aria-pressed="false">Countries Trophies</button>
+    <button id="b-values" aria-pressed="false">Clubs Value</button>
     <p class="grp">Info</p>
     <button id="b-about" aria-pressed="false">About &amp; Contact</button>
   </nav>
@@ -88,6 +90,7 @@ a{color:inherit;font-weight:600}
       <h3>The rankings</h3>
       <ul>
         <li><strong>Clubs Trophies</strong> counts major trophies only: first-division league titles, the national cup and the intercontinental competitions (UETA, FATA, FITA). Each trophy counts once. Ties are broken by the most recent trophy, then by the importance of the trophy (intercontinental, league, cup), then by the number of red, blue, yellow and green trophies, then alphabetically.</li>
+        <li><strong>Clubs Value</strong> shows which clubs are the richest: the top 100 of the game's world value rank, as displayed on each club page. According to the game, a club's value adds up every player in the squad (skill weight and age), the club's cash, the value of the stadium and facilities, and the supporters. It is <em>not</em> the strength of the team. The Economy column is the club's financial status shown on its page, from "Astronomically rich" (cash above 50B) down to "Rock bottom" (below -1B). A gap in the numbering means a rich club that is not in our list yet. Moves and top 10 changes appear in Last Update.</li>
         <li><strong>Countries Trophies</strong> counts national team trophies since season 82: World Cup, EURO Championships, Cup of America, African Nations Cup and Asian Cup.</li>
       </ul>
       <p>Trophy bubbles by colour:
@@ -122,11 +125,12 @@ const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), tit
 const chips = list => list.map(t => el("span", { className: "chip k" + t.tier }, `${t.name} (${t.count})`));
 const move = m => m === "new" ? el("span", { className: "mv new" }, "NEW")
   : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
-let clubs = [], nations = [], events = [], tab = "history", updated = "";
+let clubs = [], nations = [], values = [], vMissing = [], events = [], tab = "history", updated = "";
 
 const HEAD = {
   clubs: ["#", "", "", "Club", "Trophies", "Last trophy", "Total"],
   nations: ["#", "", "Country", "Trophies", "Last trophy", "Total"],
+  values: ["#", "", "", "Club", "Economy", "Value"],
   history: ["Date", "Season", "Ranking", "", "Event"]
 };
 
@@ -142,6 +146,17 @@ function rowClub(c) {
     el("td", {}, ...chips(c.trophies)),
     el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
     el("td", { className: "tot" }, String(c.total)));
+}
+
+function rowValue(c) {
+  const logo = el("img", { className: "logo", loading: "lazy", alt: "",
+    src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") });
+  logo.onerror = () => logo.remove();
+  return el("tr", {},
+    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logo), el("td", {}, flag(c.country)),
+    el("td", {}, el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name)),
+    el("td", {}, c.economy || ""),
+    el("td", { className: "val" }, c.value));
 }
 
 function rowNation(n) {
@@ -184,25 +199,26 @@ function render() {
   document.getElementById("q").hidden = isAbout;
   document.querySelector(".wrap").hidden = isAbout;
   document.getElementById("about").hidden = !isAbout;
-  for (const t of ["clubs", "nations", "history", "about"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
+  for (const t of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
   if (isAbout) { document.getElementById("sub").textContent = "About & Contact"; return; }
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const src = { clubs, nations, history: events }[tab];
+  const src = { clubs, nations, values, history: events }[tab];
   const list = src.filter(x => !q || (x.name || x.text).toLowerCase().includes(q) || (x.ranking || "").toLowerCase().includes(q));
   document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD[tab].map(h => el("th", {}, h))));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
-    .map({ clubs: rowClub, nations: rowNation, history: rowEvent }[tab]));
-  const what = { clubs: "clubs", nations: "countries", history: "events" }[tab];
-  document.getElementById("sub").textContent = `${list.length} ${what} · updated ${new Date(updated).toLocaleString("en-GB")}`;
-  for (const t of ["clubs", "nations", "history"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
+    .map({ clubs: rowClub, nations: rowNation, values: rowValue, history: rowEvent }[tab]));
+  const what = { clubs: "clubs", nations: "countries", values: "clubs", history: "events" }[tab];
+  document.getElementById("sub").textContent = `${list.length} ${what} · updated ${new Date(updated).toLocaleString("en-GB")}`
+    + (tab === "values" && vMissing.length ? ` · missing places: ${vMissing.map(r => "#" + r).join(", ")}` : "");
+  for (const t of ["clubs", "nations", "values", "history"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
 }
 
-for (const t of ["clubs", "nations", "history", "about"]) document.getElementById("b-" + t).onclick = () => { tab = t; render(); };
+for (const t of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + t).onclick = () => { tab = t; render(); };
 document.getElementById("q").oninput = render;
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
-Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] }))])
-  .then(([c, n, h]) => { clubs = c.clubs; nations = n.nations; events = h.events; updated = c.updated; render(); })
+Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] })), get("values.json").catch(() => ({ clubs: [], missing: [] }))])
+  .then(([c, n, h, v]) => { clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; render(); })
   .catch(() => { document.getElementById("sub").textContent = "Could not load the rankings."; });
 </script>
 </body>
