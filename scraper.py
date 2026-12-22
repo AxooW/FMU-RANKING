@@ -269,14 +269,31 @@ def learn_cups(data, cups):
 
 
 def parse_value(html):
-    """Valeur du club et rang mondial (les 3 rangs de la page : ligue, pays, monde : on garde le monde)."""
-    m = re.search(r"icon_cash[^>]*></span></ib><ib[^>]*><span[^>]*>([^<]+)</span>", html)
-    r = re.search(r"globe[^>]*></span></ib><ib[^>]*>#(\d+)", html)
-    # statut économique : ligne qui suit celle du championnat (indépendant de la langue du compte)
-    e = re.search(r"league_link=[^>]*>[^<]*</a></ib>\s*</div>\s*<div>\s*<ib[^>]*>[^<]*</ib><ib[^>]*>([^<]+)</ib>", html)
-    eco = e.group(1).strip() if e else ""
-    eco = ECONOMY_EN.get(eco.casefold(), eco)
-    return {"value": m.group(1).strip(), "rank": int(r.group(1)), "economy": eco} if m and r else None
+    """Valeur du club, rang mondial (3e rang du bloc : ligue, pays, monde) et statut économique.
+    Tout est ancré sur le bloc « Valeur du club » (l'élément icon_cash suivi de la ligne des 3 rangs)."""
+    soup = BeautifulSoup(html, "html.parser")
+    for mega in soup.select("div.mega"):
+        cash = mega.select_one("span.icon_cash")
+        ranks = mega.find_next_sibling("div")
+        globe = ranks.select_one("span.globe") if ranks else None
+        if not cash or not globe:
+            continue
+        val = mega.select_one(".grey_box ib:last-child span")
+        ib = globe.find_parent("ib")
+        nxt = ib.find_next_sibling("ib") if ib else None
+        r = re.match(r"\s*#(\d+)", nxt.find(string=True) or "") if nxt else None
+        if not val or not r:
+            continue
+        eco = ""
+        row = ranks.find_next_sibling("h3")
+        row = row.find_next_sibling("div") if row else None   # ligne du championnat
+        row = row.find_next_sibling("div") if row else None   # ligne des finances
+        ibs = row.find_all("ib", recursive=False) if row else []
+        if len(ibs) >= 2:
+            eco = ibs[1].get_text(strip=True)
+        eco = ECONOMY_EN.get(eco.casefold(), eco)
+        return {"value": val.get_text(strip=True), "rank": int(r.group(1)), "economy": eco}
+    return None
 
 
 def parse_basic(html):
@@ -422,8 +439,9 @@ def main():
     ids = [c for c in ids if c not in removed]
 
     # Clubs Value : valeur et rang mondial (clubs avec trophées + rich.txt)
-    old_v = {c["id"]: c for c in jload(OUT_VAL, {"clubs": []})["clubs"]}
-    vrank, vfails = state.setdefault("vrank", {}), state.setdefault("vfails", {})
+    ov = jload(OUT_VAL, {"clubs": []})
+    old_v = {c["id"]: c for c in ov["clubs"]} if ov.get("version") == 2 else {}
+    vrank, vfails = state.setdefault("vrank2", {}), state.setdefault("vfails2", {})
     for cid in removed:
         vrank.pop(cid, None)
         vfails.pop(cid, None)
@@ -463,6 +481,8 @@ def main():
             vals[cid] = old_v[cid]
     top = sorted((v for v in vals.values() if v["rank"] <= TOP_VALUE), key=lambda v: (v["rank"], v["name"].casefold()))
     value_moves(top, old_v)
+    if len(top) > TOP_VALUE:
+        print(f"ATTENTION : {len(top)} clubs avec un rang <= {TOP_VALUE}, la lecture du rang est suspecte.")
     missing_ranks = [r for r in range(1, TOP_VALUE + 1) if r not in {v["rank"] for v in top}]
 
     CLUBS.write_text("\n".join(ids) + "\n", encoding="utf-8")
@@ -496,7 +516,7 @@ def main():
     OUT.write_text(json.dumps({"updated": stamp, "clubs": ranked}, ensure_ascii=False), encoding="utf-8")
     OUT_NT.write_text(json.dumps({"updated": stamp, "nations": ranked_nt}, ensure_ascii=False), encoding="utf-8")
     OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
-    OUT_VAL.write_text(json.dumps({"updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
+    OUT_VAL.write_text(json.dumps({"version": 2, "updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
                                   ensure_ascii=False), encoding="utf-8")
     if missing_ranks:
         print(f"Clubs Value : {len(missing_ranks)} places manquantes, à compléter dans rich.txt :",
