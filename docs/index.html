@@ -12,7 +12,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
-main{max-width:1600px;margin:0 auto;padding:24px 16px 48px}
+main{max-width:1320px;margin:0 auto;padding:24px 16px 48px}
 h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
 .sub{color:var(--mute);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
 .layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:start;font-family:system-ui,sans-serif}
@@ -39,19 +39,22 @@ h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
 }
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.92rem}
-th{text-align:left;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+th{text-align:center;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
 td{padding:6px 6px;border-bottom:1px solid var(--line);background:var(--row);vertical-align:middle}
-td.n{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
-td.val{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-td.tot{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
-img.logo{width:36px;height:36px;object-fit:contain;display:block}
+td{text-align:center}
+td.d{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+td.n{font:700 1rem system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+td.val{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+td.tot{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;text-align:center}
+img.logo{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto}
 img.t{width:22px;height:22px;object-fit:contain;vertical-align:middle}
-img.flag{width:28px;height:auto;display:block}
+img.flag{width:28px;height:auto;display:block;margin:0 auto}
 a{color:inherit;font-weight:600}
 .chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 7px;border-radius:99px;border:2px solid;color:var(--ink);white-space:nowrap}
 .k0{border-color:var(--c0)}.k1{border-color:var(--c1)}.k2{border-color:var(--c2)}.k3{border-color:var(--c3)}
 .mv{display:block;font-size:.75rem;font-weight:700}
 .up{color:var(--up)}.down{color:var(--down)}.new{color:var(--c2)}
+td.txt{text-align:left}
 .tag{display:inline-block;white-space:nowrap;padding:0 8px;border-radius:99px;background:var(--line);font-size:.8rem}
 </style>
 </head>
@@ -172,8 +175,8 @@ const evIcon = e => { const r = e.ref || {};
   if (r.id) { const i = el("img", { className: "logo", loading: "lazy", alt: "", src: `${BASE}/pics/club_logo.php?id=${r.id}&w=50&h=50` + (r.logo ? "&md5=" + r.logo : "") }); i.onerror = () => i.remove(); return i; }
   return r.code ? flag(r.code) : ""; };
 const rowEvent = e => el("tr", {},
-  el("td", { className: "n" }, e.date), el("td", { className: "n" }, e.season ? "S" + e.season : ""),
-  el("td", {}, el("span", { className: "tag" }, e.ranking)), el("td", {}, evIcon(e)), el("td", {}, e.text));
+  el("td", { className: "d" }, e.date), el("td", { className: "d" }, e.season ? "S" + e.season : ""),
+  el("td", {}, el("span", { className: "tag" }, e.ranking)), el("td", {}, evIcon(e)), el("td", { className: "txt" }, e.text));
 
 // À personnaliser : ton club (identifiant du lien /club/XXXX/) et l'heure UTC du cron de update.yml
 const ABOUT = { clubId: "28804162", clubName: "FC Nordsjælland" };
