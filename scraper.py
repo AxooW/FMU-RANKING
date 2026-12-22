@@ -295,8 +295,8 @@ def main():
     rank_and_moves(ranked_nt, old_nt)
 
     today = datetime.now(timezone.utc).date().isoformat()
-    events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs", bool(old), removed)
-              + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries", bool(old_nt)))
+    events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs Trophies", bool(old), removed)
+              + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries Trophies", bool(old_nt)))
     hist = jload(OUT_HIST, {"events": []})["events"]
     new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t, "ref": ref} for r, t, ref in events]
     for e in new_ev:
