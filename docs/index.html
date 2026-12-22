@@ -22,6 +22,14 @@ h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
 .menu button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .menu .grp{margin:14px 12px 2px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 .menu button:focus-visible,#q:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.about{background:var(--row);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:72ch;line-height:1.55}
+.about h2{font:700 1.25rem var(--display);margin:0 0 6px}
+.about h3{font:700 1rem var(--display);margin:20px 0 4px}
+.about p{margin:6px 0}
+.about ul{margin:6px 0;padding-left:1.2em}
+.about li{margin:4px 0}
+.owner{display:flex;gap:14px;align-items:center;margin:8px 0}
+.owner img{width:56px;height:56px;object-fit:contain}
 #q{width:100%;margin-bottom:12px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit}
 @media(max-width:700px){
   .layout{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -56,6 +64,8 @@ a{color:inherit;font-weight:600}
     <p class="grp">Rankings</p>
     <button id="b-clubs" aria-pressed="false">Clubs</button>
     <button id="b-nations" aria-pressed="false">Countries</button>
+    <p class="grp">Info</p>
+    <button id="b-about" aria-pressed="false">About &amp; Contact</button>
   </nav>
   <section>
     <input id="q" type="search" placeholder="Search…" aria-label="Search">
@@ -63,6 +73,45 @@ a{color:inherit;font-weight:600}
     <thead id="head"></thead>
     <tbody id="rows"></tbody>
     </table></div>
+    <article class="about" id="about" hidden>
+      <h2>About FMU Rankings</h2>
+      <p>FMU Rankings is an unofficial community project for Football Management Ultra. It shows rankings built from the club and national team pages of the game.</p>
+
+      <h3>How it works</h3>
+      <ul>
+        <li>The rankings refresh once a day, starting around <strong id="upd">…</strong> (your local time). A full refresh can take up to an hour, so very recent results may appear a little later. The date under the title shows when the data was last refreshed.</li>
+        <li><strong>Last Update</strong> lists what changed since the previous refresh: new trophies, clubs or countries entering a ranking, and clubs removed.</li>
+        <li>▲ and ▼ show the places gained or lost since the previous refresh. NEW marks a new entry.</li>
+        <li>A club is removed after its page can't be read for 4 days in a row, for example after a long inactivity.</li>
+      </ul>
+
+      <h3>The rankings</h3>
+      <ul>
+        <li><strong>Clubs</strong> count major trophies only: first-division league titles, the national cup and the intercontinental competitions (UETA, FATA, FITA). Each trophy counts once. Ties are broken by the most recent trophy, then by the importance of the trophy (intercontinental, league, cup), then by the number of red, blue, yellow and green trophies, then alphabetically.</li>
+        <li><strong>Countries</strong> count national team trophies since season 82: World Cup, EURO Championships, Cup of America, African Nations Cup and Asian Cup.</li>
+      </ul>
+      <p>Trophy bubbles by colour:
+        <span class="chip k0">Top intercontinental</span>
+        <span class="chip k1">Other intercontinental</span>
+        <span class="chip k2">League</span>
+        <span class="chip k3">National cup</span>
+      </p>
+      <p>For countries, red is the World Cup and blue the continental cups.</p>
+
+      <h3>Links to the game</h3>
+      <p>Club and country names link to their pages in the game. You need to be logged in to Football Management Ultra in the same browser to open them.</p>
+
+      <h3>Credits</h3>
+      <p>Club logos, flags and trophy icons are loaded from Football Management Ultra and belong to Trophy Games ApS.</p>
+
+      <div id="contact" hidden>
+        <h3>Contact</h3>
+        <div class="owner">
+          <img id="ownerLogo" alt="">
+          <div>Made by <a id="ownerLink" target="_blank" rel="noopener"></a><br>Found a mistake or a missing club? Send me a message in the game.</div>
+        </div>
+      </div>
+    </article>
   </section>
 </div>
 </main>
@@ -111,7 +160,32 @@ const rowEvent = e => el("tr", {},
   el("td", { className: "n" }, e.date), el("td", { className: "n" }, e.season ? "S" + e.season : ""),
   el("td", {}, el("span", { className: "tag" }, e.ranking)), el("td", {}, evIcon(e)), el("td", {}, e.text));
 
+// À personnaliser : ton club (identifiant du lien /club/XXXX/) et l'heure UTC du cron de update.yml
+const ABOUT = { clubId: "28804162", clubName: "FC Nordsjælland" };
+const UPDATE_UTC = "05:23";
+
+function setupAbout() {
+  const [h, m] = UPDATE_UTC.split(":").map(Number);
+  const d = new Date(); d.setUTCHours(h, m, 0, 0);
+  document.getElementById("upd").textContent = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  if (!ABOUT.clubId) return;
+  const url = `${BASE}/club/${ABOUT.clubId}/`;
+  const logo = document.getElementById("ownerLogo");
+  logo.src = `${BASE}/pics/club_logo.php?id=${ABOUT.clubId}&w=100&h=100`;
+  logo.onerror = () => logo.remove();
+  const link = document.getElementById("ownerLink");
+  link.href = url; link.textContent = ABOUT.clubName || "my club";
+  document.getElementById("contact").hidden = false;
+}
+setupAbout();
+
 function render() {
+  const isAbout = tab === "about";
+  document.getElementById("q").hidden = isAbout;
+  document.querySelector(".wrap").hidden = isAbout;
+  document.getElementById("about").hidden = !isAbout;
+  for (const t of ["clubs", "nations", "history", "about"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
+  if (isAbout) { document.getElementById("sub").textContent = "About & Contact"; return; }
   const q = document.getElementById("q").value.trim().toLowerCase();
   const src = { clubs, nations, history: events }[tab];
   const list = src.filter(x => !q || (x.name || x.text).toLowerCase().includes(q) || (x.ranking || "").toLowerCase().includes(q));
@@ -123,7 +197,7 @@ function render() {
   for (const t of ["clubs", "nations", "history"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
 }
 
-for (const t of ["clubs", "nations", "history"]) document.getElementById("b-" + t).onclick = () => { tab = t; render(); };
+for (const t of ["clubs", "nations", "history", "about"]) document.getElementById("b-" + t).onclick = () => { tab = t; render(); };
 document.getElementById("q").oninput = render;
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
