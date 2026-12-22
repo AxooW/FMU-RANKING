@@ -20,6 +20,17 @@ PAUSE = 1.5
 MAX_FAILS = 4          # échecs consécutifs avant retrait d'un club
 OUTAGE_RATIO = 0.25    # au-delà, on considère que le jeu est en panne : aucun échec n'est compté
 SEASON = None          # saison en cours, lue sur les pages
+RICH = ROOT / "rich.txt"                      # clubs riches sans trophée (ajoutés à la main)
+OUT_VAL = ROOT / "docs" / "values.json"
+TOP_EVENTS = 10        # tout mouvement dans ce top est signalé dans Last Update
+TOP_VALUE = 100       # taille du classement Clubs Value (rang mondial du jeu)
+ECONOMY_EN = {  # au cas où le compte repasse en français
+    "astronomiquement riche": "Astronomically rich", "incroyablement riche": "Incredibly rich",
+    "fantastiquement riche": "Fantastically rich", "très riche": "Very rich", "riche": "Rich",
+    "très bonne situation financière": "Very good financial situation", "vraiment bonnes": "Really good",
+    "bonnes": "Good", "correcte": "Decent", "ok": "OK", "pauvre": "Poor", "très pauvre": "Very poor",
+    "grave": "Serious", "au fond du gouffre": "Rock bottom"}
+VALUES = {}            # valeur et rang mondial lus pendant cette exécution
 
 TIERS = {"UETA Champions Cup": 0, "FATA Liberty League": 0, "FITA RoW League": 0,
          "UETA Cup": 1, "FATA Copa Americana": 1, "FITA RoW Cup": 1}
@@ -188,8 +199,39 @@ def learn_cups(data, cups):
             cups[c["country"]] = dom[0]
 
 
+def parse_value(html):
+    """Valeur du club et rang mondial (les 3 rangs de la page : ligue, pays, monde : on garde le monde)."""
+    m = re.search(r"icon_cash[^>]*></span></ib><ib[^>]*><span[^>]*>([^<]+)</span>", html)
+    r = re.search(r"globe[^>]*></span></ib><ib[^>]*>#(\d+)", html)
+    # statut économique : ligne qui suit celle du championnat (indépendant de la langue du compte)
+    e = re.search(r"league_link=[^>]*>[^<]*</a></ib>\s*</div>\s*<div>\s*<ib[^>]*>[^<]*</ib><ib[^>]*>([^<]+)</ib>", html)
+    eco = e.group(1).strip() if e else ""
+    eco = ECONOMY_EN.get(eco.casefold(), eco)
+    return {"value": m.group(1).strip(), "rank": int(r.group(1)), "economy": eco} if m and r else None
+
+
+def parse_basic(html):
+    soup = BeautifulSoup(html, "html.parser")
+    a = soup.select_one("a.mega[club_link]")
+    if not a:
+        return None
+    m = re.search(r"var country = '(\w+)'", html)
+    logo = soup.select_one(".big_wings img.club_logo")
+    ml = re.search(r"md5=(\w+)", logo["src"]) if logo else None
+    return {"id": club_id(a["club_link"]), "name": " ".join(a.get_text().split()),
+            "country": m.group(1) if m else "", "logo": ml.group(1) if ml else ""}
+
+
+def keep_value(html):
+    v, b = parse_value(html), parse_basic(html)
+    if v and b:
+        VALUES[b["id"]] = {**b, **v}
+        return True
+    return False
+
+
 def read_club(pg, cid, cups, data):
-    """Renvoie True si la page est lisible."""
+    """Renvoie True si la page est lisible (trophées). La valeur du club est lue au passage."""
     global SEASON
     try:
         pg.goto(f"{BASE}/club/{cid}/", wait_until="domcontentloaded")
@@ -197,6 +239,7 @@ def read_club(pg, cid, cups, data):
         m = re.search(r"season_max = (\d+)", html)
         if m:
             SEASON = int(m.group(1))
+        keep_value(html)
         c = parse(html, cups)
     except Exception as e:
         print(f"[{cid}] erreur : {e}")
@@ -207,11 +250,40 @@ def read_club(pg, cid, cups, data):
     return bool(c)
 
 
+def read_rich(pg, cid):
+    """Club ajouté à la main dans rich.txt : on ne lit que sa valeur."""
+    try:
+        pg.goto(f"{BASE}/club/{cid}/", wait_until="domcontentloaded")
+        ok = keep_value(pg.content())
+    except Exception as e:
+        print(f"[{cid}] erreur : {e}")
+        ok = False
+    time.sleep(PAUSE)
+    return ok
+
+
+def value_moves(top, old):
+    """Flèches du classement par valeur : le rang est le rang mondial du jeu."""
+    if not old:
+        for c in top:
+            c["move"] = 0
+        return
+    same = {k: v["rank"] for k, v in old.items()} == {c["id"]: c["rank"] for c in top}
+    for c in top:
+        o = old.get(c["id"])
+        c["move"] = "new" if o is None else (o.get("move", 0) if same else o["rank"] - c["rank"])
+
+
 def main():
     if not CLUBS.exists() and SEED.exists():
         CLUBS.write_text("\n".join(club_id(r[3]) for r in seed_rows()) + "\n", encoding="utf-8")
     ids = list(dict.fromkeys(club_id(l) for l in CLUBS.read_text(encoding="utf-8").splitlines()
                              if l.strip() and not l.startswith("#")))
+    rich_ids = []
+    if RICH.exists():
+        rich_ids = list(dict.fromkeys(club_id(l) for l in RICH.read_text(encoding="utf-8").splitlines()
+                                      if l.strip() and not l.startswith("#")))
+        rich_ids = [c for c in rich_ids if c not in set(ids)]
     cups = jload(CUPS, {})
     old = {c["id"]: c for c in jload(OUT, {"clubs": []})["clubs"]}
     old_nt = {n["code"]: n for n in jload(OUT_NT, {"nations": []})["nations"]}
@@ -258,6 +330,9 @@ def main():
             if read_club(pg, cid, cups, data):
                 ids.append(cid)
                 print(f"Nouveau club ajouté : {data[cid]['name']} ({cid})")
+        for cid in rich_ids:  # clubs riches sans trophée : seule leur valeur est lue
+            if cid not in VALUES:
+                read_rich(pg, cid)
         browser.close()
 
     # Échecs de lecture : un club n'est retiré qu'après MAX_FAILS jours d'échec consécutifs
@@ -276,6 +351,51 @@ def main():
         if cid not in data and cid not in removed and cid in old:
             data[cid] = old[cid]  # on garde l'ancienne donnée en attendant
     ids = [c for c in ids if c not in removed]
+
+    # Clubs Value : valeur et rang mondial (clubs avec trophées + rich.txt)
+    old_v = {c["id"]: c for c in jload(OUT_VAL, {"clubs": []})["clubs"]}
+    vrank, vfails = state.setdefault("vrank", {}), state.setdefault("vfails", {})
+    for cid in removed:
+        vrank.pop(cid, None)
+        vfails.pop(cid, None)
+    vals, value_events = {}, []
+    for cid in dict.fromkeys(ids + rich_ids):
+        if cid in VALUES:
+            v = VALUES[cid]
+            vals[cid] = v
+            vfails.pop(cid, None)
+            prev, now = vrank.get(cid), v["rank"]
+            ref = {"id": cid, "logo": v["logo"]}
+            if prev is not None and now <= TOP_VALUE < prev:
+                value_events.append(("Clubs Value", f"Congratulations to {v['name']} who enters the top {TOP_VALUE} at #{now} (value {v['value']})", ref))
+            elif prev is not None and prev <= TOP_VALUE < now:
+                value_events.append(("Clubs Value", f"{v['name']} drops out of the top {TOP_VALUE} (now #{now})", ref))
+            elif prev is not None and prev != now and (prev <= TOP_EVENTS or now <= TOP_EVENTS) and now <= TOP_VALUE:
+                # tout mouvement touchant le top 10
+                if prev > TOP_EVENTS:
+                    txt = f"{v['name']} enters the top {TOP_EVENTS} at #{now} (from #{prev})"
+                elif now > TOP_EVENTS:
+                    txt = f"{v['name']} drops out of the top {TOP_EVENTS} (from #{prev} to #{now})"
+                elif now < prev:
+                    txt = f"{v['name']} moves up from #{prev} to #{now}"
+                else:
+                    txt = f"{v['name']} moves down from #{prev} to #{now}"
+                value_events.append(("Clubs Value", txt, ref))
+            vrank[cid] = now
+        elif not outage:
+            vfails[cid] = vfails.get(cid, 0) + 1
+            if vfails[cid] >= MAX_FAILS:
+                vfails.pop(cid)
+                vrank.pop(cid, None)
+                print(f"Valeur illisible depuis {MAX_FAILS} jours, club retiré de Clubs Value : {cid}")
+            elif cid in old_v:
+                vals[cid] = old_v[cid]
+        elif cid in old_v:
+            vals[cid] = old_v[cid]
+    top = sorted((v for v in vals.values() if v["rank"] <= TOP_VALUE), key=lambda v: (v["rank"], v["name"].casefold()))
+    value_moves(top, old_v)
+    missing_ranks = [r for r in range(1, TOP_VALUE + 1) if r not in {v["rank"] for v in top}]
+
     CLUBS.write_text("\n".join(ids) + "\n", encoding="utf-8")
     STATE.write_text(json.dumps(state), encoding="utf-8")
 
@@ -296,7 +416,8 @@ def main():
 
     today = datetime.now(timezone.utc).date().isoformat()
     events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs Trophies", bool(old), removed)
-              + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries Trophies", bool(old_nt)))
+              + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries Trophies", bool(old_nt))
+              + value_events)
     hist = jload(OUT_HIST, {"events": []})["events"]
     new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t, "ref": ref} for r, t, ref in events]
     for e in new_ev:
@@ -306,6 +427,11 @@ def main():
     OUT.write_text(json.dumps({"updated": stamp, "clubs": ranked}, ensure_ascii=False), encoding="utf-8")
     OUT_NT.write_text(json.dumps({"updated": stamp, "nations": ranked_nt}, ensure_ascii=False), encoding="utf-8")
     OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
+    OUT_VAL.write_text(json.dumps({"updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
+                                  ensure_ascii=False), encoding="utf-8")
+    if missing_ranks:
+        print(f"Clubs Value : {len(missing_ranks)} places manquantes, à compléter dans rich.txt :",
+              ", ".join(f"#{r}" for r in missing_ranks))
     missing = sorted({c["country"] for c in ranked if c["country"] not in cups})
     if missing:
         print("Coupe inconnue pour ces pays (à ajouter dans cups.json) :", ", ".join(missing))
