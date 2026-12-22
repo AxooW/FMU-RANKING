@@ -281,7 +281,7 @@ def parse_value(html):
         val = mega.select_one(".grey_box ib:last-child span")
         ib = globe.find_parent("ib")
         nxt = ib.find_next_sibling("ib") if ib else None
-        r = re.match(r"\s*#(\d+)", nxt.find(string=True) or "") if nxt else None
+        r = re.match(r"\s*#\s*(\d[\d,.\s\u00a0\u202f]*)", nxt.find(string=True) or "") if nxt else None
         if not val or not r:
             continue
         eco = ""
@@ -292,7 +292,7 @@ def parse_value(html):
         if len(ibs) >= 2:
             eco = ibs[1].get_text(strip=True)
         eco = ECONOMY_EN.get(eco.casefold(), eco)
-        return {"value": val.get_text(strip=True), "rank": int(r.group(1)), "economy": eco}
+        return {"value": val.get_text(strip=True), "rank": int(re.sub(r"\D", "", r.group(1))), "economy": eco}
     return None
 
 
