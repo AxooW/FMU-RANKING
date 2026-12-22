@@ -129,6 +129,11 @@ def rank_and_moves(ranked, old):
             c["move"] = o["rank"] - c["rank"]
 
 
+def ref_of(x):
+    """Données pour afficher le logo (club) ou le drapeau (pays) dans le Last Update."""
+    return {"id": x["id"], "logo": x.get("logo", "")} if "id" in x else {"code": x["code"]}
+
+
 def diff_events(old, new, label, baseline, removed=()):
     ev = []
     if not baseline:
@@ -138,15 +143,15 @@ def diff_events(old, new, label, baseline, removed=()):
         last = f"{n['last']['name']} (S{n['last']['season']})"
         if o is None:
             what = f"its first major trophy: {last}" if n["total"] == 1 else f"{n['total']} major trophies, latest: {last}"
-            ev.append((label, f"{n['name']} enters the ranking with {what}"))
+            ev.append((label, f"Congratulations to {n['name']} who enters the ranking with {what}", ref_of(n)))
         elif n["total"] > o["total"]:
             d = n["total"] - o["total"]
             what = last if d == 1 else f"{d} major trophies, latest: {last}"
-            ev.append((label, f"{n['name']} wins {what}, now {n['total']} major trophies"))
+            ev.append((label, f"Congratulations to {n['name']} who wins {what}, now {n['total']} major trophies", ref_of(n)))
     for k in removed:
         o = old.get(k)
         if o:
-            ev.append((label, f"{o['name']} is removed from the ranking (page unreadable for {MAX_FAILS} days)"))
+            ev.append((label, f"{o['name']} is removed from the ranking (page unreadable for {MAX_FAILS} days)", ref_of(o)))
     return ev
 
 
@@ -293,7 +298,7 @@ def main():
     events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs", bool(old), removed)
               + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries", bool(old_nt)))
     hist = jload(OUT_HIST, {"events": []})["events"]
-    new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t} for r, t in events]
+    new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t, "ref": ref} for r, t, ref in events]
     for e in new_ev:
         print("Last Update :", e["ranking"], "-", e["text"])
     stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
