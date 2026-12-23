@@ -56,6 +56,14 @@ a{color:inherit;font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}.new{color:var(--c2)}
 td.txt{text-align:left}
 .tag{display:inline-block;white-space:nowrap;padding:0 8px;border-radius:99px;background:var(--line);font-size:.8rem}
+details.td summary{display:inline-block;cursor:pointer;list-style:none;padding:3px 12px;border:1.5px solid var(--line);border-radius:99px;font-size:.85rem;font-weight:600;user-select:none}
+details.td summary::-webkit-details-marker{display:none}
+details.td summary::after{content:" ▾"}
+details.td[open] summary::after{content:" ▴"}
+details.td summary:hover{background:var(--line)}
+details.td summary:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+details.td .dl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+details.td .chip{margin:0}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #lang{font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
 #lang:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
@@ -108,6 +116,7 @@ const UI = {
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
   h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
   h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
+  d_trophies: ["Trophy details", "Détails des trophées", "Detalle de trofeos", "Dettaglio dei trofei", "Titel im Detail", "Detalhes dos troféus"],
   h_last: ["Last trophy", "Dernier trophée", "Último trofeo", "Ultimo trofeo", "Letzter Titel", "Último troféu"],
   h_total: ["Total", "Total", "Total", "Totale", "Gesamt", "Total"],
   h_economy: ["Economy", "Économie", "Economía", "Economia", "Wirtschaft", "Economia"],
@@ -265,6 +274,7 @@ const t = k => (UI[k] || [k])[LCODES.indexOf(lang)] || UI[k][0];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `${BASE}/pics/flags/gradient/${code}.png` });
+const tdetails = list => el("details", { className: "td" }, el("summary", {}, t("d_trophies")), el("div", { className: "dl" }, ...chips(list)));
 const chips = list => list.map(x => el("span", { className: "chip k" + x.tier }, `${x.name} (${x.count})`));
 const move = m => m === "new" ? el("span", { className: "mv new" }, t("new"))
   : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
@@ -316,7 +326,7 @@ function rowClub(c) {
   timg.onerror = () => timg.remove();
   return el("tr", {},
     el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
-    el("td", {}, clubLink(c)), el("td", {}, ...chips(c.trophies)),
+    el("td", {}, clubLink(c)), el("td", {}, tdetails(c.trophies)),
     el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
     el("td", { className: "tot" }, String(c.total)));
 }
@@ -329,7 +339,7 @@ function rowNation(n) {
   return el("tr", {},
     el("td", { className: "n" }, String(n.rank), move(n.move)), el("td", {}, flag(n.code)),
     el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
-    el("td", {}, ...chips(n.trophies)), el("td", {}, `${n.last.name} S${n.last.season}`),
+    el("td", {}, tdetails(n.trophies)), el("td", {}, `${n.last.name} S${n.last.season}`),
     el("td", { className: "tot" }, String(n.total)));
 }
 const evIcon = e => { const r = e.ref || {};
