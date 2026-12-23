@@ -64,6 +64,12 @@ details.td summary:hover{background:var(--line)}
 details.td summary:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 details.td .dl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
 details.td .chip{margin:0}
+.medal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font:800 1rem var(--display);color:#2b2200;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.m1{background:linear-gradient(145deg,#ffe27a,#e0a800)}.m2{background:linear-gradient(145deg,#f1f3f6,#aab2bd)}.m3{background:linear-gradient(145deg,#f0b27a,#b8692a)}
+tr.p1 td{background:color-mix(in srgb,#e0a800 16%,var(--row))}
+tr.p2 td{background:color-mix(in srgb,#aab2bd 18%,var(--row))}
+tr.p3 td{background:color-mix(in srgb,#b8692a 14%,var(--row))}
+tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-shadow:inset 4px 0 #aab2bd}tr.p3 td:first-child{box-shadow:inset 4px 0 #b8692a}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #lang{font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
 #lang:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
@@ -276,6 +282,8 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `${BASE}/pics/flags/gradient/${code}.png` });
 const tdetails = list => el("details", { className: "td" }, el("summary", {}, t("d_trophies")), el("div", { className: "dl" }, ...chips(list)));
 const chips = list => list.map(x => el("span", { className: "chip k" + x.tier }, `${x.name} (${x.count})`));
+const badge = n => n <= 3 ? el("span", { className: "medal m" + n }, String(n)) : String(n);
+const podium = (tr, n) => { if (n <= 3) tr.className = "p" + n; return tr; };
 const move = m => m === "new" ? el("span", { className: "mv new" }, t("new"))
   : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
 let clubs = [], nations = [], values = [], vMissing = [], events = [], tab = "history", updated = "", loaded = false;
@@ -321,23 +329,26 @@ const logoImg = c => { const i = el("img", { className: "logo", loading: "lazy",
   src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") }); i.onerror = () => i.remove(); return i; };
 const clubLink = c => el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name);
 
-function rowClub(c) {
+function rowClub(c) { return podium(rowClub0(c), c.rank); }
+function rowClub0(c) {
   const timg = el("img", { className: "t", alt: "", src: `${BASE}/pics/trophies/${c.last.img}.png` });
   timg.onerror = () => timg.remove();
   return el("tr", {},
-    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
+    el("td", { className: "n" }, badge(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
     el("td", {}, clubLink(c)), el("td", {}, tdetails(c.trophies)),
     el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
     el("td", { className: "tot" }, String(c.total)));
 }
-function rowValue(c) {
+function rowValue(c) { return podium(rowValue0(c), c.rank); }
+function rowValue0(c) {
   return el("tr", {},
-    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
+    el("td", { className: "n" }, badge(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
     el("td", {}, clubLink(c)), el("td", {}, eco(c.economy)), el("td", { className: "val" }, c.value));
 }
-function rowNation(n) {
+function rowNation(n) { return podium(rowNation0(n), n.rank); }
+function rowNation0(n) {
   return el("tr", {},
-    el("td", { className: "n" }, String(n.rank), move(n.move)), el("td", {}, flag(n.code)),
+    el("td", { className: "n" }, badge(n.rank), move(n.move)), el("td", {}, flag(n.code)),
     el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
     el("td", {}, tdetails(n.trophies)), el("td", {}, `${n.last.name} S${n.last.season}`),
     el("td", { className: "tot" }, String(n.total)));
