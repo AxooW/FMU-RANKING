@@ -56,21 +56,27 @@ a{color:inherit;font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}.new{color:var(--c2)}
 td.txt{text-align:left}
 .tag{display:inline-block;white-space:nowrap;padding:0 8px;border-radius:99px;background:var(--line);font-size:.8rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#lang{font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
+#lang:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<h1>FMU Rankings</h1>
+<div class="top">
+  <h1>FMU Rankings</h1>
+  <select id="lang" aria-label="Language"></select>
+</div>
 <p class="sub" id="sub">Loading…</p>
 <div class="layout">
   <nav class="menu" aria-label="Rankings">
-    <button id="b-history" aria-pressed="true">Last Update</button>
-    <p class="grp">Rankings</p>
-    <button id="b-clubs" aria-pressed="false">Clubs Trophies</button>
-    <button id="b-nations" aria-pressed="false">Countries Trophies</button>
-    <button id="b-values" aria-pressed="false">Clubs Value</button>
-    <p class="grp">Info</p>
-    <button id="b-about" aria-pressed="false">About &amp; Contact</button>
+    <button id="b-history" aria-pressed="true" data-i18n="m_history">Last Update</button>
+    <p class="grp" data-i18n="g_rankings">Rankings</p>
+    <button id="b-clubs" aria-pressed="false" data-i18n="m_clubs">Clubs Trophies</button>
+    <button id="b-nations" aria-pressed="false" data-i18n="m_nations">Countries Trophies</button>
+    <button id="b-values" aria-pressed="false" data-i18n="m_values">Clubs Value</button>
+    <p class="grp" data-i18n="g_info">Info</p>
+    <button id="b-about" aria-pressed="false" data-i18n="m_about">About &amp; Contact</button>
   </nav>
   <section>
     <input id="q" type="search" placeholder="Search…" aria-label="Search">
@@ -78,151 +84,319 @@ td.txt{text-align:left}
     <thead id="head"></thead>
     <tbody id="rows"></tbody>
     </table></div>
-    <article class="about" id="about" hidden>
-      <h2>About FMU Rankings</h2>
-      <p>FMU Rankings is an unofficial community project for Football Management Ultra. It shows rankings built from the club and national team pages of the game.</p>
-
-      <h3>How it works</h3>
-      <ul>
-        <li>The rankings refresh once a day, starting around <strong id="upd">…</strong> (your local time). A full refresh can take up to an hour, so very recent results may appear a little later. The date under the title shows when the data was last refreshed.</li>
-        <li><strong>Last Update</strong> lists what changed since the previous refresh: new trophies, clubs or countries entering a ranking, and clubs removed.</li>
-        <li>▲ and ▼ show the places gained or lost since the previous refresh. NEW marks a new entry.</li>
-        <li>A club is removed after its page can't be read for 4 days in a row, for example after a long inactivity.</li>
-      </ul>
-
-      <h3>The rankings</h3>
-      <ul>
-        <li><strong>Clubs Trophies</strong> counts major trophies only: first-division league titles, the national cup and the intercontinental competitions (UETA, FATA, FITA). Each trophy counts once. Ties are broken by the most recent trophy, then by the importance of the trophy (intercontinental, league, cup), then by the number of red, blue, yellow and green trophies, then alphabetically.</li>
-        <li><strong>Clubs Value</strong> shows which clubs are the richest: the top 100 of the game's world value rank, as displayed on each club page. According to the game, a club's value adds up every player in the squad (skill weight and age), the club's cash, the value of the stadium and facilities, and the supporters. It is <em>not</em> the strength of the team. The Economy column is the club's financial status shown on its page, from "Astronomically rich" (cash above 50B) down to "Rock bottom" (below -1B). A gap in the numbering means a rich club that is not in our list yet. Moves and top 10 changes appear in Last Update.</li>
-        <li><strong>Countries Trophies</strong> counts national team trophies since season 82: World Cup, EURO Championships, Cup of America, African Nations Cup and Asian Cup.</li>
-      </ul>
-      <p>Trophy bubbles by colour:
-        <span class="chip k0">Top intercontinental</span>
-        <span class="chip k1">Other intercontinental</span>
-        <span class="chip k2">League</span>
-        <span class="chip k3">National cup</span>
-      </p>
-      <p>For countries, red is the World Cup and blue the continental cups.</p>
-
-      <h3>Links to the game</h3>
-      <p>Club and country names link to their pages in the game. You need to be logged in to Football Management Ultra in the same browser to open them.</p>
-
-      <h3>Credits</h3>
-      <p>Club logos, flags and trophy icons are loaded from Football Management Ultra and belong to Trophy Games ApS.</p>
-
-      <div id="contact" hidden>
-        <h3>Contact</h3>
-        <div class="owner">
-          <img id="ownerLogo" alt="">
-          <div>Made by <a id="ownerLink" target="_blank" rel="noopener"></a><br>Found a mistake or a missing club? Send me a message in the game.</div>
-        </div>
-      </div>
-    </article>
+    <article class="about" id="about" hidden></article>
   </section>
 </div>
 </main>
 <script>
 const BASE = "https://footballmanagementultra.com";
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `${BASE}/pics/flags/gradient/${code}.png` });
-const chips = list => list.map(t => el("span", { className: "chip k" + t.tier }, `${t.name} (${t.count})`));
-const move = m => m === "new" ? el("span", { className: "mv new" }, "NEW")
-  : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
-let clubs = [], nations = [], values = [], vMissing = [], events = [], tab = "history", updated = "";
+const LANGS = { en: "English", fr: "Français", es: "Español", it: "Italiano", de: "Deutsch", pt: "Português" };
+const LOCALE = { en: "en-GB", fr: "fr-FR", es: "es-ES", it: "it-IT", de: "de-DE", pt: "pt-PT" };
 
-const HEAD = {
-  clubs: ["#", "", "", "Club", "Trophies", "Last trophy", "Total"],
-  nations: ["#", "", "Country", "Trophies", "Last trophy", "Total"],
-  values: ["#", "", "", "Club", "Economy", "Value"],
-  history: ["Date", "Season", "Ranking", "", "Event"]
+// Interface texts. Order of the values: en, fr, es, it, de, pt
+const UI = {
+  loading: ["Loading…", "Chargement…", "Cargando…", "Caricamento…", "Lädt…", "A carregar…"],
+  search: ["Search…", "Rechercher…", "Buscar…", "Cerca…", "Suchen…", "Pesquisar…"],
+  loadfail: ["Could not load the rankings.", "Impossible de charger les classements.", "No se pudieron cargar los rankings.", "Impossibile caricare le classifiche.", "Die Ranglisten konnten nicht geladen werden.", "Não foi possível carregar os rankings."],
+  m_history: ["Last Update", "Dernière mise à jour", "Última actualización", "Ultimo aggiornamento", "Letzte Änderungen", "Última atualização"],
+  g_rankings: ["Rankings", "Classements", "Clasificaciones", "Classifiche", "Ranglisten", "Classificações"],
+  g_info: ["Info", "Infos", "Info", "Info", "Info", "Info"],
+  m_clubs: ["Clubs Trophies", "Trophées des clubs", "Trofeos de clubes", "Trofei dei club", "Vereinstitel", "Troféus de clubes"],
+  m_nations: ["Countries Trophies", "Trophées des pays", "Trofeos de países", "Trofei dei paesi", "Länder-Titel", "Troféus de países"],
+  m_values: ["Clubs Value", "Valeur des clubs", "Valor de los clubes", "Valore dei club", "Vereinswert", "Valor dos clubes"],
+  m_about: ["About & Contact", "À propos et contact", "Acerca de y contacto", "Info e contatti", "Info & Kontakt", "Sobre e contacto"],
+  h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
+  h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
+  h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
+  h_last: ["Last trophy", "Dernier trophée", "Último trofeo", "Ultimo trofeo", "Letzter Titel", "Último troféu"],
+  h_total: ["Total", "Total", "Total", "Totale", "Gesamt", "Total"],
+  h_economy: ["Economy", "Économie", "Economía", "Economia", "Wirtschaft", "Economia"],
+  h_value: ["Value", "Valeur", "Valor", "Valore", "Wert", "Valor"],
+  h_date: ["Date", "Date", "Fecha", "Data", "Datum", "Data"],
+  h_season: ["Season", "Saison", "Temporada", "Stagione", "Saison", "Temporada"],
+  h_ranking: ["Ranking", "Classement", "Clasificación", "Classifica", "Rangliste", "Classificação"],
+  h_event: ["Event", "Événement", "Evento", "Evento", "Ereignis", "Evento"],
+  w_clubs: ["clubs", "clubs", "clubes", "club", "Vereine", "clubes"],
+  w_nations: ["countries", "pays", "países", "paesi", "Länder", "países"],
+  w_events: ["events", "événements", "eventos", "eventi", "Ereignisse", "eventos"],
+  updated: ["updated", "mis à jour le", "actualizado", "aggiornato", "aktualisiert", "atualizado"],
+  missing: ["missing places", "places manquantes", "puestos que faltan", "posizioni mancanti", "fehlende Plätze", "posições em falta"],
+  new: ["NEW", "NOUVEAU", "NUEVO", "NUOVO", "NEU", "NOVO"],
+  // About & Contact (HTML allowed)
+  a_h2: ["About FMU Rankings", "À propos de FMU Rankings", "Acerca de FMU Rankings", "Informazioni su FMU Rankings", "Über FMU Rankings", "Sobre o FMU Rankings"],
+  a_p1: [
+    "FMU Rankings is an unofficial community project for Football Management Ultra. It shows rankings built from the club and national team pages of the game.",
+    "FMU Rankings est un projet communautaire non officiel pour Football Management Ultra. Il présente des classements construits à partir des pages des clubs et des équipes nationales du jeu.",
+    "FMU Rankings es un proyecto comunitario no oficial para Football Management Ultra. Muestra clasificaciones creadas a partir de las páginas de los clubes y las selecciones nacionales del juego.",
+    "FMU Rankings è un progetto della community non ufficiale per Football Management Ultra. Mostra classifiche costruite a partire dalle pagine dei club e delle nazionali del gioco.",
+    "FMU Rankings ist ein inoffizielles Community-Projekt für Football Management Ultra. Es zeigt Ranglisten, die aus den Vereins- und Nationalmannschaftsseiten des Spiels erstellt werden.",
+    "O FMU Rankings é um projeto comunitário não oficial para o Football Management Ultra. Mostra rankings criados a partir das páginas dos clubes e das seleções nacionais do jogo."],
+  a_how: ["How it works", "Comment ça marche", "Cómo funciona", "Come funziona", "So funktioniert es", "Como funciona"],
+  a_how1: [
+    "The rankings refresh once a day, starting around <strong id=\"upd\">…</strong> (your local time). A full refresh can take up to an hour, so very recent results may appear a little later. The date under the title shows when the data was last refreshed.",
+    "Les classements sont actualisés une fois par jour, vers <strong id=\"upd\">…</strong> (votre heure locale). Une actualisation complète peut durer jusqu'à une heure : des résultats très récents peuvent donc apparaître un peu plus tard. La date sous le titre indique la dernière actualisation des données.",
+    "Las clasificaciones se actualizan una vez al día, hacia las <strong id=\"upd\">…</strong> (tu hora local). Una actualización completa puede tardar hasta una hora, así que los resultados más recientes pueden aparecer un poco después. La fecha bajo el título indica cuándo se actualizaron los datos por última vez.",
+    "Le classifiche si aggiornano una volta al giorno, verso le <strong id=\"upd\">…</strong> (ora locale). Un aggiornamento completo può richiedere fino a un'ora, quindi i risultati molto recenti possono comparire un po' più tardi. La data sotto il titolo indica l'ultimo aggiornamento dei dati.",
+    "Die Ranglisten werden einmal täglich aktualisiert, etwa um <strong id=\"upd\">…</strong> (Ihre Ortszeit). Eine vollständige Aktualisierung kann bis zu einer Stunde dauern, ganz aktuelle Ergebnisse erscheinen daher etwas später. Das Datum unter dem Titel zeigt, wann die Daten zuletzt aktualisiert wurden.",
+    "Os rankings são atualizados uma vez por dia, por volta das <strong id=\"upd\">…</strong> (a sua hora local). Uma atualização completa pode demorar até uma hora, por isso resultados muito recentes podem aparecer um pouco mais tarde. A data por baixo do título mostra quando os dados foram atualizados pela última vez."],
+  a_how2: [
+    "<strong>Last Update</strong> lists what changed since the previous refresh: new trophies, clubs or countries entering a ranking, clubs removed, and changes in the value top 100.",
+    "<strong>Dernière mise à jour</strong> liste ce qui a changé depuis l'actualisation précédente : nouveaux trophées, clubs ou pays qui entrent dans un classement, clubs retirés et changements dans le top 100 des valeurs.",
+    "<strong>Última actualización</strong> enumera lo que cambió desde la actualización anterior: nuevos trofeos, clubes o países que entran en una clasificación, clubes retirados y cambios en el top 100 de valor.",
+    "<strong>Ultimo aggiornamento</strong> elenca ciò che è cambiato dall'aggiornamento precedente: nuovi trofei, club o paesi che entrano in una classifica, club rimossi e cambiamenti nella top 100 del valore.",
+    "<strong>Letzte Änderungen</strong> listet auf, was sich seit der letzten Aktualisierung geändert hat: neue Titel, Vereine oder Länder, die in eine Rangliste einsteigen, entfernte Vereine und Änderungen in den Top 100 beim Wert.",
+    "<strong>Última atualização</strong> lista o que mudou desde a atualização anterior: novos troféus, clubes ou países que entram num ranking, clubes removidos e alterações no top 100 de valor."],
+  a_how3: [
+    "▲ and ▼ show the places gained or lost since the previous refresh. NEW marks a new entry.",
+    "▲ et ▼ indiquent les places gagnées ou perdues depuis l'actualisation précédente. NOUVEAU signale une nouvelle entrée.",
+    "▲ y ▼ indican los puestos ganados o perdidos desde la actualización anterior. NUEVO marca una nueva entrada.",
+    "▲ e ▼ indicano le posizioni guadagnate o perse dall'aggiornamento precedente. NUOVO segnala un nuovo ingresso.",
+    "▲ und ▼ zeigen die seit der letzten Aktualisierung gewonnenen oder verlorenen Plätze. NEU kennzeichnet einen neuen Eintrag.",
+    "▲ e ▼ indicam os lugares ganhos ou perdidos desde a atualização anterior. NOVO marca uma nova entrada."],
+  a_how4: [
+    "A club is removed after its page can't be read for 4 days in a row, for example after a long inactivity.",
+    "Un club est retiré lorsque sa page est illisible pendant 4 jours de suite, par exemple après une longue inactivité.",
+    "Un club se retira cuando su página no se puede leer durante 4 días seguidos, por ejemplo tras una larga inactividad.",
+    "Un club viene rimosso quando la sua pagina non è leggibile per 4 giorni consecutivi, ad esempio dopo una lunga inattività.",
+    "Ein Verein wird entfernt, wenn seine Seite 4 Tage in Folge nicht lesbar ist, zum Beispiel nach langer Inaktivität.",
+    "Um clube é removido quando a sua página não pode ser lida durante 4 dias seguidos, por exemplo após uma longa inatividade."],
+  a_rk: ["The rankings", "Les classements", "Las clasificaciones", "Le classifiche", "Die Ranglisten", "Os rankings"],
+  a_rk1: [
+    "<strong>Clubs Trophies</strong> counts major trophies only: first-division league titles, the national cup and the intercontinental competitions (UETA, FATA, FITA). Each trophy counts once. Ties are broken by the most recent trophy, then by the importance of the trophy (intercontinental, league, cup), then by the number of red, blue, yellow and green trophies, then alphabetically.",
+    "<strong>Trophées des clubs</strong> ne compte que les trophées majeurs : titres de champion de première division, coupe nationale et compétitions intercontinentales (UETA, FATA, FITA). Chaque trophée compte une fois. Les égalités sont départagées par le trophée le plus récent, puis par l'importance du trophée (intercontinental, championnat, coupe), puis par le nombre de trophées rouges, bleus, jaunes et verts, puis par ordre alphabétique.",
+    "<strong>Trofeos de clubes</strong> cuenta solo los trofeos importantes: títulos de liga de primera división, la copa nacional y las competiciones intercontinentales (UETA, FATA, FITA). Cada trofeo cuenta una vez. Los empates se deshacen por el trofeo más reciente, luego por la importancia del trofeo (intercontinental, liga, copa), luego por el número de trofeos rojos, azules, amarillos y verdes, y por último alfabéticamente.",
+    "<strong>Trofei dei club</strong> conta solo i trofei importanti: titoli di campionato di prima divisione, la coppa nazionale e le competizioni intercontinentali (UETA, FATA, FITA). Ogni trofeo conta una volta. I pareggi si risolvono con il trofeo più recente, poi con l'importanza del trofeo (intercontinentale, campionato, coppa), poi con il numero di trofei rossi, blu, gialli e verdi, infine in ordine alfabetico.",
+    "<strong>Vereinstitel</strong> zählt nur große Titel: Meistertitel der ersten Liga, den Landespokal und die interkontinentalen Wettbewerbe (UETA, FATA, FITA). Jeder Titel zählt einmal. Bei Gleichstand entscheidet der jüngste Titel, dann die Bedeutung des Titels (interkontinental, Liga, Pokal), dann die Anzahl roter, blauer, gelber und grüner Titel und schließlich die alphabetische Reihenfolge.",
+    "<strong>Troféus de clubes</strong> conta apenas os troféus importantes: títulos da liga da primeira divisão, a taça nacional e as competições intercontinentais (UETA, FATA, FITA). Cada troféu conta uma vez. Os empates são decididos pelo troféu mais recente, depois pela importância do troféu (intercontinental, liga, taça), depois pelo número de troféus vermelhos, azuis, amarelos e verdes e, por fim, por ordem alfabética."],
+  a_rk2: [
+    "<strong>Clubs Value</strong> shows which clubs are the richest: the top 100 of the game's world value rank, as displayed on each club page. According to the game, a club's value adds up every player in the squad (skill weight and age), the club's cash, the value of the stadium and facilities, and the supporters. It is <em>not</em> the strength of the team. The Economy column is the club's financial status shown on its page, from \"Astonishingly rich\" (cash above 50B) down to \"Rock bottom\" (below -1B). A gap in the numbering means a rich club that is not in our list yet. Moves and top 10 changes appear in Last Update.",
+    "<strong>Valeur des clubs</strong> montre quels sont les clubs les plus riches : le top 100 du rang mondial de valeur du jeu, tel qu'affiché sur la page de chaque club. Selon le jeu, la valeur d'un club additionne chaque joueur de l'effectif (poids de la compétence et âge), l'argent du club, la valeur du stade et des installations, et les supporters. Ce n'est <em>pas</em> la force de l'équipe. La colonne Économie est le statut financier du club affiché sur sa page, de « Astronomiquement riche » (plus de 50 Md de trésorerie) à « Au fond du gouffre » (moins de -1 Md). Un trou dans la numérotation signale un club riche qui n'est pas encore dans notre liste. Les mouvements et les changements du top 10 apparaissent dans la dernière mise à jour.",
+    "<strong>Valor de los clubes</strong> muestra qué clubes son los más ricos: el top 100 del ranking mundial de valor del juego, tal como aparece en la página de cada club. Según el juego, el valor de un club suma a cada jugador de la plantilla (peso de la habilidad y edad), el dinero del club, el valor del estadio y las instalaciones, y los aficionados. <em>No</em> es la fuerza del equipo. La columna Economía es el estado financiero del club que aparece en su página, desde «Astronómicamente rico» (más de 50 mil millones en caja) hasta «Tocando fondo» (menos de -1 mil millones). Un hueco en la numeración significa un club rico que todavía no está en nuestra lista. Los movimientos y los cambios del top 10 aparecen en Última actualización.",
+    "<strong>Valore dei club</strong> mostra quali sono i club più ricchi: la top 100 della classifica mondiale del valore del gioco, come mostrata nella pagina di ogni club. Secondo il gioco, il valore di un club somma ogni giocatore della rosa (peso dell'abilità ed età), la cassa del club, il valore dello stadio e delle strutture e i tifosi. <em>Non</em> è la forza della squadra. La colonna Economia è lo stato finanziario del club mostrato nella sua pagina, da «Astronomicamente ricco» (oltre 50 miliardi in cassa) a «Sul fondo» (sotto -1 miliardo). Un vuoto nella numerazione indica un club ricco che non è ancora nella nostra lista. I movimenti e i cambiamenti della top 10 compaiono in Ultimo aggiornamento.",
+    "<strong>Vereinswert</strong> zeigt, welche Vereine am reichsten sind: die Top 100 der weltweiten Wertrangliste des Spiels, wie sie auf der Seite jedes Vereins angezeigt wird. Laut Spiel setzt sich der Wert eines Vereins aus jedem Spieler im Kader (Gewicht der Fähigkeit und Alter), dem Geld des Vereins, dem Wert von Stadion und Anlagen sowie den Fans zusammen. Er ist <em>nicht</em> die Stärke der Mannschaft. Die Spalte Wirtschaft ist der finanzielle Status des Vereins, wie er auf seiner Seite steht, von „Astronomisch reich“ (über 50 Mrd. Bargeld) bis „Ganz unten“ (unter -1 Mrd.). Eine Lücke in der Nummerierung bedeutet einen reichen Verein, der noch nicht in unserer Liste ist. Platzwechsel und Änderungen in den Top 10 erscheinen unter Letzte Änderungen.",
+    "<strong>Valor dos clubes</strong> mostra quais são os clubes mais ricos: o top 100 do ranking mundial de valor do jogo, tal como aparece na página de cada clube. Segundo o jogo, o valor de um clube soma cada jogador do plantel (peso da habilidade e idade), o dinheiro do clube, o valor do estádio e das instalações e os adeptos. <em>Não</em> é a força da equipa. A coluna Economia é o estado financeiro do clube mostrado na sua página, de «Astronomicamente rico» (mais de 50 mil milhões em caixa) a «No fundo do poço» (abaixo de -1 mil milhão). Uma falha na numeração significa um clube rico que ainda não está na nossa lista. As subidas, descidas e as mudanças do top 10 aparecem em Última atualização."],
+  a_rk3: [
+    "<strong>Countries Trophies</strong> counts national team trophies since season 82: World Cup, EURO Championships, Cup of America, African Nations Cup and Asian Cup.",
+    "<strong>Trophées des pays</strong> compte les trophées des équipes nationales depuis la saison 82 : Coupe du monde, Championnats d'Europe (EURO), Coupe d'Amérique, Coupe d'Afrique des nations et Coupe d'Asie.",
+    "<strong>Trofeos de países</strong> cuenta los trofeos de las selecciones nacionales desde la temporada 82: Copa del Mundo, Campeonatos de Europa (EURO), Copa América, Copa Africana de Naciones y Copa Asiática.",
+    "<strong>Trofei dei paesi</strong> conta i trofei delle nazionali dalla stagione 82: Coppa del Mondo, Campionati Europei (EURO), Coppa America, Coppa d'Africa e Coppa d'Asia.",
+    "<strong>Länder-Titel</strong> zählt die Titel der Nationalmannschaften seit Saison 82: Weltmeisterschaft, Europameisterschaften (EURO), Copa América, Afrikanischer Nationenpokal und Asienmeisterschaft.",
+    "<strong>Troféus de países</strong> conta os troféus das seleções nacionais desde a temporada 82: Campeonato do Mundo, Campeonatos da Europa (EURO), Copa América, Taça das Nações Africanas e Taça da Ásia."],
+  a_bub: ["Trophy bubbles by colour:", "Bulles de trophées par couleur :", "Burbujas de trofeos por color:", "Bollini dei trofei per colore:", "Trophäen-Blasen nach Farbe:", "Bolhas de troféus por cor:"],
+  b0: ["Top intercontinental", "Intercontinental majeur", "Intercontinental principal", "Intercontinentale principale", "Wichtigster interkontinentaler", "Intercontinental principal"],
+  b1: ["Other intercontinental", "Autre intercontinental", "Otro intercontinental", "Altra intercontinentale", "Anderer interkontinentaler", "Outro intercontinental"],
+  b2: ["League", "Championnat", "Liga", "Campionato", "Liga", "Liga"],
+  b3: ["National cup", "Coupe nationale", "Copa nacional", "Coppa nazionale", "Landespokal", "Taça nacional"],
+  a_cnt: [
+    "For countries, red is the World Cup and blue the continental cups.",
+    "Pour les pays, le rouge est la Coupe du monde et le bleu les coupes continentales.",
+    "Para los países, el rojo es la Copa del Mundo y el azul las copas continentales.",
+    "Per i paesi, il rosso è la Coppa del Mondo e il blu le coppe continentali.",
+    "Bei den Ländern ist Rot die Weltmeisterschaft und Blau die kontinentalen Turniere.",
+    "Para os países, o vermelho é o Campeonato do Mundo e o azul as taças continentais."],
+  a_links: ["Links to the game", "Liens vers le jeu", "Enlaces al juego", "Link al gioco", "Links zum Spiel", "Ligações para o jogo"],
+  a_links_p: [
+    "Club and country names link to their pages in the game. You need to be logged in to Football Management Ultra in the same browser to open them.",
+    "Les noms des clubs et des pays renvoient vers leurs pages dans le jeu. Vous devez être connecté à Football Management Ultra dans le même navigateur pour les ouvrir.",
+    "Los nombres de clubes y países enlazan a sus páginas en el juego. Necesitas haber iniciado sesión en Football Management Ultra en el mismo navegador para abrirlas.",
+    "I nomi di club e paesi rimandano alle loro pagine nel gioco. Devi aver effettuato l'accesso a Football Management Ultra nello stesso browser per aprirle.",
+    "Die Namen von Vereinen und Ländern führen zu ihren Seiten im Spiel. Zum Öffnen müssen Sie im selben Browser bei Football Management Ultra angemeldet sein.",
+    "Os nomes dos clubes e dos países ligam às suas páginas no jogo. Precisa de ter sessão iniciada no Football Management Ultra no mesmo navegador para as abrir."],
+  a_cred: ["Credits", "Crédits", "Créditos", "Crediti", "Credits", "Créditos"],
+  a_cred_p: [
+    "Club logos, flags and trophy icons are loaded from Football Management Ultra and belong to Trophy Games ApS.",
+    "Les logos des clubs, les drapeaux et les icônes de trophées sont chargés depuis Football Management Ultra et appartiennent à Trophy Games ApS.",
+    "Los logotipos de los clubes, las banderas y los iconos de trofeos se cargan desde Football Management Ultra y pertenecen a Trophy Games ApS.",
+    "I loghi dei club, le bandiere e le icone dei trofei sono caricati da Football Management Ultra e appartengono a Trophy Games ApS.",
+    "Vereinslogos, Flaggen und Trophäen-Symbole werden von Football Management Ultra geladen und gehören Trophy Games ApS.",
+    "Os logótipos dos clubes, as bandeiras e os ícones dos troféus são carregados do Football Management Ultra e pertencem à Trophy Games ApS."],
+  a_contact: ["Contact", "Contact", "Contacto", "Contatti", "Kontakt", "Contacto"],
+  a_made: ["Made by", "Créé par", "Creado por", "Creato da", "Erstellt von", "Criado por"],
+  a_found: [
+    "Found a mistake or a missing club? Send me a message in the game.",
+    "Une erreur ou un club manquant ? Envoyez-moi un message dans le jeu.",
+    "¿Has encontrado un error o falta un club? Envíame un mensaje en el juego.",
+    "Hai trovato un errore o manca un club? Mandami un messaggio nel gioco.",
+    "Einen Fehler oder einen fehlenden Verein gefunden? Schreiben Sie mir im Spiel eine Nachricht.",
+    "Encontrou um erro ou falta um clube? Envie-me uma mensagem no jogo."]
 };
 
-function rowClub(c) {
-  const logo = el("img", { className: "logo", loading: "lazy", alt: "",
-    src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") });
-  logo.onerror = () => logo.remove();
-  const timg = el("img", { className: "t", alt: "", src: `${BASE}/pics/trophies/${c.last.img}.png` });
-  timg.onerror = () => timg.remove();
-  return el("tr", {},
-    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logo), el("td", {}, flag(c.country)),
-    el("td", {}, el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name)),
-    el("td", {}, ...chips(c.trophies)),
-    el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
-    el("td", { className: "tot" }, String(c.total)));
-}
+// Last Update sentences. Placeholders: {n} name, {l} trophy, {c} count, {t} total, {d} days, {r} rank, {f} previous rank, {v} value
+const TEV = {
+  enter_first: ["Congratulations to {n} who enters the ranking with its first major trophy: {l}", "Félicitations à {n} qui entre dans le classement avec son premier trophée majeur : {l}", "Felicidades a {n}, que entra en el ranking con su primer trofeo importante: {l}", "Congratulazioni a {n}, che entra in classifica con il suo primo trofeo importante: {l}", "Glückwunsch an {n}: Einstieg in die Rangliste mit dem ersten großen Titel: {l}", "Parabéns a {n}, que entra no ranking com o seu primeiro troféu importante: {l}"],
+  enter_many: ["Congratulations to {n} who enters the ranking with {c} major trophies, latest: {l}", "Félicitations à {n} qui entre dans le classement avec {c} trophées majeurs, dernier : {l}", "Felicidades a {n}, que entra en el ranking con {c} trofeos importantes, el último: {l}", "Congratulazioni a {n}, che entra in classifica con {c} trofei importanti, l'ultimo: {l}", "Glückwunsch an {n}: Einstieg in die Rangliste mit {c} großen Titeln, zuletzt: {l}", "Parabéns a {n}, que entra no ranking com {c} troféus importantes, o último: {l}"],
+  win1: ["Congratulations to {n} who wins {l}, now {t} major trophies", "Félicitations à {n} qui remporte {l}, désormais {t} trophées majeurs", "Felicidades a {n}, que gana {l}, ya con {t} trofeos importantes", "Congratulazioni a {n}, che vince {l}, ora {t} trofei importanti", "Glückwunsch an {n}: Gewinn von {l}, jetzt {t} große Titel", "Parabéns a {n}, que vence {l}, agora com {t} troféus importantes"],
+  winN: ["Congratulations to {n} who wins {c} major trophies, latest: {l}, now {t} major trophies", "Félicitations à {n} qui remporte {c} trophées majeurs, dernier : {l}, désormais {t} trophées majeurs", "Felicidades a {n}, que gana {c} trofeos importantes, el último: {l}, ya con {t} trofeos importantes", "Congratulazioni a {n}, che vince {c} trofei importanti, l'ultimo: {l}, ora {t} trofei importanti", "Glückwunsch an {n}: {c} große Titel gewonnen, zuletzt: {l}, jetzt {t} große Titel", "Parabéns a {n}, que vence {c} troféus importantes, o último: {l}, agora com {t} troféus importantes"],
+  removed: ["{n} is removed from the ranking (page unreadable for {d} days)", "{n} est retiré du classement (page illisible depuis {d} jours)", "{n} sale del ranking (página ilegible durante {d} días)", "{n} esce dalla classifica (pagina illeggibile da {d} giorni)", "{n} wird aus der Rangliste entfernt (Seite seit {d} Tagen nicht lesbar)", "{n} é retirado do ranking (página ilegível há {d} dias)"],
+  v100in: ["Congratulations to {n} who enters the top 100 at #{r} (value {v})", "Félicitations à {n} qui entre dans le top 100 au rang #{r} (valeur {v})", "Felicidades a {n}, que entra en el top 100 en el puesto #{r} (valor {v})", "Congratulazioni a {n}, che entra nella top 100 al #{r} (valore {v})", "Glückwunsch an {n}: Einzug in die Top 100 auf Platz #{r} (Wert {v})", "Parabéns a {n}, que entra no top 100 na posição #{r} (valor {v})"],
+  v100out: ["{n} drops out of the top 100 (now #{r})", "{n} sort du top 100 (désormais #{r})", "{n} sale del top 100 (ahora #{r})", "{n} esce dalla top 100 (ora #{r})", "{n} fällt aus den Top 100 (jetzt #{r})", "{n} sai do top 100 (agora #{r})"],
+  v10in: ["{n} enters the top 10 at #{r} (from #{f})", "{n} entre dans le top 10 au rang #{r} (depuis #{f})", "{n} entra en el top 10 en el puesto #{r} (desde #{f})", "{n} entra nella top 10 al #{r} (dal #{f})", "{n} steigt auf Platz #{r} in die Top 10 auf (von #{f})", "{n} entra no top 10 na posição #{r} (vindo de #{f})"],
+  v10out: ["{n} drops out of the top 10 (from #{f} to #{r})", "{n} sort du top 10 (de #{f} à #{r})", "{n} sale del top 10 (de #{f} a #{r})", "{n} esce dalla top 10 (dal #{f} al #{r})", "{n} fällt aus den Top 10 (von #{f} auf #{r})", "{n} sai do top 10 (de #{f} para #{r})"],
+  vup: ["{n} moves up from #{f} to #{r}", "{n} monte de #{f} à #{r}", "{n} sube del #{f} al #{r}", "{n} sale dal #{f} al #{r}", "{n} steigt von #{f} auf #{r}", "{n} sobe de #{f} para #{r}"],
+  vdown: ["{n} moves down from #{f} to #{r}", "{n} descend de #{f} à #{r}", "{n} baja del #{f} al #{r}", "{n} scende dal #{f} al #{r}", "{n} fällt von #{f} auf #{r}", "{n} desce de #{f} para #{r}"]
+};
 
-function rowValue(c) {
-  const logo = el("img", { className: "logo", loading: "lazy", alt: "",
-    src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") });
-  logo.onerror = () => logo.remove();
-  return el("tr", {},
-    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logo), el("td", {}, flag(c.country)),
-    el("td", {}, el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name)),
-    el("td", {}, c.economy || ""),
-    el("td", { className: "val" }, c.value));
-}
-
-function rowNation(n) {
-  return el("tr", {},
-    el("td", { className: "n" }, String(n.rank), move(n.move)), el("td", {}, flag(n.code)),
-    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, n.name)),
-    el("td", {}, ...chips(n.trophies)),
-    el("td", {}, `${n.last.name} S${n.last.season}`),
-    el("td", { className: "tot" }, String(n.total)));
-}
-
-const evIcon = e => { const r = e.ref || {};
-  if (r.id) { const i = el("img", { className: "logo", loading: "lazy", alt: "", src: `${BASE}/pics/club_logo.php?id=${r.id}&w=50&h=50` + (r.logo ? "&md5=" + r.logo : "") }); i.onerror = () => i.remove(); return i; }
-  return r.code ? flag(r.code) : ""; };
-const rowEvent = e => el("tr", {},
-  el("td", { className: "d" }, e.date), el("td", { className: "d" }, e.season ? "S" + e.season : ""),
-  el("td", {}, el("span", { className: "tag" }, e.ranking)), el("td", {}, evIcon(e)), el("td", { className: "txt" }, e.text));
+// Economy statuses: game's English labels (lower case, several spellings) -> translations
+const ECO = [
+  [["astonishingly rich", "astronomically rich"], "Astronomiquement riche", "Astronómicamente rico", "Astronomicamente ricco", "Astronomisch reich", "Astronomicamente rico"],
+  [["incredibly rich"], "Incroyablement riche", "Increíblemente rico", "Incredibilmente ricco", "Unglaublich reich", "Incrivelmente rico"],
+  [["fantastically rich"], "Fantastiquement riche", "Fantásticamente rico", "Fantasticamente ricco", "Fantastisch reich", "Fantasticamente rico"],
+  [["very rich"], "Très riche", "Muy rico", "Molto ricco", "Sehr reich", "Muito rico"],
+  [["rich"], "Riche", "Rico", "Ricco", "Reich", "Rico"],
+  [["wealthy", "very good financial situation"], "Très bonne situation financière", "Muy buena situación financiera", "Ottima situazione finanziaria", "Sehr gute finanzielle Lage", "Muito boa situação financeira"],
+  [["really good"], "Vraiment bonne", "Realmente buena", "Davvero buona", "Wirklich gut", "Realmente boa"],
+  [["good"], "Bonne", "Buena", "Buona", "Gut", "Boa"],
+  [["decent", "fair", "average"], "Correcte", "Aceptable", "Discreta", "Anständig", "Razoável"],
+  [["ok"], "OK", "OK", "OK", "OK", "OK"],
+  [["poor"], "Pauvre", "Pobre", "Povera", "Arm", "Pobre"],
+  [["very poor"], "Très pauvre", "Muy pobre", "Molto povera", "Sehr arm", "Muito pobre"],
+  [["serious", "critical", "dire"], "Grave", "Grave", "Grave", "Ernst", "Grave"],
+  [["rock bottom"], "Au fond du gouffre", "Tocando fondo", "Sul fondo", "Ganz unten", "No fundo do poço"]
+];
 
 // À personnaliser : ton club (identifiant du lien /club/XXXX/) et l'heure UTC du cron de update.yml
 const ABOUT = { clubId: "28804162", clubName: "FC Nordsjælland" };
 const UPDATE_UTC = "05:23";
 
+const LCODES = Object.keys(LANGS);
+let lang = "en";
+try { const saved = localStorage.getItem("fmu-lang"); if (LANGS[saved]) lang = saved; else { const b = (navigator.language || "en").slice(0, 2); if (LANGS[b]) lang = b; } } catch (e) {}
+const t = k => (UI[k] || [k])[LCODES.indexOf(lang)] || UI[k][0];
+
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `${BASE}/pics/flags/gradient/${code}.png` });
+const chips = list => list.map(x => el("span", { className: "chip k" + x.tier }, `${x.name} (${x.count})`));
+const move = m => m === "new" ? el("span", { className: "mv new" }, t("new"))
+  : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
+let clubs = [], nations = [], values = [], vMissing = [], events = [], tab = "history", updated = "", loaded = false;
+
+// Country names in the visitor's language (built into browsers); British nations and fallbacks by hand
+const UK = { en: ["England", "Scotland", "Wales", "Northern Ireland"], fr: ["Angleterre", "Écosse", "Pays de Galles", "Irlande du Nord"],
+  es: ["Inglaterra", "Escocia", "Gales", "Irlanda del Norte"], it: ["Inghilterra", "Scozia", "Galles", "Irlanda del Nord"],
+  de: ["England", "Schottland", "Wales", "Nordirland"], pt: ["Inglaterra", "Escócia", "País de Gales", "Irlanda do Norte"] };
+let dn = null, dnLang = "";
+function cname(code, fallback) {
+  code = (code || "").toLowerCase();
+  const u = ["en", "sc", "wa", "ni"].indexOf(code);
+  if (u >= 0) return UK[lang][u];
+  try {
+    if (dnLang !== lang) { dn = new Intl.DisplayNames([LOCALE[lang]], { type: "region", fallback: "none" }); dnLang = lang; }
+    return dn.of(code.toUpperCase()) || fallback || code.toUpperCase();
+  } catch (e) { return fallback || code.toUpperCase(); }
+}
+function eco(s) {
+  if (!s) return "";
+  const k = s.trim().toLowerCase(), i = LCODES.indexOf(lang);
+  const row = ECO.find(r => r[0].includes(k));
+  return row && i > 0 ? row[i] : s;
+}
+function evText(e) {
+  const r = e.ref || {}, tpl = r.k && TEV[r.k] && TEV[r.k][LCODES.indexOf(lang)];
+  if (!tpl) return e.text;
+  const p = { ...r.p };
+  if (r.code && p.n) p.n = cname(r.code, p.n);
+  return tpl.replace(/\{(\w)\}/g, (m, k) => p[k] !== undefined ? p[k] : m);
+}
+const fmtDate = d => { try { return new Date(d + "T00:00:00Z").toLocaleDateString(LOCALE[lang], { timeZone: "UTC" }); } catch (e) { return d; } };
+const rankLabel = r => ({ "Clubs Trophies": t("m_clubs"), "Countries Trophies": t("m_nations"), "Clubs Value": t("m_values") })[r] || r;
+
+const HEAD = () => ({
+  clubs: ["#", "", "", t("h_club"), t("h_trophies"), t("h_last"), t("h_total")],
+  nations: ["#", "", t("h_country"), t("h_trophies"), t("h_last"), t("h_total")],
+  values: ["#", "", "", t("h_club"), t("h_economy"), t("h_value")],
+  history: [t("h_date"), t("h_season"), t("h_ranking"), "", t("h_event")]
+});
+
+const logoImg = c => { const i = el("img", { className: "logo", loading: "lazy", alt: "",
+  src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") }); i.onerror = () => i.remove(); return i; };
+const clubLink = c => el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name);
+
+function rowClub(c) {
+  const timg = el("img", { className: "t", alt: "", src: `${BASE}/pics/trophies/${c.last.img}.png` });
+  timg.onerror = () => timg.remove();
+  return el("tr", {},
+    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
+    el("td", {}, clubLink(c)), el("td", {}, ...chips(c.trophies)),
+    el("td", {}, timg, ` ${c.last.name} S${c.last.season}`),
+    el("td", { className: "tot" }, String(c.total)));
+}
+function rowValue(c) {
+  return el("tr", {},
+    el("td", { className: "n" }, String(c.rank), move(c.move)), el("td", {}, logoImg(c)), el("td", {}, flag(c.country)),
+    el("td", {}, clubLink(c)), el("td", {}, eco(c.economy)), el("td", { className: "val" }, c.value));
+}
+function rowNation(n) {
+  return el("tr", {},
+    el("td", { className: "n" }, String(n.rank), move(n.move)), el("td", {}, flag(n.code)),
+    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
+    el("td", {}, ...chips(n.trophies)), el("td", {}, `${n.last.name} S${n.last.season}`),
+    el("td", { className: "tot" }, String(n.total)));
+}
+const evIcon = e => { const r = e.ref || {};
+  if (r.id) return logoImg(r);
+  return r.code ? flag(r.code) : ""; };
+const rowEvent = e => el("tr", {},
+  el("td", { className: "d" }, fmtDate(e.date)), el("td", { className: "d" }, e.season ? "S" + e.season : ""),
+  el("td", {}, el("span", { className: "tag" }, rankLabel(e.ranking))), el("td", {}, evIcon(e)), el("td", { className: "txt" }, evText(e)));
+
 function setupAbout() {
+  const a = document.getElementById("about");
+  a.innerHTML = `<h2>${t("a_h2")}</h2><p>${t("a_p1")}</p>
+    <h3>${t("a_how")}</h3><ul><li>${t("a_how1")}</li><li>${t("a_how2")}</li><li>${t("a_how3")}</li><li>${t("a_how4")}</li></ul>
+    <h3>${t("a_rk")}</h3><ul><li>${t("a_rk1")}</li><li>${t("a_rk2")}</li><li>${t("a_rk3")}</li></ul>
+    <p>${t("a_bub")} <span class="chip k0">${t("b0")}</span> <span class="chip k1">${t("b1")}</span> <span class="chip k2">${t("b2")}</span> <span class="chip k3">${t("b3")}</span></p>
+    <p>${t("a_cnt")}</p>
+    <h3>${t("a_links")}</h3><p>${t("a_links_p")}</p>
+    <h3>${t("a_cred")}</h3><p>${t("a_cred_p")}</p>
+    <div id="contact" hidden><h3>${t("a_contact")}</h3><div class="owner"><img id="ownerLogo" alt="">
+      <div>${t("a_made")} <a id="ownerLink" target="_blank" rel="noopener"></a><br>${t("a_found")}</div></div></div>`;
   const [h, m] = UPDATE_UTC.split(":").map(Number);
   const d = new Date(); d.setUTCHours(h, m, 0, 0);
-  document.getElementById("upd").textContent = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  document.getElementById("upd").textContent = d.toLocaleTimeString(LOCALE[lang], { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
   if (!ABOUT.clubId) return;
-  const url = `${BASE}/club/${ABOUT.clubId}/`;
   const logo = document.getElementById("ownerLogo");
   logo.src = `${BASE}/pics/club_logo.php?id=${ABOUT.clubId}&w=100&h=100`;
   logo.onerror = () => logo.remove();
   const link = document.getElementById("ownerLink");
-  link.href = url; link.textContent = ABOUT.clubName || "my club";
+  link.href = `${BASE}/club/${ABOUT.clubId}/`; link.textContent = ABOUT.clubName || "my club";
   document.getElementById("contact").hidden = false;
 }
-setupAbout();
 
 function render() {
+  document.documentElement.lang = lang;
+  for (const el_ of document.querySelectorAll("[data-i18n]")) el_.textContent = t(el_.dataset.i18n);
+  document.getElementById("q").placeholder = t("search");
   const isAbout = tab === "about";
   document.getElementById("q").hidden = isAbout;
   document.querySelector(".wrap").hidden = isAbout;
   document.getElementById("about").hidden = !isAbout;
-  for (const t of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
-  if (isAbout) { document.getElementById("sub").textContent = "About & Contact"; return; }
+  for (const k of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
+  if (isAbout) { setupAbout(); document.getElementById("sub").textContent = t("m_about"); return; }
+  if (!loaded) { document.getElementById("sub").textContent = t("loading"); return; }
   const q = document.getElementById("q").value.trim().toLowerCase();
   const src = { clubs, nations, values, history: events }[tab];
-  const list = src.filter(x => !q || (x.name || x.text).toLowerCase().includes(q) || (x.ranking || "").toLowerCase().includes(q));
-  document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD[tab].map(h => el("th", {}, h))));
+  const label = x => tab === "history" ? evText(x) : tab === "nations" ? cname(x.code, x.name) : x.name;
+  const list = src.filter(x => !q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q));
+  document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map(h => el("th", {}, h))));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
     .map({ clubs: rowClub, nations: rowNation, values: rowValue, history: rowEvent }[tab]));
-  const what = { clubs: "clubs", nations: "countries", values: "clubs", history: "events" }[tab];
-  document.getElementById("sub").textContent = `${list.length} ${what} · updated ${new Date(updated).toLocaleString("en-GB")}`
-    + (tab === "values" && vMissing.length ? ` · missing places: ${vMissing.map(r => "#" + r).join(", ")}` : "");
-  for (const t of ["clubs", "nations", "values", "history"]) document.getElementById("b-" + t).setAttribute("aria-pressed", t === tab);
+  const what = t({ clubs: "w_clubs", nations: "w_nations", values: "w_clubs", history: "w_events" }[tab]);
+  document.getElementById("sub").textContent = `${list.length} ${what} · ${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`
+    + (tab === "values" && vMissing.length ? ` · ${t("missing")}: ${vMissing.map(r => "#" + r).join(", ")}` : "");
 }
 
-for (const t of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + t).onclick = () => { tab = t; render(); };
+const sel = document.getElementById("lang");
+for (const [k, v] of Object.entries(LANGS)) sel.append(el("option", { value: k, textContent: v }));
+sel.value = lang;
+sel.onchange = () => { lang = sel.value; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} render(); };
+for (const k of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; render(); };
 document.getElementById("q").oninput = render;
+render();
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
 Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] })), get("values.json").catch(() => ({ clubs: [], missing: [] }))])
-  .then(([c, n, h, v]) => { clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; render(); })
-  .catch(() => { document.getElementById("sub").textContent = "Could not load the rankings."; });
+  .then(([c, n, h, v]) => { clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; loaded = true; render(); })
+  .catch(() => { document.getElementById("sub").textContent = t("loadfail"); });
 </script>
 </body>
 </html>
