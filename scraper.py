@@ -99,6 +99,8 @@ COUNTRY_EN = {  # noms anglais par code pays (secours si la page du jeu est lue 
     "ye": "Yemen", "yt": "Mayotte", "za": "South Africa", "zm": "Zambia",
     "zw": "Zimbabwe", "zz": "Unknown Region",
 }
+OUT_WINS = ROOT / "docs" / "wins.json"
+WINS = {}              # victoires et matchs de chaque pays, lus pendant cette exécution
 VALUES = {}            # valeur et rang mondial lus pendant cette exécution
 
 TIERS = {"UETA Champions Cup": 0, "FATA Liberty League": 0, "FITA RoW League": 0,
@@ -157,6 +159,36 @@ def parse(html, cups):
         "trophies": [{"tier": t, "name": n, "count": c} for (t, n), c in sorted(count.items())],
         "last": {"tier": last[0], "name": last[1], "season": last[2], "img": last[3]},
     }
+
+
+def parse_history(html, code):
+    """Historique d'un pays (une seule page pour toutes les saisons) : matchs joués, victoires, adversaires."""
+    soup = BeautifulSoup(html, "html.parser")
+    me = f"/national-teams/{code}/"
+    played = wins = 0
+    opponents = set()
+    for li in soup.select("ul.match_list li"):
+        mr = li.select_one(".match_result")
+        h = li.select_one(".hometeam a[href*='/national-teams/']")
+        a = li.select_one(".awayteam a[href*='/national-teams/']")
+        if not (mr and h and a):
+            continue
+        m = re.match(r"\s*(\d+)\s*-\s*(\d+)\s*$", mr.get_text().replace("\xa0", " "))
+        if not m or me not in (h["href"], a["href"]):
+            continue
+        gh, ga = int(m.group(1)), int(m.group(2))
+        home = h["href"] == me
+        played += 1
+        wins += (gh > ga) if home else (ga > gh)
+        other = a["href"] if home else h["href"]
+        mo = re.search(r"/national-teams/([a-z]{2,3})/", other)
+        if mo:
+            opponents.add(mo.group(1))
+    return played, wins, opponents
+
+
+def wins_key(n):
+    return (-n["wins"], -n["wins"] / max(n["played"], 1), -n["played"], n["name"].casefold())
 
 
 def parse_nation(html, code):
@@ -406,6 +438,18 @@ def main():
                 print(f"[{code}] erreur : {e}")
                 continue
             unknown |= unk
+            try:  # historique complet du pays (une seule page) : matchs et victoires
+                pg.goto(f"{BASE}/history/national-teams/{code}/", wait_until="domcontentloaded")
+                played, nwins, opp = parse_history(pg.content(), code)
+                if played:
+                    WINS[code] = {"code": code, "name": COUNTRY_EN.get(code, name), "played": played, "wins": nwins,
+                                  "pct": round(100 * nwins / played, 1)}
+                for l in opp - seen:
+                    seen.add(l)
+                    queue.append(l)
+            except Exception as e:
+                print(f"[{code}] historique illisible : {e}")
+            time.sleep(PAUSE)
             for cid in winners:
                 if cid not in known:
                     known.add(cid)
@@ -511,6 +555,15 @@ def main():
 
     ranked = sorted(data.values(), key=sort_key)
     rank_and_moves(ranked, old)
+    # Countries Wins : un pays dont l'historique est illisible garde sa dernière valeur
+    old_w = {n["code"]: n for n in jload(OUT_WINS, {"nations": []})["nations"]}
+    for code, o in old_w.items():
+        WINS.setdefault(code, {k: o[k] for k in ("code", "name", "played", "wins", "pct")})
+    ranked_w = sorted(WINS.values(), key=wins_key)
+    rank_and_moves(ranked_w, old_w)
+    if not old_w:  # premier calcul : pas de « NEW » pour tout le monde
+        for n in ranked_w:
+            n["move"] = 0
     ranked_nt = sorted(nations, key=nt_key)
     rank_and_moves(ranked_nt, old_nt)
 
@@ -526,6 +579,8 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"updated": stamp, "clubs": ranked}, ensure_ascii=False), encoding="utf-8")
     OUT_NT.write_text(json.dumps({"updated": stamp, "nations": ranked_nt}, ensure_ascii=False), encoding="utf-8")
+    OUT_WINS.write_text(json.dumps({"updated": stamp, "nations": ranked_w}, ensure_ascii=False), encoding="utf-8")
+    print(f"Countries Wins : {len(ranked_w)} pays classés.")
     OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
     OUT_VAL.write_text(json.dumps({"version": 2, "updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
                                   ensure_ascii=False), encoding="utf-8")
