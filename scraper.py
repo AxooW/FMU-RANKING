@@ -567,10 +567,30 @@ def main():
     ranked_nt = sorted(nations, key=nt_key)
     rank_and_moves(ranked_nt, old_nt)
 
+    # Countries Wins : tout mouvement touchant le top 10 est annoncé
+    wins_events = []
+    for n in ranked_w:
+        prev = old_w.get(n["code"], {}).get("rank") if old_w else None
+        now, ref = n["rank"], {"code": n["code"]}
+        if old_w and prev is None and now <= TOP_EVENTS:
+            prev = TOP_EVENTS + 1  # nouveau venu directement dans le top 10
+        if prev is None or prev == now or min(prev, now) > TOP_EVENTS:
+            continue
+        p = {"n": n["name"], "f": prev, "r": now}
+        if prev > TOP_EVENTS:
+            kind, txt = "w10in", f"Congratulations to {n['name']} who enters the top {TOP_EVENTS} at #{now} (from #{prev})"
+        elif now > TOP_EVENTS:
+            kind, txt = "w10out", f"{n['name']} drops out of the top {TOP_EVENTS} (from #{prev} to #{now})"
+        elif now < prev:
+            kind, txt = "wup", f"Congratulations to {n['name']} who moves up from #{prev} to #{now}"
+        else:
+            kind, txt = "wdown", f"{n['name']} moves down from #{prev} to #{now}"
+        wins_events.append(EV("Countries Wins", kind, p, txt, ref))
+
     today = datetime.now(timezone.utc).date().isoformat()
     events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs Trophies", bool(old), removed)
               + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries Trophies", bool(old_nt))
-              + value_events)
+              + value_events + wins_events)
     hist = jload(OUT_HIST, {"events": []})["events"]
     new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t, "ref": ref} for r, t, ref in events]
     for e in new_ev:
