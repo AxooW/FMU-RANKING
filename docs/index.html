@@ -88,6 +88,7 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
     <p class="grp" data-i18n="g_rankings">Rankings</p>
     <button id="b-clubs" aria-pressed="false" data-i18n="m_clubs">Clubs Trophies</button>
     <button id="b-nations" aria-pressed="false" data-i18n="m_nations">Countries Trophies</button>
+    <button id="b-wins" aria-pressed="false" data-i18n="m_wins">Countries Wins</button>
     <button id="b-values" aria-pressed="false" data-i18n="m_values">Clubs Value</button>
     <p class="grp" data-i18n="g_info">Info</p>
     <button id="b-about" aria-pressed="false" data-i18n="m_about">About &amp; Contact</button>
@@ -117,12 +118,16 @@ const UI = {
   g_info: ["Info", "Infos", "Info", "Info", "Info", "Info"],
   m_clubs: ["Clubs Trophies", "Trophées des clubs", "Trofeos de clubes", "Trofei dei club", "Vereinstitel", "Troféus de clubes"],
   m_nations: ["Countries Trophies", "Trophées des pays", "Trofeos de países", "Trofei dei paesi", "Länder-Titel", "Troféus de países"],
+  m_wins: ["Countries Wins", "Victoires des pays", "Victorias de países", "Vittorie dei paesi", "Länder-Siege", "Vitórias de países"],
   m_values: ["Clubs Value", "Valeur des clubs", "Valor de los clubes", "Valore dei club", "Vereinswert", "Valor dos clubes"],
   m_about: ["About & Contact", "À propos et contact", "Acerca de y contacto", "Info e contatti", "Info & Kontakt", "Sobre e contacto"],
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
   h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
   h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
   d_trophies: ["Trophy details", "Détails des trophées", "Detalle de trofeos", "Dettaglio dei trofei", "Titel im Detail", "Detalhes dos troféus"],
+  h_matches: ["Matches", "Matchs", "Partidos", "Partite", "Spiele", "Jogos"],
+  h_pct: ["Win rate", "% de victoires", "% de victorias", "% vittorie", "Siegquote", "% de vitórias"],
+  h_wins: ["Wins", "Victoires", "Victorias", "Vittorie", "Siege", "Vitórias"],
   h_last: ["Last trophy", "Dernier trophée", "Último trofeo", "Ultimo trofeo", "Letzter Titel", "Último troféu"],
   h_total: ["Total", "Total", "Total", "Totale", "Gesamt", "Total"],
   h_economy: ["Economy", "Économie", "Economía", "Economia", "Wirtschaft", "Economia"],
@@ -197,6 +202,7 @@ const UI = {
     "<strong>Trofei dei paesi</strong> conta i trofei delle nazionali dalla stagione 82: Coppa del Mondo, Campionati Europei (EURO), Coppa America, Coppa d'Africa e Coppa d'Asia.",
     "<strong>Länder-Titel</strong> zählt die Titel der Nationalmannschaften seit Saison 82: Weltmeisterschaft, Europameisterschaften (EURO), Copa América, Afrikanischer Nationenpokal und Asienmeisterschaft.",
     "<strong>Troféus de países</strong> conta os troféus das seleções nacionais desde a temporada 82: Campeonato do Mundo, Campeonatos da Europa (EURO), Copa América, Taça das Nações Africanas e Taça da Ásia."],
+  a_rk4: ["<strong>Countries Wins</strong> counts every match played by the national teams since season 82, friendlies, qualifiers and competitions alike: matches played, win rate and wins. Countries are ranked by wins, then by win rate, then by matches played, then alphabetically.", "<strong>Victoires des pays</strong> compte tous les matchs joués par les équipes nationales depuis la saison 82, amicaux, qualifications et compétitions confondus : matchs joués, pourcentage de victoires et victoires. Les pays sont classés par nombre de victoires, puis par pourcentage de victoires, puis par nombre de matchs, puis par ordre alphabétique.", "<strong>Victorias de países</strong> cuenta todos los partidos jugados por las selecciones nacionales desde la temporada 82, amistosos, clasificatorios y competiciones por igual: partidos jugados, porcentaje de victorias y victorias. Los países se ordenan por victorias, luego por porcentaje de victorias, luego por partidos jugados y, por último, alfabéticamente.", "<strong>Vittorie dei paesi</strong> conta tutte le partite giocate dalle nazionali dalla stagione 82, amichevoli, qualificazioni e competizioni insieme: partite giocate, percentuale di vittorie e vittorie. I paesi sono ordinati per vittorie, poi per percentuale di vittorie, poi per partite giocate e infine in ordine alfabetico.", "<strong>Länder-Siege</strong> zählt alle Spiele der Nationalmannschaften seit Saison 82, Freundschaftsspiele, Qualifikationen und Turniere gleichermaßen: Spiele, Siegquote und Siege. Die Länder werden nach Siegen sortiert, dann nach Siegquote, dann nach Anzahl der Spiele und zuletzt alphabetisch.", "<strong>Vitórias de países</strong> conta todos os jogos disputados pelas seleções nacionais desde a temporada 82, amigáveis, qualificações e competições: jogos disputados, percentagem de vitórias e vitórias. Os países são ordenados por vitórias, depois por percentagem de vitórias, depois por jogos disputados e, por fim, por ordem alfabética."],
   a_bub: ["Trophy bubbles by colour:", "Bulles de trophées par couleur :", "Burbujas de trofeos por color:", "Bollini dei trofei per colore:", "Trophäen-Blasen nach Farbe:", "Bolhas de troféus por cor:"],
   b0: ["Top intercontinental", "Intercontinental majeur", "Intercontinental principal", "Intercontinentale principale", "Wichtigster interkontinentaler", "Intercontinental principal"],
   b1: ["Other intercontinental", "Autre intercontinental", "Otro intercontinental", "Altra intercontinentale", "Anderer interkontinentaler", "Outro intercontinental"],
@@ -286,7 +292,7 @@ const badge = n => n <= 3 ? el("span", { className: "medal m" + n }, String(n)) 
 const podium = (tr, n) => { if (n <= 3) tr.className = "p" + n; return tr; };
 const move = m => m === "new" ? el("span", { className: "mv new" }, t("new"))
   : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
-let clubs = [], nations = [], values = [], vMissing = [], events = [], tab = "history", updated = "", loaded = false;
+let clubs = [], nations = [], winsList = [], values = [], vMissing = [], events = [], tab = "history", updated = "", loaded = false;
 
 // Country names in the visitor's language (built into browsers); British nations and fallbacks by hand
 const UK = { en: ["England", "Scotland", "Wales", "Northern Ireland"], fr: ["Angleterre", "Écosse", "Pays de Galles", "Irlande du Nord"],
@@ -316,12 +322,13 @@ function evText(e) {
   return tpl.replace(/\{(\w)\}/g, (m, k) => p[k] !== undefined ? p[k] : m);
 }
 const fmtDate = d => { try { return new Date(d + "T00:00:00Z").toLocaleDateString(LOCALE[lang], { timeZone: "UTC" }); } catch (e) { return d; } };
-const rankLabel = r => ({ "Clubs Trophies": t("m_clubs"), "Countries Trophies": t("m_nations"), "Clubs Value": t("m_values") })[r] || r;
+const rankLabel = r => ({ "Clubs Trophies": t("m_clubs"), "Countries Trophies": t("m_nations"), "Clubs Value": t("m_values"), "Countries Wins": t("m_wins") })[r] || r;
 
 const HEAD = () => ({
   clubs: ["#", "", "", t("h_club"), t("h_trophies"), t("h_last"), t("h_total")],
   nations: ["#", "", t("h_country"), t("h_trophies"), t("h_last"), t("h_total")],
   values: ["#", "", "", t("h_club"), t("h_economy"), t("h_value")],
+  wins: ["#", "", t("h_country"), t("h_matches"), t("h_pct"), t("h_wins")],
   history: [t("h_date"), t("h_season"), t("h_ranking"), "", t("h_event")]
 });
 
@@ -346,6 +353,13 @@ function rowValue0(c) {
     el("td", {}, clubLink(c)), el("td", {}, eco(c.economy)), el("td", { className: "val" }, c.value));
 }
 function rowNation(n) { return podium(rowNation0(n), n.rank); }
+function rowWins(n) {
+  const pct = n.pct.toLocaleString(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+  return podium(el("tr", {},
+    el("td", { className: "n" }, badge(n.rank), move(n.move)), el("td", {}, flag(n.code)),
+    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
+    el("td", {}, String(n.played)), el("td", {}, pct), el("td", { className: "tot" }, String(n.wins))), n.rank);
+}
 function rowNation0(n) {
   return el("tr", {},
     el("td", { className: "n" }, badge(n.rank), move(n.move)), el("td", {}, flag(n.code)),
@@ -364,7 +378,7 @@ function setupAbout() {
   const a = document.getElementById("about");
   a.innerHTML = `<h2>${t("a_h2")}</h2><p>${t("a_p1")}</p>
     <h3>${t("a_how")}</h3><ul><li>${t("a_how1")}</li><li>${t("a_how2")}</li><li>${t("a_how3")}</li><li>${t("a_how4")}</li></ul>
-    <h3>${t("a_rk")}</h3><ul><li>${t("a_rk1")}</li><li>${t("a_rk2")}</li><li>${t("a_rk3")}</li></ul>
+    <h3>${t("a_rk")}</h3><ul><li>${t("a_rk1")}</li><li>${t("a_rk2")}</li><li>${t("a_rk3")}</li><li>${t("a_rk4")}</li></ul>
     <p>${t("a_bub")} <span class="chip k0">${t("b0")}</span> <span class="chip k1">${t("b1")}</span> <span class="chip k2">${t("b2")}</span> <span class="chip k3">${t("b3")}</span></p>
     <p>${t("a_cnt")}</p>
     <h3>${t("a_links")}</h3><p>${t("a_links_p")}</p>
@@ -391,17 +405,17 @@ function render() {
   document.getElementById("q").hidden = isAbout;
   document.querySelector(".wrap").hidden = isAbout;
   document.getElementById("about").hidden = !isAbout;
-  for (const k of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
+  for (const k of ["clubs", "nations", "wins", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
   if (isAbout) { setupAbout(); document.getElementById("sub").textContent = t("m_about"); return; }
   if (!loaded) { document.getElementById("sub").textContent = t("loading"); return; }
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const src = { clubs, nations, values, history: events }[tab];
-  const label = x => tab === "history" ? evText(x) : tab === "nations" ? cname(x.code, x.name) : x.name;
+  const src = { clubs, nations, wins: winsList, values, history: events }[tab];
+  const label = x => tab === "history" ? evText(x) : (tab === "nations" || tab === "wins") ? cname(x.code, x.name) : x.name;
   const list = src.filter(x => !q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q));
   document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map(h => el("th", {}, h))));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
-    .map({ clubs: rowClub, nations: rowNation, values: rowValue, history: rowEvent }[tab]));
-  const what = t({ clubs: "w_clubs", nations: "w_nations", values: "w_clubs", history: "w_events" }[tab]);
+    .map({ clubs: rowClub, nations: rowNation, wins: rowWins, values: rowValue, history: rowEvent }[tab]));
+  const what = t({ clubs: "w_clubs", nations: "w_nations", wins: "w_nations", values: "w_clubs", history: "w_events" }[tab]);
   document.getElementById("sub").textContent = `${list.length} ${what} · ${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`
     + (tab === "values" && vMissing.length ? ` · ${t("missing")}: ${vMissing.map(r => "#" + r).join(", ")}` : "");
 }
@@ -410,13 +424,13 @@ const sel = document.getElementById("lang");
 for (const [k, v] of Object.entries(LANGS)) sel.append(el("option", { value: k, textContent: v }));
 sel.value = lang;
 sel.onchange = () => { lang = sel.value; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} render(); };
-for (const k of ["clubs", "nations", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; render(); };
+for (const k of ["clubs", "nations", "wins", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; render(); };
 document.getElementById("q").oninput = render;
 render();
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
-Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] })), get("values.json").catch(() => ({ clubs: [], missing: [] }))])
-  .then(([c, n, h, v]) => { clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; loaded = true; render(); })
+Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] })), get("values.json").catch(() => ({ clubs: [], missing: [] })), get("wins.json").catch(() => ({ nations: [] }))])
+  .then(([c, n, h, v, w]) => { winsList = w.nations; clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; loaded = true; render(); })
   .catch(() => { document.getElementById("sub").textContent = t("loadfail"); });
 </script>
 </body>
