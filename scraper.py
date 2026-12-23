@@ -166,7 +166,7 @@ def parse_history(html, code):
     soup = BeautifulSoup(html, "html.parser")
     me = f"/national-teams/{code}/"
     played = wins = 0
-    opponents = set()
+    opponents, ids = set(), set()
     for li in soup.select("ul.match_list li"):
         mr = li.select_one(".match_result")
         h = li.select_one(".hometeam a[href*='/national-teams/']")
@@ -178,13 +178,16 @@ def parse_history(html, code):
             continue
         gh, ga = int(m.group(1)), int(m.group(2))
         home = h["href"] == me
+        mi = re.search(r"/matches/nt/(\d+)/", li.select_one("a.match_link")["href"])
+        if mi:
+            ids.add(int(mi.group(1)))
         played += 1
         wins += (gh > ga) if home else (ga > gh)
         other = a["href"] if home else h["href"]
         mo = re.search(r"/national-teams/([a-z]{2,3})/", other)
         if mo:
             opponents.add(mo.group(1))
-    return played, wins, opponents
+    return played, wins, opponents, ids
 
 
 def parse_manager(html):
@@ -203,7 +206,7 @@ def parse_manager(html):
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
                                       "August", "September", "October", "November", "December"], 1)}
-MANAGER_FIRST = "2026-11-14"   # premier jour de la saison 178 (début du classement des sélectionneurs)
+MANAGER_FIRST = "2026-11-13"   # premier jour de la saison 178 (le Danemark a joué le 13/11) (début du classement des sélectionneurs)
 MANAGER_SEASON = 178
 OUT_MGR = ROOT / "docs" / "managers.json"
 
@@ -254,6 +257,7 @@ def track_manager(mgr, code, cid, name, matches, today, cc=None):
     if not st:
         st = mgr[code] = {"mandates": [{"club": cid, "name": name, "season": MANAGER_SEASON,
                                         "from_date": MANAGER_FIRST, "after_id": 0, "cc": cc}], "last_id": 0, "matches": []}
+    st["mandates"][0]["from_date"] = MANAGER_FIRST   # le premier mandat commence toujours au début de la saison 178
     cur = st["mandates"][-1]
     if cur["club"] != cid:
         season = SEASON or cur["season"] + 2
@@ -299,6 +303,33 @@ def manager_table(mgr, trophies):
     for r in rows.values():
         r["mandates"].sort(key=lambda d: (-d["from"], d["code"]))
     return sorted(rows.values(), key=lambda r: (-r["trophies"], -r["wins"], -r["played"], r["name"].casefold()))
+
+
+def parse_recent(html, code, today):
+    """Matchs de la rubrique « Matchs précédents » de la page du pays (plus récents que l'historique, qui a du retard)."""
+    soup = BeautifulSoup(html, "html.parser")
+    me = f"/national-teams/{code}/"
+    y, mo = int(today[:4]), int(today[5:7])
+    out, on = [], False
+    for tr in soup.select("table.group_table tr"):
+        th = tr.select_one("th")
+        if th:
+            on = "Matchs pr" in th.get_text() or "revious" in th.get_text() or "Recent" in th.get_text()
+            continue
+        d = tr.select_one("td.match_date")
+        ml = tr.select_one("a.match_link")
+        h = tr.select_one("td.home a[href*='/national-teams/']")
+        a = tr.select_one("td.away a[href*='/national-teams/']")
+        mid = re.search(r"/matches/nt/(\d+)/", ml["href"]) if ml else None
+        r = re.match(r"\s*(\d+)\s*-\s*(\d+)\s*$", ml.get_text().replace("\xa0", " ")) if ml else None
+        dm = re.match(r"\s*(\d+)/(\d+)", d.get_text()) if d else None
+        if not (on and mid and r and dm and h and a and me in (h["href"], a["href"])):
+            continue
+        day, month = int(dm.group(1)), int(dm.group(2))
+        gh, ga = int(r.group(1)), int(r.group(2))
+        out.append({"id": int(mid.group(1)), "date": f"{y - (month > mo):04d}-{month:02d}-{day:02d}",
+                    "win": bool((gh > ga) if h["href"] == me else (ga > gh))})
+    return out
 
 
 def wins_key(n):
@@ -561,9 +592,16 @@ def main():
             try:  # historique complet du pays (une seule page) : matchs et victoires
                 pg.goto(f"{BASE}/history/national-teams/{code}/", wait_until="domcontentloaded")
                 hhtml = pg.content()
-                played, nwins, opp = parse_history(hhtml, code)
+                played, nwins, opp, hids = parse_history(hhtml, code)
+                recent = parse_recent(nhtml, code, today_d)
+                extra = [m for m in recent if m["id"] not in hids]   # matchs trop récents pour l'historique
+                played += len(extra)
+                nwins += sum(m["win"] for m in extra)
                 if mcid:
-                    track_manager(mgr, code, mcid, mname, [m for m in parse_matches(hhtml, code) if m["date"] >= MANAGER_FIRST], today_d, mcc)
+                    allm = {m["id"]: m for m in parse_matches(hhtml, code)}
+                    allm.update({m["id"]: m for m in recent})
+                    track_manager(mgr, code, mcid, mname, sorted((m for m in allm.values() if m["date"] >= MANAGER_FIRST),
+                                                                  key=lambda m: m["id"]), today_d, mcc)
                 if played:
                     WINS[code] = {"code": code, "name": COUNTRY_EN.get(code, name), "played": played, "wins": nwins,
                                   "pct": round(100 * nwins / played, 1)}
