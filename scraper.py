@@ -462,7 +462,7 @@ def main():
             vfails.pop(cid, None)
             prev, now = vrank.get(cid), v["rank"]
             ref = {"id": cid, "logo": v["logo"]}
-            if prev is not None and now <= TOP_VALUE < prev:
+            if now <= TOP_VALUE and (prev is None and old_v and cid not in old_v or prev is not None and prev > TOP_VALUE):
                 value_events.append(EV("Clubs Value", "v100in", {"n": v["name"], "r": now, "v": v["value"]},
                                        f"Congratulations to {v['name']} who enters the top {TOP_VALUE} at #{now} (value {v['value']})", ref))
             elif prev is not None and prev <= TOP_VALUE < now:
@@ -471,11 +471,11 @@ def main():
             elif prev is not None and prev != now and (prev <= TOP_EVENTS or now <= TOP_EVENTS) and now <= TOP_VALUE:
                 # tout mouvement touchant le top 10
                 if prev > TOP_EVENTS:
-                    kind, txt = "v10in", f"{v['name']} enters the top {TOP_EVENTS} at #{now} (from #{prev})"
+                    kind, txt = "v10in", f"Congratulations to {v['name']} who enters the top {TOP_EVENTS} at #{now} (from #{prev})"
                 elif now > TOP_EVENTS:
                     kind, txt = "v10out", f"{v['name']} drops out of the top {TOP_EVENTS} (from #{prev} to #{now})"
                 elif now < prev:
-                    kind, txt = "vup", f"{v['name']} moves up from #{prev} to #{now}"
+                    kind, txt = "vup", f"Congratulations to {v['name']} who moves up from #{prev} to #{now}"
                 else:
                     kind, txt = "vdown", f"{v['name']} moves down from #{prev} to #{now}"
                 value_events.append(EV("Clubs Value", kind, {"n": v["name"], "f": prev, "r": now}, txt, ref))
