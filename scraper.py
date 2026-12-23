@@ -25,9 +25,9 @@ OUT_VAL = ROOT / "docs" / "values.json"
 TOP_EVENTS = 10        # tout mouvement dans ce top est signalé dans Last Update
 TOP_VALUE = 100       # taille du classement Clubs Value (rang mondial du jeu)
 ECONOMY_EN = {  # au cas où le compte repasse en français
-    "astronomiquement riche": "Astronomically rich", "incroyablement riche": "Incredibly rich",
+    "astronomiquement riche": "Astonishingly rich", "incroyablement riche": "Incredibly rich",
     "fantastiquement riche": "Fantastically rich", "très riche": "Very rich", "riche": "Rich",
-    "très bonne situation financière": "Very good financial situation", "vraiment bonnes": "Really good",
+    "très bonne situation financière": "Wealthy", "vraiment bonnes": "Really good",
     "bonnes": "Good", "correcte": "Decent", "ok": "OK", "pauvre": "Poor", "très pauvre": "Very poor",
     "grave": "Serious", "au fond du gouffre": "Rock bottom"}
 COUNTRY_EN = {  # noms anglais par code pays (secours si la page du jeu est lue dans une autre langue)
@@ -214,6 +214,11 @@ def ref_of(x):
     return {"id": x["id"], "logo": x.get("logo", "")} if "id" in x else {"code": x["code"]}
 
 
+def EV(label, kind, p, text, ref):
+    """Événement : texte anglais (secours) + type et paramètres pour que le site le traduise."""
+    return (label, text, {**ref, "k": kind, "p": p})
+
+
 def diff_events(old, new, label, baseline, removed=()):
     ev = []
     if not baseline:
@@ -223,15 +228,19 @@ def diff_events(old, new, label, baseline, removed=()):
         last = f"{n['last']['name']} (S{n['last']['season']})"
         if o is None:
             what = f"its first major trophy: {last}" if n["total"] == 1 else f"{n['total']} major trophies, latest: {last}"
-            ev.append((label, f"Congratulations to {n['name']} who enters the ranking with {what}", ref_of(n)))
+            ev.append(EV(label, "enter_first" if n["total"] == 1 else "enter_many",
+                         {"n": n["name"], "l": last, "c": n["total"]},
+                         f"Congratulations to {n['name']} who enters the ranking with {what}", ref_of(n)))
         elif n["total"] > o["total"]:
             d = n["total"] - o["total"]
             what = last if d == 1 else f"{d} major trophies, latest: {last}"
-            ev.append((label, f"Congratulations to {n['name']} who wins {what}, now {n['total']} major trophies", ref_of(n)))
+            ev.append(EV(label, "win1" if d == 1 else "winN", {"n": n["name"], "l": last, "c": d, "t": n["total"]},
+                         f"Congratulations to {n['name']} who wins {what}, now {n['total']} major trophies", ref_of(n)))
     for k in removed:
         o = old.get(k)
         if o:
-            ev.append((label, f"{o['name']} is removed from the ranking (page unreadable for {MAX_FAILS} days)", ref_of(o)))
+            ev.append(EV(label, "removed", {"n": o["name"], "d": MAX_FAILS},
+                         f"{o['name']} is removed from the ranking (page unreadable for {MAX_FAILS} days)", ref_of(o)))
     return ev
 
 
@@ -454,20 +463,22 @@ def main():
             prev, now = vrank.get(cid), v["rank"]
             ref = {"id": cid, "logo": v["logo"]}
             if prev is not None and now <= TOP_VALUE < prev:
-                value_events.append(("Clubs Value", f"Congratulations to {v['name']} who enters the top {TOP_VALUE} at #{now} (value {v['value']})", ref))
+                value_events.append(EV("Clubs Value", "v100in", {"n": v["name"], "r": now, "v": v["value"]},
+                                       f"Congratulations to {v['name']} who enters the top {TOP_VALUE} at #{now} (value {v['value']})", ref))
             elif prev is not None and prev <= TOP_VALUE < now:
-                value_events.append(("Clubs Value", f"{v['name']} drops out of the top {TOP_VALUE} (now #{now})", ref))
+                value_events.append(EV("Clubs Value", "v100out", {"n": v["name"], "r": now},
+                                       f"{v['name']} drops out of the top {TOP_VALUE} (now #{now})", ref))
             elif prev is not None and prev != now and (prev <= TOP_EVENTS or now <= TOP_EVENTS) and now <= TOP_VALUE:
                 # tout mouvement touchant le top 10
                 if prev > TOP_EVENTS:
-                    txt = f"{v['name']} enters the top {TOP_EVENTS} at #{now} (from #{prev})"
+                    kind, txt = "v10in", f"{v['name']} enters the top {TOP_EVENTS} at #{now} (from #{prev})"
                 elif now > TOP_EVENTS:
-                    txt = f"{v['name']} drops out of the top {TOP_EVENTS} (from #{prev} to #{now})"
+                    kind, txt = "v10out", f"{v['name']} drops out of the top {TOP_EVENTS} (from #{prev} to #{now})"
                 elif now < prev:
-                    txt = f"{v['name']} moves up from #{prev} to #{now}"
+                    kind, txt = "vup", f"{v['name']} moves up from #{prev} to #{now}"
                 else:
-                    txt = f"{v['name']} moves down from #{prev} to #{now}"
-                value_events.append(("Clubs Value", txt, ref))
+                    kind, txt = "vdown", f"{v['name']} moves down from #{prev} to #{now}"
+                value_events.append(EV("Clubs Value", kind, {"n": v["name"], "f": prev, "r": now}, txt, ref))
             vrank[cid] = now
         elif not outage:
             vfails[cid] = vfails.get(cid, 0) + 1
