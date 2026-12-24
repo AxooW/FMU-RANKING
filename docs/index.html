@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMU Rankings</title>
+<meta name="description" content="Unofficial rankings for Football Management Ultra: club trophies, club value, country trophies and wins, national team managers.">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FMU Rankings">
+<meta property="og:title" content="FMU Rankings">
+<meta property="og:description" content="Club trophies, club value, country trophies and wins, national team managers: daily rankings for Football Management Ultra.">
+<meta property="og:url" content="https://axoow.github.io/FMU-RANKING/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FMU Rankings">
+<meta name="twitter:description" content="Daily rankings for Football Management Ultra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
@@ -31,7 +41,7 @@ h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
 .about li{margin:4px 0}
 .owner{display:flex;gap:14px;align-items:center;margin:8px 0}
 .owner img{width:56px;height:56px;object-fit:contain}
-#q{width:100%;margin-bottom:12px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit}
+#q{width:100%;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit}
 @media(max-width:700px){
   .layout{grid-template-columns:minmax(0,1fr);gap:12px}
   .menu{flex-direction:row;gap:8px;overflow-x:auto;position:static;padding-bottom:4px}
@@ -39,8 +49,10 @@ h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
   .menu .grp{display:none}
 }
 .wrap{overflow-x:auto}
+@media(min-width:1000px){.wrap{overflow:visible}}
+@media(max-width:999px){.wrap{max-height:78vh;overflow:auto}}
 table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.92rem}
-th{text-align:center;font-weight:600;color:var(--mute);padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+th{text-align:center;font-weight:600;color:var(--mute);padding:8px;box-shadow:inset 0 -2px 0 var(--ink);white-space:nowrap;position:sticky;top:0;z-index:5;background:var(--bg)}
 td{padding:6px 6px;border-bottom:1px solid var(--line);background:var(--row);vertical-align:middle}
 td{text-align:center;font-weight:700}
 td.d,td.txt{font-weight:400}
@@ -95,6 +107,53 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 .form{display:flex;gap:4px;justify-content:center}
 .fp{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#fff}
 .fp.rW{background:var(--up)}.fp.rL{background:var(--down)}.fp.rD{background:#8a93a6}
+.qrow[hidden],.home[hidden],#totop[hidden],.lb ul[hidden]{display:none}
+.qrow{display:flex;gap:8px;margin-bottom:12px;font-family:system-ui,sans-serif}
+.qrow .tb{white-space:nowrap;font:inherit;font-size:.9rem;font-weight:600}
+.qrow .tb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nm{display:inline-flex;align-items:center;gap:6px}
+.star{border:0;background:none;padding:0 2px;font-size:1.15rem;line-height:1;cursor:pointer;color:var(--mute)}
+.star[aria-pressed=true]{color:var(--c2)}
+.star:hover{color:var(--c2)}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-family:system-ui,sans-serif}
+.hc{background:var(--row);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hc.wide{grid-column:1/-1}
+.hc h3{font:700 1.05rem var(--display);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hc h3 button{font:inherit;font-size:.82rem;font-weight:600;padding:3px 10px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.hc h3 button:hover{background:var(--line)}
+.hr{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line)}
+.hr:first-of-type{border-top:0}
+.hr .nmx{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .fig{font:700 1.15rem var(--display);font-variant-numeric:tabular-nums}
+.hr .ic{display:flex;justify-content:center}
+.hr img.logo{width:30px;height:30px}.hr img.flag{width:30px}
+.he{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:.9rem}
+.he:first-of-type{border-top:0}
+.he .dd{color:var(--mute);white-space:nowrap}
+@media(max-width:700px){
+  main{padding:14px 10px 40px}
+  h1{font-size:1.5rem}
+  .sub{font-size:.8rem;margin-bottom:10px}
+  table{font-size:.8rem}
+  th{padding:6px 3px;font-size:.78rem}
+  td{padding:5px 3px}
+  td.tot{font-size:1.15rem}td.val{font-size:.95rem}
+  img.logo{width:26px;height:26px}
+  img.flag{width:24px}.lm img.flag{width:20px}
+  .medal{width:24px;height:24px;font-size:.85rem}
+  .fp{width:19px;height:19px;font-size:.62rem}.form{gap:2px}
+  .chip{padding:0 5px;font-size:.78rem}
+  details.td summary{padding:2px 8px;font-size:.75rem}
+  .mline{white-space:normal;flex-wrap:wrap}
+  .about{padding:14px 14px}
+  .home{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hr{grid-template-columns:30px 32px minmax(0,1fr) auto;gap:8px}
+  .he{grid-template-columns:minmax(0,1fr)}
+  #totop{right:12px;bottom:12px;width:40px;height:40px}
+  .qrow .tb{padding:6px 8px}
+  .tools{gap:6px}
+  table.t-clubs :is(th,td):nth-child(3),table.t-values :is(th,td):nth-child(3),table.t-managers :is(th,td):nth-child(3){display:none}
+}
 .flags { display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
 </style>
 </head>
@@ -113,7 +172,8 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 <p class="sub" id="sub">Loading…</p>
 <div class="layout">
   <nav class="menu" aria-label="Rankings">
-    <button id="b-history" aria-pressed="true" data-i18n="m_history">Last Update</button>
+    <button id="b-home" aria-pressed="true" data-i18n="m_home">Home</button>
+    <button id="b-history" aria-pressed="false" data-i18n="m_history">Last Update</button>
     <p class="grp" data-i18n="g_rankings">Rankings</p>
     <button id="b-clubs" aria-pressed="false" data-i18n="m_clubs">Clubs Trophies</button>
     <button id="b-values" aria-pressed="false" data-i18n="m_values">Clubs Value</button>
@@ -124,12 +184,14 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
     <button id="b-about" aria-pressed="false" data-i18n="m_about">About &amp; Contact</button>
   </nav>
   <section>
-    <input id="q" type="search" placeholder="Search…" aria-label="Search">
+    <div class="qrow"><input id="q" type="search" placeholder="Search…" aria-label="Search">
+    <button type="button" id="favf" class="tb" aria-pressed="false"></button></div>
     <div class="wrap"><table>
     <thead id="head"></thead>
     <tbody id="rows"></tbody>
     </table></div>
     <article class="about" id="about" hidden></article>
+    <div class="home" id="home" hidden></div>
   </section>
 </div>
 </main>
@@ -151,6 +213,13 @@ const UI = {
   m_nations: ["Countries Trophies", "Trophées des pays", "Trofeos de países", "Trofei dei paesi", "Länder-Titel", "Troféus de países"],
   m_wins: ["Countries Wins", "Victoires des pays", "Victorias de países", "Vittorie dei paesi", "Länder-Siege", "Vitórias de países"],
   m_managers: ["Countries Managers", "Sélectionneurs", "Seleccionadores", "Commissari tecnici", "Nationaltrainer", "Selecionadores"],
+  m_home: ["Home", "Accueil", "Inicio", "Home", "Startseite", "Início"],
+  h_seeall: ["Full ranking", "Classement complet", "Clasificación completa", "Classifica completa", "Ganze Rangliste", "Classificação completa"],
+  home_latest: ["Latest updates", "Dernières mises à jour", "Últimas novedades", "Ultimi aggiornamenti", "Neueste Updates", "Últimas atualizações"],
+  fav: ["Favorites", "Favoris", "Favoritos", "Preferiti", "Favoriten", "Favoritos"],
+  favadd: ["Add to favorites", "Ajouter aux favoris", "Añadir a favoritos", "Aggiungi ai preferiti", "Zu Favoriten hinzufügen", "Adicionar aos favoritos"],
+  favdel: ["Remove from favorites", "Retirer des favoris", "Quitar de favoritos", "Rimuovi dai preferiti", "Aus Favoriten entfernen", "Remover dos favoritos"],
+  nofav: ["No favorites here yet: click the ☆ next to a name to add one.", "Aucun favori ici pour l'instant : cliquez sur ☆ à côté d'un nom pour en ajouter.", "Aún no hay favoritos aquí: pulsa ☆ junto a un nombre para añadir uno.", "Nessun preferito qui: clicca ☆ accanto a un nome per aggiungerlo.", "Noch keine Favoriten: Klicken Sie auf ☆ neben einem Namen, um einen hinzuzufügen.", "Ainda não há favoritos aqui: clique em ☆ ao lado de um nome para adicionar."],
   m_values: ["Clubs Value", "Valeur des clubs", "Valor de los clubes", "Valore dei club", "Vereinswert", "Valor dos clubes"],
   m_about: ["About & Contact", "À propos et contact", "Acerca de y contacto", "Info e contatti", "Info & Kontakt", "Sobre e contacto"],
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
@@ -282,7 +351,13 @@ const UI = {
 };
 
 // Last Update sentences. Placeholders: {n} name, {l} trophy, {c} count, {t} total, {d} days, {r} rank, {f} previous rank, {v} value
+const NTN = { "World Cup": ["the World Cup", "la Coupe du monde", "la Copa del Mundo", "la Coppa del Mondo", "die Weltmeisterschaft", "a Taça do Mundo"],
+  "EURO Championships": ["the EURO Championships", "le Championnat d'Europe (EURO)", "la Eurocopa", "il Campionato europeo (EURO)", "die Europameisterschaft", "o Campeonato da Europa (EURO)"],
+  "Cup of America": ["the Cup of America", "la Coupe d'Amérique", "la Copa América", "la Coppa America", "die Copa América", "a Taça da América"],
+  "African Nations Cup": ["the African Nations Cup", "la Coupe d'Afrique des nations", "la Copa Africana de Naciones", "la Coppa d'Africa", "den Afrika-Cup", "a Taça das Nações Africanas"],
+  "Asian Cup": ["the Asian Cup", "la Coupe d'Asie", "la Copa Asiática", "la Coppa d'Asia", "den Asien-Cup", "a Taça da Ásia"] };
 const TEV = {
+  mgrwin: ["Congratulations to {n} who wins {t} S{s} with {z}", "Félicitations à {n} qui remporte {t} S{s} avec l'équipe nationale ({z})", "Felicidades a {n}, que gana {t} S{s} con {z}", "Congratulazioni a {n}, che vince {t} S{s} con {z}", "Glückwunsch an {n}, der {t} S{s} mit {z} gewinnt", "Parabéns a {n}, que conquista {t} S{s} com {z}"],
   enter_first: ["Congratulations to {n} who enters the ranking with its first major trophy: {l}", "Félicitations à {n} qui entre dans le classement avec son premier trophée majeur : {l}", "Felicidades a {n}, que entra en el ranking con su primer trofeo importante: {l}", "Congratulazioni a {n}, che entra in classifica con il suo primo trofeo importante: {l}", "Glückwunsch an {n}: Einstieg in die Rangliste mit dem ersten großen Titel: {l}", "Parabéns a {n}, que entra no ranking com o seu primeiro troféu importante: {l}"],
   enter_many: ["Congratulations to {n} who enters the ranking with {c} major trophies, latest: {l}", "Félicitations à {n} qui entre dans le classement avec {c} trophées majeurs, dernier : {l}", "Felicidades a {n}, que entra en el ranking con {c} trofeos importantes, el último: {l}", "Congratulazioni a {n}, che entra in classifica con {c} trofei importanti, l'ultimo: {l}", "Glückwunsch an {n}: Einstieg in die Rangliste mit {c} großen Titeln, zuletzt: {l}", "Parabéns a {n}, que entra no ranking com {c} troféus importantes, o último: {l}"],
   win1: ["Congratulations to {n} who wins {l}, now {t} major trophies", "Félicitations à {n} qui remporte {l}, désormais {t} trophées majeurs", "Felicidades a {n}, que gana {l}, ya con {t} trofeos importantes", "Congratulazioni a {n}, che vince {l}, ora {t} trofei importanti", "Glückwunsch an {n}: Gewinn von {l}, jetzt {t} große Titel", "Parabéns a {n}, que vence {l}, agora com {t} troféus importantes"],
@@ -356,7 +431,8 @@ const badge = n => n <= 3 ? el("span", { className: "medal m" + n }, String(n)) 
 const podium = (tr, n) => { if (n <= 3) tr.className = "p" + n; return tr; };
 const move = m => m === "new" ? el("span", { className: "mv new" }, t("new"))
   : m > 0 ? el("span", { className: "mv up" }, "▲ " + m) : m < 0 ? el("span", { className: "mv down" }, "▼ " + -m) : "";
-let clubs = [], managers = [], nations = [], winsList = [], values = [], vMissing = [], events = [], tab = "history", updated = "", loaded = false;
+const setTab = k => { tab = k; window.scrollTo(0, 0); render(); };
+let clubs = [], managers = [], nations = [], winsList = [], values = [], vMissing = [], events = [], tab = "home", updated = "", loaded = false;
 
 // Country names in the visitor's language (built into browsers); British nations and fallbacks by hand
 const UK = { en: ["England", "Scotland", "Wales", "Northern Ireland"], fr: ["Angleterre", "Écosse", "Pays de Galles", "Irlande du Nord"],
@@ -386,6 +462,7 @@ function evText(e) {
   if (!tpl) return e.text;
   const p = { ...r.p };
   if (r.code && p.n) p.n = cname(r.code, p.n);
+  if (r.k === "mgrwin") { p.z = cname(p.y, p.z); p.t = NTN[p.t] ? NTN[p.t][LCODES.indexOf(lang)] : p.t; }
   return tpl.replace(/\{(\w)\}/g, (m, k) => p[k] !== undefined ? p[k] : m);
 }
 const fmtDate = d => { try { return new Date(d + "T00:00:00Z").toLocaleDateString(LOCALE[lang], { timeZone: "UTC" }); } catch (e) { return d; } };
@@ -402,7 +479,21 @@ const HEAD = () => ({
 
 const logoImg = c => { const i = el("img", { className: "logo", loading: "lazy", alt: "",
   src: `${BASE}/pics/club_logo.php?id=${c.id}&w=50&h=50` + (c.logo ? "&md5=" + c.logo : "") }); i.onerror = () => i.remove(); return i; };
-const clubLink = c => el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name);
+// Favoris : mémorisés dans le navigateur du visiteur (aucun compte)
+let FAV = new Set();
+try { FAV = new Set(JSON.parse(localStorage.getItem("fmu-fav") || "[]")); } catch (e) {}
+let favOnly = false;
+const favKey = (tb, x) => (tb === "nations" || tb === "wins") ? "n:" + x.code : "c:" + x.id;
+function star(key) {
+  const on = FAV.has(key);
+  const b = el("button", { type: "button", className: "star", title: t(on ? "favdel" : "favadd") }, on ? "★" : "☆");
+  b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t(on ? "favdel" : "favadd"));
+  b.onclick = () => { FAV.has(key) ? FAV.delete(key) : FAV.add(key); try { localStorage.setItem("fmu-fav", JSON.stringify([...FAV])); } catch (e) {} render(); };
+  return b;
+}
+const named = (key, node) => el("span", { className: "nm" }, star(key), node);
+const clubLink0 = c => el("a", { href: `${BASE}/club/${c.id}/`, target: "_blank", rel: "noopener" }, c.name);
+const clubLink = c => named("c:" + c.id, clubLink0(c));
 
 function rowClub(c) { return podium(rowClub0(c), c.rank); }
 function rowClub0(c) {
@@ -437,7 +528,7 @@ const shortDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(LOCALE[l
 function lastMatch(n) {
   const l = n.last;
   if (!l) return "";
-  return el("div", { className: "lm r" + l.res, title: `${shortDate(l.date)} · ${l.home ? "" : "@ "}${l.opp ? cname(l.opp, l.opp.toUpperCase()) : ""} ${l.gf}-${l.ga}` },
+  return el("div", { className: "lm r" a l.res, title: `${shortDate(l.date)} · ${l.home ? "" : "@ "}${l.opp ? cname(l.opp, l.opp.toUpperCase()) : ""} ${l.gf}-${l.ga}` },
     l.opp ? flag(l.opp) : "", el("b", {}, `${l.gf} - ${l.ga}`), el("small", {}, shortDate(l.date)));
 }
 const formPills = n => el("div", { className: "form" }, ...(n.form || []).map(r => el("span", { className: "fp r" + r }, resLetter(r))));
@@ -446,7 +537,7 @@ function rowWins(n) {
   return podium(el("tr", {},
     el("td", { className: "n" }, badge(n.rank), move(n.move)),
     el("td", {}, flag(n.code)),
-    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
+    el("td", {}, named("n:" + n.code, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name)))),
     el("td", {}, lastMatch(n)), el("td", {}, formPills(n)),
     el("td", {}, String(n.played)), el("td", {}, pct), el("td", { className: "tot" }, String(n.wins))), n.rank);
 }
@@ -456,9 +547,29 @@ function rowNation0(n) {
   timg.onerror = () => timg.remove();
   return el("tr", {},
     el("td", { className: "n" }, badge(n.rank), move(n.move)), el("td", {}, flag(n.code)),
-    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
+    el("td", {}, named("n:" + n.code, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name)))),
     el("td", {}, tdetails(n.trophies)), el("td", {}, key ? timg : "", ` ${trophyLabel(n.last.tier, n.last.name)} S${n.last.season}`),
     el("td", { className: "tot" }, String(n.total)));
+}
+function homeCard(tb, titleKey, rows, fig) {
+  const card = el("section", { className: "hc" });
+  const go = el("button", { type: "button" }, t("h_seeall") + " →"); go.onclick = () => setTab(tb);
+  card.append(el("h3", {}, rankLabel(titleKey), go));
+  for (const x of rows) card.append(el("div", { className: "hr" }, badge(x.rank),
+    el("span", { className: "ic" }, tb === "nations" || tb === "wins" ? flag(x.code) : logoImg(x)),
+    el("span", { className: "nmx" }, tb === "nations" || tb === "wins" ? cname(x.code, x.name) : x.name), el("span", { className: "fig" }, fig(x))));
+  return card;
+}
+function renderHome() {
+  const h = document.getElementById("home");
+  const card = (tb, key, arr, fig) => homeCard(tb, key, arr.slice(0, 3), fig);
+  const last = el("section", { className: "hc wide" });
+  const go = el("button", { type: "button" }, t("h_seeall") + " →"); go.onclick = () => setTab("history");
+  last.append(el("h3", {}, t("home_latest"), go));
+  for (const e of events.slice(0, 6)) last.append(el("div", { className: "he" }, el("span", { className: "dd" }, fmtDate(e.date)), el("span", {}, evText(e))));
+  h.replaceChildren(card("clubs", "Clubs Trophies", clubs, x => x.total), card("values", "Clubs Value", values, x => x.value),
+    card("nations", "Countries Trophies", nations, x => x.total), card("wins", "Countries Wins", winsList, x => x.wins),
+    card("managers", "Countries Managers", managers, x => x.trophies), last);
 }
 const evIcon = e => { const r = e.ref || {};
   if (r.id) return logoImg(r);
@@ -496,20 +607,26 @@ function render() {
   document.getElementById("q").placeholder = t("search");
   if (typeof themeUI === "function") themeUI();
   document.getElementById("totop").title = document.getElementById("totop").ariaLabel = t("totop");
-  const isAbout = tab === "about";
-  document.getElementById("q").hidden = isAbout;
-  document.querySelector(".wrap").hidden = isAbout;
+  const isAbout = tab === "about", isHome = tab === "home", ranked = !isAbout && !isHome && tab !== "history";
+  document.querySelector(".qrow").hidden = isAbout || isHome;
+  const fb = document.getElementById("favf");
+  fb.hidden = !ranked; fb.textContent = "★ " + t("fav"); fb.setAttribute("aria-pressed", favOnly);
+  document.querySelector(".wrap").hidden = isAbout || isHome;
   document.getElementById("about").hidden = !isAbout;
-  for (const k of ["clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
+  document.getElementById("home").hidden = !isHome;
+  for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
   if (isAbout) { setupAbout(); document.getElementById("sub").textContent = t("m_about"); return; }
   if (!loaded) { document.getElementById("sub").textContent = t("loading"); return; }
+  if (isHome) { renderHome(); document.getElementById("sub").textContent = `${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`; return; }
   const q = document.getElementById("q").value.trim().toLowerCase();
   const src = { clubs, nations, wins: winsList, managers, values, history: events }[tab];
   const label = x => tab === "history" ? evText(x) : (tab === "nations" || tab === "wins") ? cname(x.code, x.name) : x.name;
-  const list = src.filter(x => !q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q));
+  const list = src.filter(x => (!favOnly || !ranked || FAV.has(favKey(tab, x))) && (!q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q)));
+  document.querySelector("table").className = "t-" + tab;
   document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map(h => el("th", {}, h))));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
     .map({ clubs: rowClub, nations: rowNation, wins: rowWins, managers: rowManager, values: rowValue, history: rowEvent }[tab]));
+  if (!list.length && favOnly && ranked) document.getElementById("rows").replaceChildren(el("tr", {}, el("td", { colSpan: 9, className: "txt" }, t("nofav"))));
   const what = t({ clubs: "w_clubs", nations: "w_nations", wins: "w_nations", managers: "w_clubs", values: "w_clubs", history: "w_events" }[tab]);
   document.getElementById("sub").textContent = `${list.length} ${what} · ${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`
     + (tab === "values" && vMissing.length ? ` · ${t("missing")}: ${vMissing.map(r => "#" + r).join(", ")}` : "");
@@ -542,7 +659,8 @@ themeUI();
 const top_ = document.getElementById("totop");
 top_.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 addEventListener("scroll", () => { top_.hidden = scrollY < 300; }, { passive: true });
-for (const k of ["clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; window.scrollTo(0, 0); render(); };
+for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => setTab(k);
+document.getElementById("favf").onclick = () => { favOnly = !favOnly; render(); };
 document.getElementById("q").oninput = render;
 render();
 
