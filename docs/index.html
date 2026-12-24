@@ -88,6 +88,16 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 #totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--row);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:15}
 #totop:hover{background:var(--line)}
 .mline { display: flex; gap: 8px; align-items: center; white-space: nowrap; font-weight: 600; }
+td.cty{text-align:left}
+.ctyin{display:inline-flex;align-items:center;gap:10px}
+.ctyin img.flag{margin:0}
+.lm{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lm img.flag{width:30px}
+.lm small{font-size:.72rem;color:var(--mute);font-weight:600}
+.lm.rW b{color:var(--up)}.lm.rL b{color:var(--down)}.lm.rD b{color:var(--mute)}
+.form{display:flex;gap:4px;justify-content:center}
+.fp{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#fff}
+.fp.rW{background:var(--up)}.fp.rL{background:var(--down)}.fp.rD{background:#8a93a6}
 .flags { display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
 </style>
 </head>
@@ -156,6 +166,8 @@ const UI = {
   d_trophies: ["Trophy details", "Détails des trophées", "Detalle de trofeos", "Dettaglio dei trofei", "Titel im Detail", "Detalhes dos troféus"],
   h_matches: ["Matches", "Matchs", "Partidos", "Partite", "Spiele", "Jogos"],
   h_pct: ["Win rate", "% de victoires", "% de victorias", "% vittorie", "Siegquote", "% de vitórias"],
+  h_lastm: ["Last match", "Dernier match", "Último partido", "Ultima partita", "Letztes Spiel", "Último jogo"],
+  h_form: ["Form", "Forme", "Forma", "Forma", "Form", "Forma"],
   h_wins: ["Wins", "Victoires", "Victorias", "Vittorie", "Siege", "Vitórias"],
   h_last: ["Last trophy", "Dernier trophée", "Último trofeo", "Ultimo trofeo", "Letzter Titel", "Último troféu"],
   h_total: ["Total", "Total", "Total", "Totale", "Gesamt", "Total"],
@@ -231,7 +243,7 @@ const UI = {
     "<strong>Trofei dei paesi</strong> conta i trofei delle nazionali dalla stagione 82: Coppa del Mondo, Campionati Europei (EURO), Coppa America, Coppa d'Africa e Coppa d'Asia.",
     "<strong>Länder-Titel</strong> zählt die Titel der Nationalmannschaften seit Saison 82: Weltmeisterschaft, Europameisterschaften (EURO), Copa América, Afrikanischer Nationenpokal und Asienmeisterschaft.",
     "<strong>Troféus de países</strong> conta os troféus das seleções nacionais desde a temporada 82: Campeonato do Mundo, Campeonatos da Europa (EURO), Copa América, Taça das Nações Africanas e Taça da Ásia."],
-  a_rk4: ["<strong>Countries Wins</strong> counts every match played by the national teams since season 82, friendlies, qualifiers and competitions alike: matches played, win rate and wins. Countries are ranked by wins, then by win rate, then by matches played, then alphabetically.", "<strong>Victoires des pays</strong> compte tous les matchs joués par les équipes nationales depuis la saison 82, amicaux, qualifications et compétitions confondus : matchs joués, pourcentage de victoires et victoires. Les pays sont classés par nombre de victoires, puis par pourcentage de victoires, puis par nombre de matchs, puis par ordre alphabétique.", "<strong>Victorias de países</strong> cuenta todos los partidos jugados por las selecciones nacionales desde la temporada 82, amistosos, clasificatorios y competiciones por igual: partidos jugados, porcentaje de victorias y victorias. Los países se ordenan por victorias, luego por porcentaje de victorias, luego por partidos jugados y, por último, alfabéticamente.", "<strong>Vittorie dei paesi</strong> conta tutte le partite giocate dalle nazionali dalla stagione 82, amichevoli, qualificazioni e competizioni insieme: partite giocate, percentuale di vittorie e vittorie. I paesi sono ordinati per vittorie, poi per percentuale di vittorie, poi per partite giocate e infine in ordine alfabetico.", "<strong>Länder-Siege</strong> zählt alle Spiele der Nationalmannschaften seit Saison 82, Freundschaftsspiele, Qualifikationen und Turniere gleichermaßen: Spiele, Siegquote und Siege. Die Länder werden nach Siegen sortiert, dann nach Siegquote, dann nach Anzahl der Spiele und zuletzt alphabetisch.", "<strong>Vitórias de países</strong> conta todos os jogos disputados pelas seleções nacionais desde a temporada 82, amigáveis, qualificações e competições: jogos disputados, percentagem de vitórias e vitórias. Os países são ordenados por vitórias, depois por percentagem de vitórias, depois por jogos disputados e, por fim, por ordem alfabética."],
+  a_rk4: ["<strong>Countries Wins</strong> counts every match played by the national teams since season 82, friendlies, qualifiers and competitions alike: matches played, win rate and wins. Countries are ranked by wins, then by win rate, then by matches played, then alphabetically. The table also shows each country's last match and its form over the last 5 matches (W win, D draw, L loss, most recent on the right).", "<strong>Victoires des pays</strong> compte tous les matchs joués par les équipes nationales depuis la saison 82, amicaux, qualifications et compétitions confondus : matchs joués, pourcentage de victoires et victoires. Les pays sont classés par nombre de victoires, puis par pourcentage de victoires, puis par nombre de matchs, puis par ordre alphabétique. Le tableau indique aussi le dernier match de chaque pays et sa forme sur les 5 derniers matchs (V victoire, N nul, D défaite, le plus récent à droite).", "<strong>Victorias de países</strong> cuenta todos los partidos jugados por las selecciones nacionales desde la temporada 82, amistosos, clasificatorios y competiciones por igual: partidos jugados, porcentaje de victorias y victorias. Los países se ordenan por victorias, luego por porcentaje de victorias, luego por partidos jugados y, por último, alfabéticamente. La tabla también muestra el último partido de cada país y su forma en los últimos 5 partidos (G victoria, E empate, P derrota, el más reciente a la derecha).", "<strong>Vittorie dei paesi</strong> conta tutte le partite giocate dalle nazionali dalla stagione 82, amichevoli, qualificazioni e competizioni insieme: partite giocate, percentuale di vittorie e vittorie. I paesi sono ordinati per vittorie, poi per percentuale di vittorie, poi per partite giocate e infine in ordine alfabetico. La tabella mostra anche l'ultima partita di ogni paese e la sua forma nelle ultime 5 partite (V vittoria, N pareggio, P sconfitta, la più recente a destra).", "<strong>Länder-Siege</strong> zählt alle Spiele der Nationalmannschaften seit Saison 82, Freundschaftsspiele, Qualifikationen und Turniere gleichermaßen: Spiele, Siegquote und Siege. Die Länder werden nach Siegen sortiert, dann nach Siegquote, dann nach Anzahl der Spiele und zuletzt alphabetisch. Die Tabelle zeigt außerdem das letzte Spiel jedes Landes und seine Form in den letzten 5 Spielen (S Sieg, U Unentschieden, N Niederlage, das neueste rechts).", "<strong>Vitórias de países</strong> conta todos os jogos disputados pelas seleções nacionais desde a temporada 82, amigáveis, qualificações e competições: jogos disputados, percentagem de vitórias e vitórias. Os países são ordenados por vitórias, depois por percentagem de vitórias, depois por jogos disputados e, por fim, por ordem alfabética. A tabela mostra também o último jogo de cada país e a sua forma nos últimos 5 jogos (V vitória, E empate, D derrota, o mais recente à direita)."],
   a_rk5: ["<strong>Countries Managers</strong> ranks the clubs that manage national teams, from season 178 onwards. A national team is managed by a club for two seasons; each club is credited with the matches, wins and trophies of its national team during its own term only, never before it took office. Clubs are ranked by trophies, then by wins, then by matches, then alphabetically. The “Term details” list shows each club's terms, most recent first, with the country, seasons, matches, wins and trophies of each.", "<strong>Sélectionneurs</strong> classe les clubs qui dirigent une équipe nationale, à partir de la saison 178. Une sélection est dirigée par un club pendant deux saisons ; chaque club se voit attribuer les matchs, victoires et trophées de sa sélection pendant son propre mandat uniquement, jamais avant sa prise de fonction. Les clubs sont classés par trophées, puis par victoires, puis par matchs, puis par ordre alphabétique. La liste « Détails des mandats » montre chaque mandat du club, du plus récent au plus ancien, avec le pays, les saisons, les matchs, les victoires et les trophées.", "<strong>Seleccionadores</strong> clasifica a los clubes que dirigen una selección nacional, a partir de la temporada 178. Una selección es dirigida por un club durante dos temporadas; a cada club se le atribuyen los partidos, victorias y trofeos de su selección únicamente durante su propio mandato, nunca antes de asumir el cargo. Los clubes se ordenan por trofeos, luego por victorias, luego por partidos y, por último, alfabéticamente. La lista «Detalle de mandatos» muestra cada mandato del club, del más reciente al más antiguo, con país, temporadas, partidos, victorias y trofeos.", "<strong>Commissari tecnici</strong> classifica i club che guidano una nazionale, dalla stagione 178 in poi. Una nazionale è guidata da un club per due stagioni; a ogni club vengono attribuiti partite, vittorie e trofei della sua nazionale solo durante il proprio mandato, mai prima dell'insediamento. I club sono ordinati per trofei, poi per vittorie, poi per partite e infine in ordine alfabetico. L'elenco «Dettaglio dei mandati» mostra ogni mandato del club, dal più recente al più vecchio, con paese, stagioni, partite, vittorie e trofei.", "<strong>Nationaltrainer</strong> listet die Vereine auf, die eine Nationalmannschaft betreuen, ab Saison 178. Eine Nationalmannschaft wird zwei Saisons lang von einem Verein trainiert; jedem Verein werden Spiele, Siege und Titel seiner Nationalmannschaft nur während der eigenen Amtszeit zugerechnet, nie davor. Die Vereine werden nach Titeln sortiert, dann nach Siegen, dann nach Spielen und zuletzt alphabetisch. Die Liste „Amtszeiten im Detail“ zeigt jede Amtszeit des Vereins, von der neuesten zur ältesten, mit Land, Saisons, Spielen, Siegen und Titeln.", "<strong>Selecionadores</strong> classifica os clubes que dirigem uma seleção nacional, a partir da temporada 178. Uma seleção é dirigida por um clube durante duas temporadas; a cada clube são atribuídos os jogos, vitórias e troféus da sua seleção apenas durante o seu próprio mandato, nunca antes de assumir funções. Os clubes são ordenados por troféus, depois por vitórias, depois por jogos e, por fim, por ordem alfabética. A lista «Detalhes dos mandatos» mostra cada mandato do clube, do mais recente ao mais antigo, com país, temporadas, jogos, vitórias e troféus."],
   a_bub: ["Trophy bubbles by colour:", "Bulles de trophées par couleur :", "Burbujas de trofeos por color:", "Bollini dei trofei per colore:", "Trophäen-Blasen nach Farbe:", "Bolhas de troféus por cor:"],
   b0: ["Top intercontinental", "Intercontinental majeur", "Intercontinental principal", "Intercontinentale principale", "Wichtigster interkontinentaler", "Intercontinental principal"],
@@ -379,7 +391,7 @@ const HEAD = () => ({
   nations: ["#", "", t("h_country"), t("h_trophies"), t("h_last"), t("h_total")],
   values: ["#", "", "", t("h_club"), t("h_economy"), t("h_value")],
   managers: ["#", "", "", t("h_club"), t("d_mandates"), t("h_matches"), t("h_wins"), t("h_trophies")],
-  wins: ["#", "", t("h_country"), t("h_matches"), t("h_pct"), t("h_wins")],
+  wins: ["#", t("h_country"), t("h_lastm"), t("h_form"), t("h_matches"), t("h_pct"), t("h_wins")],
   history: [t("h_date"), t("h_season"), t("h_ranking"), "", t("h_event")]
 });
 
@@ -414,11 +426,23 @@ function rowManager(c) {
     el("td", { className: "tot" }, String(c.trophies))), c.rank);
 }
 function rowNation(n) { return podium(rowNation0(n), n.rank); }
+const RES = { W: ["W", "V", "G", "V", "S", "V"], D: ["D", "N", "E", "N", "U", "E"], L: ["L", "D", "P", "P", "N", "D"] };
+const resLetter = r => RES[r][LCODES.indexOf(lang)];
+const shortDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(LOCALE[lang], { day: "numeric", month: "short" });
+function lastMatch(n) {
+  const l = n.last;
+  if (!l) return "";
+  return el("div", { className: "lm r" + l.res, title: `${shortDate(l.date)} · ${l.home ? "" : "@ "}${l.opp ? cname(l.opp, l.opp.toUpperCase()) : ""} ${l.gf}-${l.ga}` },
+    l.opp ? flag(l.opp) : "", el("b", {}, `${l.gf} - ${l.ga}`), el("small", {}, shortDate(l.date)));
+}
+const formPills = n => el("div", { className: "form" }, ...(n.form || []).map(r => el("span", { className: "fp r" + r }, resLetter(r))));
 function rowWins(n) {
   const pct = n.pct.toLocaleString(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
   return podium(el("tr", {},
-    el("td", { className: "n" }, badge(n.rank), move(n.move)), el("td", {}, flag(n.code)),
-    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
+    el("td", { className: "n" }, badge(n.rank), move(n.move)),
+    el("td", { className: "cty" }, el("span", { className: "ctyin" }, flag(n.code),
+      el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name)))),
+    el("td", {}, lastMatch(n)), el("td", {}, formPills(n)),
     el("td", {}, String(n.played)), el("td", {}, pct), el("td", { className: "tot" }, String(n.wins))), n.rank);
 }
 function rowNation0(n) {
