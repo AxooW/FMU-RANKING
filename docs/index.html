@@ -72,8 +72,17 @@ tr.p2 td{background:color-mix(in srgb,#aab2bd 18%,var(--row))}
 tr.p3 td{background:color-mix(in srgb,#b8692a 14%,var(--row))}
 tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-shadow:inset 4px 0 #aab2bd}tr.p3 td:first-child{box-shadow:inset 4px 0 #b8692a}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#lang{font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
-#lang:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.lb{position:relative}
+.lb button,.lb li{display:flex;align-items:center;gap:8px;font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;color:var(--ink);cursor:pointer}
+.lb button{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row)}
+.lb button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.lb button::after{content:"▾";margin-left:4px;font-size:.8rem}
+.lb ul{position:absolute;right:0;top:calc(100% + 4px);z-index:20;margin:0;padding:4px;list-style:none;min-width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--row);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lb li{padding:6px 10px;border-radius:6px;white-space:nowrap}
+.lb li:hover,.lb li[aria-selected=true]{background:var(--line)}
+.lb img{width:22px;height:15px;object-fit:cover;border-radius:2px}
+#totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--row);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:15}
+#totop:hover{background:var(--line)}
 .mline { display: flex; gap: 8px; align-items: center; white-space: nowrap; font-weight: 600; }
 .flags { display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
 </style>
@@ -82,7 +91,10 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 <main>
 <div class="top">
   <h1>FMU Rankings</h1>
-  <select id="lang" aria-label="Language"></select>
+  <div id="lang" class="lb">
+    <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"></button>
+    <ul id="lang-list" role="listbox" hidden></ul>
+  </div>
 </div>
 <p class="sub" id="sub">Loading…</p>
 <div class="layout">
@@ -107,6 +119,7 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
   </section>
 </div>
 </main>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
 <script>
 const BASE = "https://footballmanagementultra.com";
 const LANGS = { en: "English", fr: "Français", es: "Español", it: "Italiano", de: "Deutsch", pt: "Português" };
@@ -129,6 +142,7 @@ const UI = {
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
   h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
   h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
+  totop: ["Back to top", "Haut de page", "Volver arriba", "Torna su", "Nach oben", "Voltar ao topo"],
   d_mandates: ["Term details", "Détails des mandats", "Detalle de mandatos", "Dettaglio dei mandati", "Amtszeiten im Detail", "Detalhes dos mandatos"],
   d_trophies: ["Trophy details", "Détails des trophées", "Detalle de trofeos", "Dettaglio dei trofei", "Titel im Detail", "Detalhes dos troféus"],
   h_matches: ["Matches", "Matchs", "Partidos", "Partite", "Spiele", "Jogos"],
@@ -436,6 +450,7 @@ function render() {
   document.documentElement.lang = lang;
   for (const el_ of document.querySelectorAll("[data-i18n]")) el_.textContent = t(el_.dataset.i18n);
   document.getElementById("q").placeholder = t("search");
+  document.getElementById("totop").title = document.getElementById("totop").ariaLabel = t("totop");
   const isAbout = tab === "about";
   document.getElementById("q").hidden = isAbout;
   document.querySelector(".wrap").hidden = isAbout;
@@ -455,11 +470,28 @@ function render() {
     + (tab === "values" && vMissing.length ? ` · ${t("missing")}: ${vMissing.map(r => "#" + r).join(", ")}` : "");
 }
 
-const sel = document.getElementById("lang");
-for (const [k, v] of Object.entries(LANGS)) sel.append(el("option", { value: k, textContent: v }));
-sel.value = lang;
-sel.onchange = () => { lang = sel.value; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} render(); };
-for (const k of ["clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; render(); };
+const LFLAG = { en: "gb", fr: "fr", es: "es", it: "it", de: "de", pt: "pt" };
+const lflag = k => { const im = el("img", { src: `https://flagcdn.com/w40/${LFLAG[k]}.png`, alt: "", width: 22, height: 15 });
+  im.onerror = () => { im.onerror = null; im.src = `${BASE}/pics/flags/gradient/${LFLAG[k]}.png`; }; return im; };
+const lbtn = document.getElementById("lang-btn"), llist = document.getElementById("lang-list");
+function langUI() {
+  lbtn.replaceChildren(lflag(lang), LANGS[lang]);
+  llist.replaceChildren(...Object.entries(LANGS).map(([k, v]) => {
+    const li = el("li", { role: "option", tabIndex: 0 }, lflag(k), v);
+    li.setAttribute("aria-selected", k === lang);
+    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); lbtn.focus(); };
+    li.onclick = pick;
+    li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } else if (e.key === "Escape") { llist.hidden = true; lbtn.focus(); } };
+    return li;
+  }));
+}
+lbtn.onclick = () => { llist.hidden = !llist.hidden; lbtn.setAttribute("aria-expanded", String(!llist.hidden)); if (!llist.hidden) llist.querySelector("[aria-selected=true]").focus(); };
+document.addEventListener("click", e => { if (!document.getElementById("lang").contains(e.target)) { llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); } });
+langUI();
+const top_ = document.getElementById("totop");
+top_.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+addEventListener("scroll", () => { top_.hidden = scrollY < 300; }, { passive: true });
+for (const k of ["clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).onclick = () => { tab = k; window.scrollTo(0, 0); render(); };
 document.getElementById("q").oninput = render;
 render();
 
