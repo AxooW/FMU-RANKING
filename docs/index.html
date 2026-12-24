@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--display:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--bg:#eef1f5;--ink:#14213d;--mute:#5b6577;--line:#d3d9e3;--row:#fff;--c0:#d64545;--c1:#3b6fd4;--c2:#c99a00;--c3:#2f8f52;--up:#1f9d55;--down:#d64545;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b}}
+:root{--display:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--bg:#eef1f5;--ink:#14213d;--mute:#5b6577;--line:#d3d9e3;--row:#fff;--c0:#d64545;--c1:#3b6fd4;--c2:#c99a00;--c3:#2f8f52;--up:#1f9d55;--down:#d64545;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
 main{max-width:1320px;margin:0 auto;padding:24px 16px 48px}
@@ -72,6 +73,9 @@ tr.p2 td{background:color-mix(in srgb,#aab2bd 18%,var(--row))}
 tr.p3 td{background:color-mix(in srgb,#b8692a 14%,var(--row))}
 tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-shadow:inset 4px 0 #aab2bd}tr.p3 td:first-child{box-shadow:inset 4px 0 #b8692a}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tools{display:flex;gap:8px;align-items:center}
+.tb{font-size:1.05rem;line-height:1;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
+.tb:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 .lb{position:relative}
 .lb button,.lb li{display:flex;align-items:center;gap:8px;font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;color:var(--ink);cursor:pointer}
 .lb button{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row)}
@@ -91,9 +95,12 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 <main>
 <div class="top">
   <h1>FMU Rankings</h1>
+  <div class="tools">
+  <button type="button" id="theme" class="tb" aria-label="Theme"></button>
   <div id="lang" class="lb">
     <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"></button>
     <ul id="lang-list" role="listbox" hidden></ul>
+  </div>
   </div>
 </div>
 <p class="sub" id="sub">Loading…</p>
@@ -142,6 +149,8 @@ const UI = {
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
   h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
   h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
+  th_light: ["Switch to light mode", "Passer en mode clair", "Cambiar a modo claro", "Passa alla modalità chiara", "Zum hellen Modus wechseln", "Mudar para o modo claro"],
+  th_dark: ["Switch to dark mode", "Passer en mode sombre", "Cambiar a modo oscuro", "Passa alla modalità scura", "Zum dunklen Modus wechseln", "Mudar para o modo escuro"],
   totop: ["Back to top", "Haut de page", "Volver arriba", "Torna su", "Nach oben", "Voltar ao topo"],
   d_mandates: ["Term details", "Détails des mandats", "Detalle de mandatos", "Dettaglio dei mandati", "Amtszeiten im Detail", "Detalhes dos mandatos"],
   d_trophies: ["Trophy details", "Détails des trophées", "Detalle de trofeos", "Dettaglio dei trofei", "Titel im Detail", "Detalhes dos troféus"],
@@ -450,6 +459,7 @@ function render() {
   document.documentElement.lang = lang;
   for (const el_ of document.querySelectorAll("[data-i18n]")) el_.textContent = t(el_.dataset.i18n);
   document.getElementById("q").placeholder = t("search");
+  if (typeof themeUI === "function") themeUI();
   document.getElementById("totop").title = document.getElementById("totop").ariaLabel = t("totop");
   const isAbout = tab === "about";
   document.getElementById("q").hidden = isAbout;
@@ -488,6 +498,12 @@ function langUI() {
 lbtn.onclick = () => { llist.hidden = !llist.hidden; lbtn.setAttribute("aria-expanded", String(!llist.hidden)); if (!llist.hidden) llist.querySelector("[aria-selected=true]").focus(); };
 document.addEventListener("click", e => { if (!document.getElementById("lang").contains(e.target)) { llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); } });
 langUI();
+const themeBtn = document.getElementById("theme");
+const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+function themeUI() { const d = isDark(); themeBtn.textContent = d ? "🌙" : "☀️"; themeBtn.title = themeBtn.ariaLabel = t(d ? "th_light" : "th_dark"); }
+try { const th = localStorage.getItem("fmu-theme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {}
+themeBtn.onclick = () => { const n = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("fmu-theme", n); } catch (e) {} themeUI(); };
+themeUI();
 const top_ = document.getElementById("totop");
 top_.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 addEventListener("scroll", () => { top_.hidden = scrollY < 300; }, { passive: true });
