@@ -93,7 +93,7 @@ COUNTRY_EN = {  # noms anglais par code pays (secours si la page du jeu est lue 
     "tt": "Trinidad & Tobago", "tv": "Tuvalu", "tw": "Taiwan", "tz": "Tanzania",
     "ua": "Ukraine", "ug": "Uganda", "um": "U.S. Outlying Islands", "un": "United Nations",
     "us": "United States", "uy": "Uruguay", "uz": "Uzbekistan", "va": "Vatican City",
-    "vc": "St. Vincent & Grenadines", "ve": "Venezuela", "vg": "British Virgin Islands", "vi": "U.S. Virgin Islands",
+    "vc": "West Indies", "ve": "Venezuela", "vg": "British Virgin Islands", "vi": "U.S. Virgin Islands",
     "vn": "Vietnam", "vu": "Vanuatu", "wa": "Wales", "wf": "Wallis & Futuna",
     "ws": "Samoa", "xa": "Pseudo-Accents", "xb": "Pseudo-Bidi", "xk": "Kosovo",
     "ye": "Yemen", "yt": "Mayotte", "za": "South Africa", "zm": "Zambia",
