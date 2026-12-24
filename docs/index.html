@@ -50,7 +50,7 @@ td.val{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;text-al
 td.tot{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;text-align:center}
 img.logo{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto}
 img.t{width:22px;height:22px;object-fit:contain;vertical-align:middle}
-img.flag{width:28px;height:auto;display:block;margin:0 auto}
+img.flag{width:38px;height:auto;display:block;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 a{color:inherit;font-weight:600}
 .chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 7px;border-radius:99px;border:2px solid;color:var(--ink);white-space:nowrap}
 .k0{border-color:var(--c0)}.k1{border-color:var(--c1)}.k2{border-color:var(--c2)}.k3{border-color:var(--c3)}
@@ -319,7 +319,13 @@ try { const saved = localStorage.getItem("fmu-lang"); if (LANGS[saved]) lang = s
 const t = k => (UI[k] || [k])[LCODES.indexOf(lang)] || UI[k][0];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const flag = code => el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `${BASE}/pics/flags/gradient/${code}.png` });
+const FLAGX = { en: "gb-eng", sc: "gb-sct", wa: "gb-wls", ni: "gb-nir", ct: "es-ct" };
+// Drapeaux vectoriels nets (flagcdn) ; si un code est inconnu, on retombe sur l'image du jeu
+const flag = code => {
+  const im = el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `https://flagcdn.com/${FLAGX[code] || code}.svg` });
+  im.onerror = () => { im.onerror = null; im.src = `${BASE}/pics/flags/gradient/${code}.png`; };
+  return im;
+};
 const tdetails = list => el("details", { className: "td" }, el("summary", {}, t("d_trophies")), el("div", { className: "dl" }, ...chips(list)));
 const PFX = {
   champion: ["Champion of {x}", "Champion de {x}", "Campeón de {x}", "Campione di {x}", "Meister: {x}", "Campeão de {x}"],
