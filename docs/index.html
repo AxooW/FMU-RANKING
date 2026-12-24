@@ -88,9 +88,6 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 #totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--row);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:15}
 #totop:hover{background:var(--line)}
 .mline { display: flex; gap: 8px; align-items: center; white-space: nowrap; font-weight: 600; }
-td.cty{text-align:left}
-.ctyin{display:inline-flex;align-items:center;gap:10px}
-.ctyin img.flag{margin:0}
 .lm{display:flex;flex-direction:column;align-items:center;gap:2px}
 .lm img.flag{width:26px}
 .lm small{font-size:.72rem;color:var(--mute);font-weight:600}
@@ -336,6 +333,7 @@ const FLAGX = { en: "gb-eng", wa: "gb-wls", ct: "gb-sct", rt: "gb-nir", cs: "rs"
 // Pays pour lesquels un drapeau net existe ; les autres (régions Caraïbes, Océanie…) gardent le drapeau du jeu
 const FLAGOK = new Set("ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cd cf cg ch ci ck cl cm cn co cr cu cv cw cy cz de dj dk dm do dz ec ee eg er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw".split(" "));
 // Drapeaux vectoriels nets (flagcdn) ; sinon (ou en cas d'erreur) l'image du jeu
+FLAGOK.delete("vc");   // « vc » = Caraïbes (West Indies) dans le jeu : on garde son drapeau
 const flag = code => {
   const x = FLAGX[code] || (FLAGOK.has(code) ? code : null);
   const im = el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: x ? `https://flagcdn.com/${x}.svg` : `${BASE}/pics/flags/gradient/${code}.png` });
@@ -364,11 +362,14 @@ let clubs = [], managers = [], nations = [], winsList = [], values = [], vMissin
 const UK = { en: ["England", "Scotland", "Wales", "Northern Ireland"], fr: ["Angleterre", "Écosse", "Pays de Galles", "Irlande du Nord"],
   es: ["Inglaterra", "Escocia", "Gales", "Irlanda del Norte"], it: ["Inghilterra", "Scozia", "Galles", "Irlanda del Nord"],
   de: ["England", "Schottland", "Wales", "Nordirland"], pt: ["Inglaterra", "Escócia", "País de Gales", "Irlanda do Norte"] };
+const WI = { en: "West Indies", fr: "Caraïbes", es: "Indias Occidentales", it: "Indie Occidentali", de: "Westindische Inseln", pt: "Índias Ocidentais" };
 let dn = null, dnLang = "";
 function cname(code, fallback) {
   code = (code || "").toLowerCase();
-  const u = ["en", "sc", "wa", "ni"].indexOf(code);
+  const u = ["en", "ct", "wa", "rt"].indexOf(code);   // codes du jeu : Angleterre, Écosse, Pays de Galles, Irlande du Nord
   if (u >= 0) return UK[lang][u];
+  if (code === "vc") return WI[lang];                  // dans le jeu « vc » est l'équipe des Caraïbes (West Indies)
+  code = { cs: "rs", he: "ch" }[code] || code;         // Serbie, Suisse
   try {
     if (dnLang !== lang) { dn = new Intl.DisplayNames([LOCALE[lang]], { type: "region", fallback: "none" }); dnLang = lang; }
     return dn.of(code.toUpperCase()) || fallback || code.toUpperCase();
@@ -395,7 +396,7 @@ const HEAD = () => ({
   nations: ["#", "", t("h_country"), t("h_trophies"), t("h_last"), t("h_total")],
   values: ["#", "", "", t("h_club"), t("h_economy"), t("h_value")],
   managers: ["#", "", "", t("h_club"), t("d_mandates"), t("h_matches"), t("h_wins"), t("h_trophies")],
-  wins: ["#", t("h_country"), t("h_lastm"), t("h_form"), t("h_matches"), t("h_pct"), t("h_wins")],
+  wins: ["#", "", t("h_country"), t("h_lastm"), t("h_form"), t("h_matches"), t("h_pct"), t("h_wins")],
   history: [t("h_date"), t("h_season"), t("h_ranking"), "", t("h_event")]
 });
 
@@ -444,8 +445,8 @@ function rowWins(n) {
   const pct = n.pct.toLocaleString(LOCALE[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
   return podium(el("tr", {},
     el("td", { className: "n" }, badge(n.rank), move(n.move)),
-    el("td", { className: "cty" }, el("span", { className: "ctyin" }, flag(n.code),
-      el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name)))),
+    el("td", {}, flag(n.code)),
+    el("td", {}, el("a", { href: `${BASE}/national-teams/${n.code}/`, target: "_blank", rel: "noopener" }, cname(n.code, n.name))),
     el("td", {}, lastMatch(n)), el("td", {}, formPills(n)),
     el("td", {}, String(n.played)), el("td", {}, pct), el("td", { className: "tot" }, String(n.wins))), n.rank);
 }
