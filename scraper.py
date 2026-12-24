@@ -211,6 +211,14 @@ MANAGER_SEASON = 178
 OUT_MGR = ROOT / "docs" / "managers.json"
 
 
+def match_dict(mid, date, gh, ga, home, opp_href):
+    """Un match vu du pays : identifiant, date, victoire, score pour/contre, adversaire (code), résultat W/D/L."""
+    gf, gc = (gh, ga) if home else (ga, gh)
+    mo = re.search(r"/national-teams/([a-z0-9]+)/", opp_href)
+    return {"id": mid, "date": date, "win": gf > gc, "gf": gf, "ga": gc, "opp": mo.group(1) if mo else None,
+            "home": home, "res": "W" if gf > gc else ("L" if gf < gc else "D")}
+
+
 def parse_matches(html, code):
     """Matchs d'un pays avec date (AAAA-MM-JJ), identifiant, victoire éventuelle ; ordre : du plus ancien au plus récent."""
     soup = BeautifulSoup(html, "html.parser")
@@ -236,8 +244,8 @@ def parse_matches(html, code):
             if not (r and mid and h and a and day and me in (h["href"], a["href"])):
                 continue
             gh, ga = int(r.group(1)), int(r.group(2))
-            win = (gh > ga) if h["href"] == me else (ga > gh)
-            out.append({"id": int(mid.group(1)), "date": f"{year:04d}-{month:02d}-{day:02d}", "win": bool(win)})
+            out.append(match_dict(int(mid.group(1)), f"{year:04d}-{month:02d}-{day:02d}", gh, ga, h["href"] == me,
+                                  (a if h["href"] == me else h)["href"]))
     return out
 
 
@@ -327,8 +335,8 @@ def parse_recent(html, code, today):
             continue
         day, month = int(dm.group(1)), int(dm.group(2))
         gh, ga = int(r.group(1)), int(r.group(2))
-        out.append({"id": int(mid.group(1)), "date": f"{y - (month > mo):04d}-{month:02d}-{day:02d}",
-                    "win": bool((gh > ga) if h["href"] == me else (ga > gh))})
+        out.append(match_dict(int(mid.group(1)), f"{y - (month > mo):04d}-{month:02d}-{day:02d}", gh, ga,
+                              h["href"] == me, (a if h["href"] == me else h)["href"]))
     return out
 
 
@@ -597,14 +605,17 @@ def main():
                 extra = [m for m in recent if m["id"] not in hids]   # matchs trop récents pour l'historique
                 played += len(extra)
                 nwins += sum(m["win"] for m in extra)
+                allm = {m["id"]: m for m in parse_matches(hhtml, code)}
+                allm.update({m["id"]: m for m in recent})
+                latest = sorted(allm.values(), key=lambda m: (m["date"], m["id"]))[-5:]
                 if mcid:
-                    allm = {m["id"]: m for m in parse_matches(hhtml, code)}
-                    allm.update({m["id"]: m for m in recent})
                     track_manager(mgr, code, mcid, mname, sorted((m for m in allm.values() if m["date"] >= MANAGER_FIRST),
                                                                   key=lambda m: m["id"]), today_d, mcc)
                 if played:
                     WINS[code] = {"code": code, "name": COUNTRY_EN.get(code, name), "played": played, "wins": nwins,
-                                  "pct": round(100 * nwins / played, 1)}
+                                  "pct": round(100 * nwins / played, 1),
+                                  "form": [m["res"] for m in latest],
+                                  "last": ({k: latest[-1][k] for k in ("date", "opp", "gf", "ga", "home", "res")} if latest else None)}
                 for l in opp - seen:
                     seen.add(l)
                     queue.append(l)
@@ -719,7 +730,7 @@ def main():
     # Countries Wins : un pays dont l'historique est illisible garde sa dernière valeur
     old_w = {n["code"]: n for n in jload(OUT_WINS, {"nations": []})["nations"]}
     for code, o in old_w.items():
-        WINS.setdefault(code, {k: o[k] for k in ("code", "name", "played", "wins", "pct")})
+        WINS.setdefault(code, {k: o[k] for k in ("code", "name", "played", "wins", "pct", "form", "last") if k in o})
     ranked_w = sorted(WINS.values(), key=wins_key)
     rank_and_moves(ranked_w, old_w)
     if not old_w:  # premier calcul : pas de « NEW » pour tout le monde
