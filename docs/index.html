@@ -50,7 +50,7 @@ td.val{font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;text-al
 td.tot{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;text-align:center}
 img.logo{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto}
 img.t{width:22px;height:22px;object-fit:contain;vertical-align:middle}
-img.flag{width:38px;height:auto;display:block;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+img.flag{width:30px;height:auto;display:block;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 a{color:inherit;font-weight:600}
 .chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 7px;border-radius:99px;border:2px solid;color:var(--ink);white-space:nowrap}
 .k0{border-color:var(--c0)}.k1{border-color:var(--c1)}.k2{border-color:var(--c2)}.k3{border-color:var(--c3)}
@@ -92,7 +92,7 @@ td.cty{text-align:left}
 .ctyin{display:inline-flex;align-items:center;gap:10px}
 .ctyin img.flag{margin:0}
 .lm{display:flex;flex-direction:column;align-items:center;gap:2px}
-.lm img.flag{width:30px}
+.lm img.flag{width:26px}
 .lm small{font-size:.72rem;color:var(--mute);font-weight:600}
 .lm.rW b{color:var(--up)}.lm.rL b{color:var(--down)}.lm.rD b{color:var(--mute)}
 .form{display:flex;gap:4px;justify-content:center}
@@ -331,10 +331,14 @@ try { const saved = localStorage.getItem("fmu-lang"); if (LANGS[saved]) lang = s
 const t = k => (UI[k] || [k])[LCODES.indexOf(lang)] || UI[k][0];
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const FLAGX = { en: "gb-eng", sc: "gb-sct", wa: "gb-wls", ni: "gb-nir", ct: "es-ct" };
-// Drapeaux vectoriels nets (flagcdn) ; si un code est inconnu, on retombe sur l'image du jeu
+// Codes du jeu qui ne sont pas des codes de pays standard : Angleterre, Pays de Galles, Écosse, Irlande du Nord, Serbie, Suisse
+const FLAGX = { en: "gb-eng", wa: "gb-wls", ct: "gb-sct", rt: "gb-nir", cs: "rs", he: "ch" };
+// Pays pour lesquels un drapeau net existe ; les autres (régions Caraïbes, Océanie…) gardent le drapeau du jeu
+const FLAGOK = new Set("ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cd cf cg ch ci ck cl cm cn co cr cu cv cw cy cz de dj dk dm do dz ec ee eg er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg si sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw".split(" "));
+// Drapeaux vectoriels nets (flagcdn) ; sinon (ou en cas d'erreur) l'image du jeu
 const flag = code => {
-  const im = el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: `https://flagcdn.com/${FLAGX[code] || code}.svg` });
+  const x = FLAGX[code] || (FLAGOK.has(code) ? code : null);
+  const im = el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: x ? `https://flagcdn.com/${x}.svg` : `${BASE}/pics/flags/gradient/${code}.png` });
   im.onerror = () => { im.onerror = null; im.src = `${BASE}/pics/flags/gradient/${code}.png`; };
   return im;
 };
