@@ -763,10 +763,28 @@ def main():
     for i, r in enumerate(managers, 1):
         r["rank"] = i
         r["logo"] = (data.get(r["id"]) or VALUES.get(r["id"]) or {}).get("logo")
+    # Last Update : le club sélectionneur qui remporte un trophée avec son pays (mandat de la saison du trophée)
+    mgr_events = []
+    seen_nt = state.setdefault("nt_seen", {})
+    for code, lst in nt_trophies.items():
+        cur = {tuple(x) for x in lst}
+        if code in seen_nt:
+            for season, label in sorted(cur - {tuple(x) for x in seen_nt[code]}):
+                mands = [m for m in mgr.get(code, {}).get("mandates", []) if m["season"] <= season]
+                if not mands:
+                    continue
+                md = mands[-1]
+                logo = (data.get(md["club"]) or VALUES.get(md["club"]) or {}).get("logo") or ""
+                cname_ = COUNTRY_EN.get(code, code.upper())
+                mgr_events.append(EV("Countries Managers", "mgrwin", {"n": md["name"], "t": label, "s": season, "y": code, "z": cname_},
+                                     f"Congratulations to {md['name']} who wins the {label} S{season} with {cname_}",
+                                     {"id": md["club"], "logo": logo}))
+        seen_nt[code] = sorted([list(x) for x in cur | {tuple(x) for x in seen_nt.get(code, [])}])
+    STATE.write_text(json.dumps(state), encoding="utf-8")   # (nt_seen mis à jour)
     today = datetime.now(timezone.utc).date().isoformat()
     events = (diff_events(old, {c["id"]: c for c in ranked}, "Clubs Trophies", bool(old), removed)
               + diff_events(old_nt, {n["code"]: n for n in ranked_nt}, "Countries Trophies", bool(old_nt))
-              + value_events + wins_events)
+              + value_events + wins_events + mgr_events)
     hist = jload(OUT_HIST, {"events": []})["events"]
     new_ev = [{"date": today, "season": SEASON, "ranking": r, "text": t, "ref": ref} for r, t, ref in events]
     for e in new_ev:
