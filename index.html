@@ -528,7 +528,7 @@ const shortDate = iso => new Date(iso + "T12:00:00").toLocaleDateString(LOCALE[l
 function lastMatch(n) {
   const l = n.last;
   if (!l) return "";
-  return el("div", { className: "lm r" + l.res, title: `${shortDate(l.date)} · ${l.home ? "" : "@ "}${l.opp ? cname(l.opp, l.opp.toUpperCase()) : ""} ${l.gf}-${l.ga}` },
+  return el("div", { className: "lm r" + l.res, title: shortDate(l.date) + " - " + (l.opp ? cname(l.opp, l.opp.toUpperCase()) : "") + " " + l.gf + "-" + l.ga },
     l.opp ? flag(l.opp) : "", el("b", {}, `${l.gf} - ${l.ga}`), el("small", {}, shortDate(l.date)));
 }
 const formPills = n => el("div", { className: "form" }, ...(n.form || []).map(r => el("span", { className: "fp r" + r }, resLetter(r))));
