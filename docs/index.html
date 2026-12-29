@@ -208,6 +208,47 @@ section.swap .hc:nth-child(2){animation-delay:.05s}section.swap .hc:nth-child(3)
 .hn .vh .vn{margin-left:6px;font-size:.7rem;padding:0 7px;border-radius:99px;background:#e0a800;color:#1a1400}
 .vline{margin:14px 0 0;text-align:center;font:.8rem system-ui,sans-serif;color:var(--mute)}
 .vline button{font:inherit;color:inherit;background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline}
+
+/* ===== Animations 2 ===== */
+:root{interpolate-size:allow-keywords}
+@media (hover:hover){
+  #rows tr{transition:transform .18s ease,filter .18s ease}
+  .t-history #rows tr:hover{transform:none;filter:none}
+  #rows tr:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.16));position:relative;z-index:1}
+  #rows img.logo,#rows img.flag{transition:transform .18s ease}
+  #rows tr:hover img.logo,#rows tr:hover img.flag{transform:scale(1.14)}
+  .t-history #rows tr:hover img.flag,.t-history #rows tr:hover img.logo{transform:none}
+  .lm img.flag,.lm:hover img.flag{transform:none!important}
+}
+details.td summary::after,details.td[open] summary::after{content:"▾";display:inline-block;margin-left:.35em;transition:transform .25s ease}
+details.td[open] summary::after{transform:rotate(180deg)}
+details.td::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .3s ease,opacity .3s ease,content-visibility .3s allow-discrete}
+details.td[open]::details-content{block-size:auto;opacity:1}
+.ball{display:inline-block;cursor:pointer;margin-left:6px;animation:ballin 1.4s cubic-bezier(.2,.7,.3,1) both;transform-origin:50% 55%}
+.ball.hop{animation:ballhop .7s ease-out}
+h1:hover .ball{animation:ballhop .7s ease-out}
+@keyframes ballin{0%{transform:translateX(110px) rotate(720deg);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes ballhop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(160deg)}55%{transform:translateY(0) rotate(250deg)}72%{transform:translateY(-5px) rotate(300deg)}100%{transform:translateY(0) rotate(360deg)}}
+#totop:not([hidden]){animation:topin .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes topin{from{transform:translateY(24px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+#totop span{display:inline-block;transition:transform .2s ease}
+#totop:hover span{transform:translateY(-3px)}
+#theme.spin{animation:themespin .55s ease-out}
+@keyframes themespin{from{transform:rotate(-200deg) scale(.4);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  html.theming *,html.theming *::before,html.theming *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease!important}
+}
+main.langswap{animation:langfade .4s ease-out}
+@keyframes langfade{from{opacity:.15}to{opacity:1}}
+.menu .ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:var(--ink);z-index:0;pointer-events:none}
+.menu .ind.ready{transition:transform .3s cubic-bezier(.4,.1,.2,1),width .3s ease,height .3s ease}
+.menu button{position:relative;z-index:1;transition:color .25s}
+.menu button[aria-pressed=true]{background:none!important}
+@media(max-width:700px){.menu{position:relative}.menu .ind{border-radius:99px}}
+#q{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;transform-origin:left center}
+#q:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent);transform:scaleX(1.012)}
+@media(max-width:700px){h1{white-space:nowrap;font-size:1.35rem}.ball{font-size:1rem;margin-left:4px}}
+@media (prefers-reduced-motion:reduce){.ball{animation:none}#rows tr:hover{transform:none}}
 /* ===== Bandeau ===== */
 #tick{position:fixed;left:0;right:0;bottom:0;height:38px;z-index:14;display:flex;align-items:center;background:var(--ink);color:var(--bg);font:600 .9rem system-ui,sans-serif;overflow:hidden;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
 #tick[hidden]{display:none}
@@ -234,7 +275,7 @@ html.hasTick #totop{bottom:52px}
 <body>
 <main>
 <div class="top">
-  <h1>FMU Rankings</h1>
+  <h1>FMU Rankings<span class="ball" id="ball" role="img" aria-label="football">⚽</span></h1>
   <div class="tools">
   <button type="button" id="theme" class="tb" aria-label="Theme"></button>
   <div id="lang" class="lb">
@@ -246,6 +287,7 @@ html.hasTick #totop{bottom:52px}
 <p class="sub" id="sub">Loading…</p>
 <div class="layout">
   <nav class="menu" aria-label="Rankings">
+    <span class="ind" id="ind"></span>
     <button id="b-home" aria-pressed="true" data-i18n="m_home">Home</button>
     <button id="b-history" aria-pressed="false" data-i18n="m_history">Last Update</button>
     <p class="grp" data-i18n="g_rankings">Rankings</p>
@@ -274,7 +316,7 @@ html.hasTick #totop{bottom:52px}
 <p class="vline" id="vline"></p>
 </main>
 <div id="tick" hidden></div>
-<button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden><span>↑</span></button>
 <script>
 const BASE = "https://footballmanagementultra.com";
 const LANGS = { en: "English", fr: "Français", es: "Español", it: "Italiano", de: "Deutsch", pt: "Português" };
@@ -534,7 +576,7 @@ function swap() {
   sec.classList.remove("swap"); void sec.offsetWidth; sec.classList.add("swap");
   clearTimeout(swapTimer); swapTimer = setTimeout(() => sec.classList.remove("swap"), 1000);
 }
-const setTab = k => { tab = k; window.scrollTo(0, 0); render(); swap(); };
+const setTab = k => { tab = k; window.scrollTo(0, 0); render(); swap(); moveInd(true); };
 let clubs = [], managers = [], nations = [], winsList = [], values = [], vMissing = [], events = [], tab = "home", updated = "", loaded = false;
 
 // Country names in the visitor's language (built into browsers); British nations and fallbacks by hand
@@ -763,6 +805,24 @@ function setupAbout() {
   document.getElementById("contact").hidden = false;
 }
 
+
+// Indicateur glissant du menu
+const indEl = document.getElementById("ind");
+function moveInd(scroll) {
+  const b = document.querySelector(".menu button[aria-pressed=true]");
+  if (!b || !b.offsetWidth) return;
+  indEl.style.width = b.offsetWidth + "px"; indEl.style.height = b.offsetHeight + "px";
+  indEl.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  if (!indEl.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => indEl.classList.add("ready")));
+  const m = b.parentElement;
+  if (scroll && m.scrollWidth > m.clientWidth) m.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
+}
+addEventListener("resize", () => moveInd());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveInd());
+const ballEl = document.getElementById("ball");
+ballEl.onclick = () => { ballEl.classList.remove("hop"); void ballEl.offsetWidth; ballEl.classList.add("hop"); };
+const replay = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
+
 function render() {
   document.documentElement.lang = lang;
   for (const el_ of document.querySelectorAll("[data-i18n]")) el_.textContent = t(el_.dataset.i18n);
@@ -779,6 +839,7 @@ function render() {
   document.getElementById("patch").hidden = !isPatch;
   document.getElementById("home").hidden = !isHome || !loaded;
   for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "patch", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
+  moveInd();
   if (isPatch) { try { localStorage.setItem("fmu-patch", PATCH_V); } catch (e) {} }
   document.getElementById("b-patch").classList.toggle("unread", !patchSeen());
   vlineUI();
@@ -809,7 +870,7 @@ function langUI() {
   llist.replaceChildren(...Object.entries(LANGS).map(([k, v]) => {
     const li = el("li", { role: "option", tabIndex: 0 }, lflag(k), v);
     li.setAttribute("aria-selected", k === lang);
-    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); buildTicker(); lbtn.focus(); };
+    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); buildTicker(); moveInd(); replay(document.querySelector("main"), "langswap"); lbtn.focus(); };
     li.onclick = pick;
     li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } else if (e.key === "Escape") { llist.hidden = true; lbtn.focus(); } };
     return li;
@@ -822,7 +883,9 @@ const themeBtn = document.getElementById("theme");
 const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 function themeUI() { const d = isDark(); themeBtn.textContent = d ? "🌙" : "☀️"; themeBtn.title = themeBtn.ariaLabel = t(d ? "th_light" : "th_dark"); }
 try { const th = localStorage.getItem("fmu-theme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {}
-themeBtn.onclick = () => { const n = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("fmu-theme", n); } catch (e) {} themeUI(); };
+themeBtn.onclick = () => { const n = isDark() ? "light" : "dark";
+  const root = document.documentElement; root.classList.add("theming"); setTimeout(() => root.classList.remove("theming"), 600);
+  root.dataset.theme = n; try { localStorage.setItem("fmu-theme", n); } catch (e) {} themeUI(); replay(themeBtn, "spin"); };
 themeUI();
 const top_ = document.getElementById("totop");
 top_.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
