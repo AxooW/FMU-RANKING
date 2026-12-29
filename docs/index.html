@@ -610,7 +610,7 @@ const FLAGOK = new Set("ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be
 FLAGOK.delete("vc");   // « vc » = Caraïbes (West Indies) dans le jeu : on garde son drapeau
 const flag = code => {
   const x = FLAGX[code] || (FLAGOK.has(code) ? code : null);
-  const im = el("img", { className: "flag", alt: code.toUpperCase(), title: code.toUpperCase(), loading: "lazy", src: x ? `https://flagcdn.com/${x}.svg` : `${BASE}/pics/flags/gradient/${code}.png` });
+  const im = el("img", { className: "flag", alt: cname(code, code.toUpperCase()), title: cname(code, code.toUpperCase()), loading: "lazy", src: x ? `https://flagcdn.com/${x}.svg` : `${BASE}/pics/flags/gradient/${code}.png` });
   im.onerror = () => { im.onerror = null; im.src = `${BASE}/pics/flags/gradient/${code}.png`; };
   return im;
 };
