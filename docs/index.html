@@ -118,6 +118,9 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 .qrow .tb{white-space:nowrap;font:inherit;font-size:.95rem;font-weight:700;padding:6px 16px;border:2px solid #e0a800;background:rgba(224,168,0,.16);color:var(--ink)}
 #cont{flex:none;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit;cursor:pointer;max-width:200px}
 #cont:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent)}
+#cont{font-weight:700}
+#cont option{font-weight:400}
+#cont option[value=all]{font-weight:700}
 #cont.on{border-color:var(--c1);font-weight:600}
 #cont[hidden]{display:none}
 @media(max-width:700px){.qrow{flex-wrap:wrap}#q{flex:1 1 100%}#cont{flex:1 1 0;min-width:0;max-width:none}}
@@ -309,7 +312,8 @@ const UI = {
   h_news: ["Site news", "Nouveautés du site", "Novedades del sitio", "Novità del sito", "Neues auf der Seite", "Novidades do site"],
   c_all: ["All continents", "Tous les continents", "Todos los continentes", "Tutti i continenti", "Alle Kontinente", "Todos os continentes"],
   c_eu: ["Europe", "Europe", "Europa", "Europa", "Europa", "Europa"],
-  c_am: ["Americas", "Amériques", "América", "America", "Amerika", "América"],
+  c_na: ["North America", "Amérique du Nord", "América del Norte", "America del Nord", "Nordamerika", "América do Norte"],
+  c_sa: ["South America", "Amérique du Sud", "América del Sur", "America del Sud", "Südamerika", "América do Sul"],
   c_af: ["Africa", "Afrique", "África", "Africa", "Afrika", "África"],
   c_as: ["Asia", "Asie", "Asia", "Asia", "Asien", "Ásia"],
   c_oc: ["Oceania", "Océanie", "Oceanía", "Oceania", "Ozeanien", "Oceânia"],
@@ -598,11 +602,12 @@ try { FAV = new Set(JSON.parse(localStorage.getItem("fmu-fav") || "[]")); } catc
 
 // Continents par code pays du jeu (les codes absents n'apparaissent que dans « Tous les continents »)
 const CONT_LISTS = {
-  eu: "ad al am at ax az ba be bg by ch ct cs cy cz de dk ee en es fi fo fr gb ge gg gi gr he hr hu ie im is it je kz li lt lu lv mc md me mk mt nl no pl pt ro rs ru rt se si sj sk sm tr ua va wa xk il",
-  am: "ag ai ar aw bb bl bm bo bq br bs bz ca cl co cr cu cw dm do ec fk gd gf gl gp gt gy hn ht jm kn ky lc mf mq ms mx ni pa pe pm pr py sr sv sx tc tt us uy vc ve vg vi",
-  af: "ac ao bf bi bj bw cd cf cg ci cm cv dj dz ea eg eh er et ga gh gm gn gq gw ic ke km lr ls ly ma mg ml mr mu mw mz na ne ng re rw sc sd sh sl sn so ss st sz ta td tg tn tz ug yt za zm zw",
-  as: "ae af bd bh bn bt cn hk id in iq ir jo jp kg kh kp kr kw la lb lk mm mn mo mv my np om ph pk ps qa sa sg sy th tj tl tm tw uz vn ye",
-  oc: "as au ck cc cx fj fm gu ki mh mp nc nf nr nu nz pf pg pn pw qo sb tk to tv um vu wf ws"
+  eu: "al de ad en am at az be by ba bg cy hr dk ct es ee fi fr gr ge hu fo ie rt is il it kz lv lt lu mk mt md me no wa nl pl pt ro ru sm cs sk si he se cz tr ua",
+  na: "bz ca vc cr cu us gt hn jm mx pa pr do sv tt",
+  sa: "ar bo br cl co ec py pe uy ve",
+  as: "af sa bh bd bn cn kr ae hk in id iq ir jp jo kw lb my np om pk ph qa sg sy tw th vn",
+  oc: "au fj nz qo",
+  af: "za dz ao bw cm ci eg gh ly ma ng ps sn td tn"
 };
 const CONT = {};
 for (const k in CONT_LISTS) for (const c of CONT_LISTS[k].split(" ")) CONT[c] = k;
@@ -610,7 +615,7 @@ let cont = "all";
 const contOf = (tb, x) => CONT[String((tb === "clubs" || tb === "values") ? x.country : (tb === "managers") ? x.cc : x.code || "").toLowerCase()];
 function contUI() {
   const sel = document.getElementById("cont");
-  sel.replaceChildren(...["all", "eu", "am", "af", "as", "oc"].map(k => { const o = el("option", { value: k }, t("c_" + k)); o.selected = k === cont; return o; }));
+  sel.replaceChildren(...["all", "eu", "na", "sa", "af", "as", "oc"].map(k => { const o = el("option", { value: k }, t("c_" + k)); o.selected = k === cont; return o; }));
   sel.setAttribute("aria-label", t("c_all"));
   sel.classList.toggle("on", cont !== "all");
 }
@@ -716,7 +721,7 @@ const rowEvent = e => el("tr", {},
 // Patch Notes : ajouter une entrée EN HAUT à chaque mise à jour du site (d = date ISO, facultative)
 const PATCH = [
   { v: "1.8", d: "2026-12-29", n: [
-    ["New <b>continent filter</b> on every ranking, between the search bar and Favorites: Europe, Americas, Africa, Asia or Oceania. Ranks are recalculated inside the chosen continent.", "Nouveau <b>filtre par continent</b> sur chaque classement, entre la barre de recherche et Favoris : Europe, Amériques, Afrique, Asie ou Océanie. Les rangs sont recalculés dans le continent choisi.", "Nuevo <b>filtro por continente</b> en cada clasificación, entre la barra de búsqueda y Favoritos: Europa, América, África, Asia u Oceanía. Los puestos se recalculan dentro del continente elegido.", "Nuovo <b>filtro per continente</b> in ogni classifica, tra la barra di ricerca e Preferiti: Europa, America, Africa, Asia od Oceania. Le posizioni sono ricalcolate all'interno del continente scelto.", "Neuer <b>Kontinent-Filter</b> in jeder Rangliste, zwischen Suchleiste und Favoriten: Europa, Amerika, Afrika, Asien oder Ozeanien. Die Plätze werden innerhalb des gewählten Kontinents neu berechnet.", "Novo <b>filtro por continente</b> em cada ranking, entre a barra de pesquisa e Favoritos: Europa, América, África, Ásia ou Oceânia. As posições são recalculadas dentro do continente escolhido."]] },
+    ["New <b>continent filter</b> on every ranking, between the search bar and Favorites: Europe, North America, South America, Africa, Asia or Oceania (same split as the game). Ranks are recalculated inside the chosen continent.", "Nouveau <b>filtre par continent</b> sur chaque classement, entre la barre de recherche et Favoris : Europe, Amérique du Nord, Amérique du Sud, Afrique, Asie ou Océanie (même découpage que le jeu). Les rangs sont recalculés dans le continent choisi.", "Nuevo <b>filtro por continente</b> en cada clasificación, entre la barra de búsqueda y Favoritos: Europa, América del Norte, América del Sur, África, Asia u Oceanía (la misma división que el juego). Los puestos se recalculan dentro del continente elegido.", "Nuovo <b>filtro per continente</b> in ogni classifica, tra la barra di ricerca e Preferiti: Europa, America del Nord, America del Sud, Africa, Asia od Oceania (la stessa suddivisione del gioco). Le posizioni sono ricalcolate all'interno del continente scelto.", "Neuer <b>Kontinent-Filter</b> in jeder Rangliste, zwischen Suchleiste und Favoriten: Europa, Nordamerika, Südamerika, Afrika, Asien oder Ozeanien (gleiche Einteilung wie im Spiel). Die Plätze werden innerhalb des gewählten Kontinents neu berechnet.", "Novo <b>filtro por continente</b> em cada ranking, entre a barra de pesquisa e Favoritos: Europa, América do Norte, América do Sul, África, Ásia ou Oceânia (a mesma divisão do jogo). As posições são recalculadas dentro do continente escolhido."]] },
   { v: "1.7", d: "2026-12-29", n: [
     ["New <b>Patch Notes</b> page: the history of every site update.", "Nouvelle page <b>Patch Notes</b> : l'historique de toutes les mises à jour du site.", "Nueva página <b>Patch Notes</b>: el historial de todas las actualizaciones del sitio.", "Nuova pagina <b>Patch Notes</b>: la cronologia di tutti gli aggiornamenti del sito.", "Neue Seite <b>Patch Notes</b>: der Verlauf aller Aktualisierungen der Seite.", "Nova página <b>Patch Notes</b>: o histórico de todas as atualizações do site."],
     ["Animations: shine on the medals, glow on the #1 row, animated favorite star, NEW badge and arrows, smooth tab transitions.", "Animations : reflets sur les médailles, lueur sur la ligne du n°1, étoile des favoris animée, badge NOUVEAU et flèches animés, transitions entre onglets.", "Animaciones: destellos en las medallas, brillo en la fila n.º 1, estrella de favoritos animada, insignia NUEVO y flechas animadas, transiciones entre pestañas.", "Animazioni: riflessi sulle medaglie, bagliore sulla riga n. 1, stella dei preferiti animata, badge NUOVO e frecce animate, transizioni tra le schede.", "Animationen: Glanz auf den Medaillen, Leuchten in der Zeile von Platz 1, animierter Favoriten-Stern, NEU-Badge und Pfeile, weiche Tab-Übergänge.", "Animações: reflexos nas medalhas, brilho na linha n.º 1, estrela de favoritos animada, selo NOVO e setas animadas, transições entre separadores."],
