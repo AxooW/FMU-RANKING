@@ -579,6 +579,20 @@ const ECO = [
 // À personnaliser : ton club (identifiant du lien /club/XXXX/) et l'heure UTC du cron de update.yml
 // Clé publique Web3Forms (https://web3forms.com) : vide = mode test, rien n'est envoyé
 const FEEDBACK_KEY = "4cbe564d-fe70-497b-ac53-305ae9d429b2";
+// Compteur de visites (GoatCounter : gratuit, sans cookies, aucune donnée personnelle). Vide = désactivé.
+const GC_CODE = "fmuranking";
+function gcLoad() {
+  if (!GC_CODE) return;
+  window.goatcounter = { no_onload: true, allow_local: false };
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = "https://" + GC_CODE + ".goatcounter.com/count";
+  sc.onload = () => gcTrack("home");
+  document.head.appendChild(sc);
+}
+function gcTrack(page) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/" + page, title: page }); } catch (e) {}
+}
 const ABOUT = { clubId: "28804162", clubName: "FC Nordsjælland" };
 const UPDATE_UTC = "05:23";
 
@@ -622,7 +636,8 @@ function swap() {
   sec.classList.remove("swap"); void sec.offsetWidth; sec.classList.add("swap");
   clearTimeout(swapTimer); swapTimer = setTimeout(() => sec.classList.remove("swap"), 1000);
 }
-const setTab = k => { tab = k; window.scrollTo(0, 0); render(); swap(); moveInd(true); };
+const setTab = k => { gcTrack(k); tab = k; window.scrollTo(0, 0); render(); swap(); moveInd(true); };
+gcLoad();
 let clubs = [], managers = [], nations = [], winsList = [], values = [], vMissing = [], events = [], tab = "home", updated = "", loaded = false;
 
 // Country names in the visitor's language (built into browsers); British nations and fallbacks by hand
