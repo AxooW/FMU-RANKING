@@ -234,27 +234,7 @@ main.langswap{animation:langfade .4s ease-out}
 @media(max-width:700px){.menu{position:relative}.menu .ind{border-radius:99px}}
 #q{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;transform-origin:left center}
 #q:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent);transform:scaleX(1.012)}
-@media(max-width:700px){h1{white-space:nowrap;font-size:1.35rem}@media (prefers-reduced-motion:reduce){/* ===== Bandeau ===== */
-#tick{position:fixed;left:0;right:0;bottom:0;height:38px;z-index:14;display:flex;align-items:center;background:var(--ink);color:var(--bg);font:600 .9rem system-ui,sans-serif;overflow:hidden;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
-#tick[hidden]{display:none}
-#tick .tk-win{flex:1;overflow:hidden;white-space:nowrap;position:relative;height:100%;display:flex;align-items:center}
-#tick .tk-track{display:inline-block;white-space:nowrap;padding-left:100%;animation:tick linear infinite;will-change:transform}
-#tick:hover .tk-track,#tick.hold .tk-track{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(-100%)}}
-#tick button.it{font:inherit;color:inherit;background:none;border:0;padding:0 10px;cursor:pointer;white-space:nowrap}
-#tick button.it:hover{text-decoration:underline}
-#tick button.it b{color:#e0a800;margin-right:4px}
-#tick .sep{opacity:.4}
-#tick .tk-x{flex:none;width:38px;height:38px;border:0;background:rgba(128,128,128,.25);color:inherit;font-size:1.1rem;cursor:pointer}
-#tick .tk-x:hover{background:rgba(128,128,128,.5)}
-#tick.calm .tk-track{animation:none;padding:0;width:100%;text-align:center;transition:opacity .35s}
-#tick.calm .tk-track.out{opacity:0}
-#tick.calm .tk-win{justify-content:center}
-#tick.calm button.it{white-space:normal;line-height:1.15;font-size:.82rem}
-body.hasTick{padding-bottom:46px}
-html.hasTick #totop{bottom:52px}
-@media(max-width:700px){html.hasTick #totop{bottom:50px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){h1{white-space:nowrap;font-size:1.35rem}@media (prefers-reduced-motion:reduce){@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -300,7 +280,6 @@ html.hasTick #totop{bottom:52px}
 </div>
 <p class="vline" id="vline"></p>
 </main>
-<div id="tick" hidden></div>
 <button id="totop" type="button" aria-label="Back to top" title="Back to top" hidden><span>↑</span></button>
 <script>
 const BASE = "https://footballmanagementultra.com";
@@ -322,14 +301,6 @@ const UI = {
   m_patch: ["Patch Notes", "Patch Notes", "Patch Notes", "Patch Notes", "Patch Notes", "Patch Notes"],
   p_intro: ["What's new on the site, version by version.", "Les nouveautés du site, version par version.", "Las novedades del sitio, versión a versión.", "Le novità del sito, versione per versione.", "Das Neueste von der Seite, Version für Version.", "As novidades do site, versão a versão."],
   h_news: ["Site news", "Nouveautés du site", "Novedades del sitio", "Novità del sito", "Neues auf der Seite", "Novidades do site"],
-  tk_close: ["Close the banner", "Fermer le bandeau", "Cerrar la banda", "Chiudi la fascia", "Laufband schließen", "Fechar a faixa"],
-  tk_show: ["Show the banner", "Afficher le bandeau", "Mostrar la banda", "Mostra la fascia", "Laufband anzeigen", "Mostrar a faixa"],
-  tk_clubs: ["{a} leads with {n} trophies, {g}", "{a} mène avec {n} trophées, {g}", "{a} lidera con {n} trofeos, {g}", "{a} guida con {n} trofei, {g}", "{a} führt mit {n} Titeln, {g}", "{a} lidera com {n} troféus, {g}"],
-  tk_values: ["{a} is the richest club: {n}", "{a} est le club le plus riche : {n}", "{a} es el club más rico: {n}", "{a} è il club più ricco: {n}", "{a} ist der reichste Verein: {n}", "{a} é o clube mais rico: {n}"],
-  tk_wins: ["{a} leads with {w} wins in {m} matches ({p} win rate)", "{a} mène avec {w} victoires en {m} matchs ({p} de victoires)", "{a} lidera con {w} victorias en {m} partidos ({p} de victorias)", "{a} guida con {w} vittorie in {m} partite ({p} di vittorie)", "{a} führt mit {w} Siegen in {m} Spielen ({p} Siegquote)", "{a} lidera com {w} vitórias em {m} jogos ({p} de vitórias)"],
-  tk_mgr: ["{a} leads the managers with {n} trophies and {w} wins in {m} matches", "{a} est en tête des sélectionneurs avec {n} trophées et {w} victoires en {m} matchs", "{a} lidera a los seleccionadores con {n} trofeos y {w} victorias en {m} partidos", "{a} guida i selezionatori con {n} trofei e {w} vittorie in {m} partite", "{a} führt die Nationaltrainer an: {n} Titel und {w} Siege in {m} Spielen", "{a} lidera os selecionadores com {n} troféus e {w} vitórias em {m} jogos"],
-  tk_ahead: ["{d} ahead of {b}", "{d} d'avance sur {b}", "{d} de ventaja sobre {b}", "{d} di vantaggio su {b}", "{d} vor {b}", "{d} de avanço sobre {b}"],
-  tk_tied: ["tied with {b}", "à égalité avec {b}", "empatado con {b}", "in parità con {b}", "punktgleich mit {b}", "empatado com {b}"],
   m_home: ["Home", "Accueil", "Inicio", "Home", "Startseite", "Início"],
   h_seeall: ["Full ranking", "Classement complet", "Clasificación completa", "Classifica completa", "Ganze Rangliste", "Classificação completa"],
   home_latest: ["Latest updates", "Dernières mises à jour", "Últimas novedades", "Ultimi aggiornamenti", "Neueste Updates", "Últimas atualizações"],
@@ -715,7 +686,6 @@ const rowEvent = e => el("tr", {},
 const PATCH = [
   { v: "1.7", d: "2026-12-29", n: [
     ["New <b>Patch Notes</b> page: the history of every site update.", "Nouvelle page <b>Patch Notes</b> : l'historique de toutes les mises à jour du site.", "Nueva página <b>Patch Notes</b>: el historial de todas las actualizaciones del sitio.", "Nuova pagina <b>Patch Notes</b>: la cronologia di tutti gli aggiornamenti del sito.", "Neue Seite <b>Patch Notes</b>: der Verlauf aller Aktualisierungen der Seite.", "Nova página <b>Patch Notes</b>: o histórico de todas as atualizações do site."],
-    ["Scrolling banner at the bottom: the leader of each ranking and a random line from the latest update. Hover to pause, click to open the ranking, × to close.", "Bandeau défilant en bas de l'écran : le premier de chaque classement et une ligne au hasard de la dernière mise à jour. Survol pour mettre en pause, clic pour ouvrir le classement, × pour fermer.", "Banda desplazable abajo: el líder de cada clasificación y una línea al azar de la última actualización. Pasa el ratón para pausar, haz clic para abrir la clasificación, × para cerrar.", "Fascia scorrevole in basso: il primo di ogni classifica e una riga a caso dell'ultimo aggiornamento. Passa il mouse per fermarla, clic per aprire la classifica, × per chiuderla.", "Laufband unten: der Erste jeder Rangliste und eine zufällige Zeile der letzten Aktualisierung. Mit der Maus anhalten, anklicken öffnet die Rangliste, × schließt es.", "Faixa deslizante em baixo: o primeiro de cada ranking e uma linha aleatória da última atualização. Passe o rato para pausar, clique para abrir o ranking, × para fechar."],
     ["Animations: shine on the medals, glow on the #1 row, animated favorite star, NEW badge and arrows, smooth tab transitions.", "Animations : reflets sur les médailles, lueur sur la ligne du n°1, étoile des favoris animée, badge NOUVEAU et flèches animés, transitions entre onglets.", "Animaciones: destellos en las medallas, brillo en la fila n.º 1, estrella de favoritos animada, insignia NUEVO y flechas animadas, transiciones entre pestañas.", "Animazioni: riflessi sulle medaglie, bagliore sulla riga n. 1, stella dei preferiti animata, badge NUOVO e frecce animate, transizioni tra le schede.", "Animationen: Glanz auf den Medaillen, Leuchten in der Zeile von Platz 1, animierter Favoriten-Stern, NEU-Badge und Pfeile, weiche Tab-Übergänge.", "Animações: reflexos nas medalhas, brilho na linha n.º 1, estrela de favoritos animada, selo NOVO e setas animadas, transições entre separadores."],
     ["Cleaner loading screen, and the “Trophy details” bubble fixed in French.", "Écran de chargement plus propre, et bulle « Détails des trophées » corrigée en français.", "Pantalla de carga más limpia y burbuja «Detalle de trofeos» corregida en francés.", "Schermata di caricamento più pulita e fumetto «Dettaglio dei trofei» corretto in francese.", "Saubererer Ladebildschirm und die Blase „Titel im Detail“ auf Französisch korrigiert.", "Ecrã de carregamento mais limpo e balão «Detalhes dos troféus» corrigido em francês."],
     ["About: updates usually run between 1 pm and 3 pm (French time), and a club's very first trophy appears from the next season.", "À propos : mises à jour en règle générale entre 13 h et 15 h (heure de France), et le tout premier trophée d'un club apparaît à partir de la saison suivante.", "Acerca de: las actualizaciones suelen hacerse entre las 13:00 y las 15:00 (hora de Francia) y el primer trofeo de un club aparece a partir de la temporada siguiente.", "Info: gli aggiornamenti avvengono di norma tra le 13:00 e le 15:00 (ora francese) e il primo trofeo di un club compare dalla stagione successiva.", "Info: Aktualisierungen laufen in der Regel zwischen 13 und 15 Uhr (französische Zeit); der allererste Titel eines Vereins erscheint ab der nächsten Saison.", "Sobre: as atualizações costumam ocorrer entre as 13h00 e as 15h00 (hora de França) e o primeiro troféu de um clube aparece a partir da época seguinte."]] },
@@ -853,7 +823,7 @@ function langUI() {
   llist.replaceChildren(...Object.entries(LANGS).map(([k, v]) => {
     const li = el("li", { role: "option", tabIndex: 0 }, lflag(k), v);
     li.setAttribute("aria-selected", k === lang);
-    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); buildTicker(); moveInd(); replay(document.querySelector("main"), "langswap"); lbtn.focus(); };
+    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); moveInd(); replay(document.querySelector("main"), "langswap"); lbtn.focus(); };
     li.onclick = pick;
     li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } else if (e.key === "Escape") { llist.hidden = true; lbtn.focus(); } };
     return li;
@@ -873,85 +843,14 @@ themeUI();
 const top_ = document.getElementById("totop");
 top_.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 addEventListener("scroll", () => { top_.hidden = scrollY < 300; }, { passive: true });
-// ===== Bandeau défilant + ligne de version =====
-const tickEl = document.getElementById("tick");
-const tkOff = () => { try { return localStorage.getItem("fmu-tick") === "off"; } catch (e) { return false; } };
-const fillT = (k, p) => t(k).replace(/\{(\w)\}/g, (m, c) => p[c] !== undefined ? p[c] : m);
-let tkTimer = 0, tkIdx = 0;
-function tkGap(list, key) {
-  const a = list[0], b = list[1];
-  if (!b) return "";
-  const d = a[key] - b[key], bn = b.code ? cname(b.code, b.name) : b.name;
-  return d > 0 ? fillT("tk_ahead", { d, b: bn }) : fillT("tk_tied", { b: bn });
-}
-function tkItems() {
-  const nm = x => x.code ? cname(x.code, x.name) : x.name;
-  const out = [];
-  const push = (tb, label, emoji, text) => out.push({ tb, label, emoji, text });
-  if (clubs[0]) push("clubs", rankLabel("Clubs Trophies"), "🏆", fillT("tk_clubs", { a: nm(clubs[0]), n: clubs[0].total, g: tkGap(clubs, "total") }));
-  if (values[0]) push("values", rankLabel("Clubs Value"), "💰", fillT("tk_values", { a: nm(values[0]), n: values[0].value }));
-  if (nations[0]) push("nations", rankLabel("Countries Trophies"), "🌍", fillT("tk_clubs", { a: nm(nations[0]), n: nations[0].total, g: tkGap(nations, "total") }));
-  if (winsList[0]) push("wins", rankLabel("Countries Wins"), "⚽", fillT("tk_wins", { a: nm(winsList[0]), w: winsList[0].wins, m: winsList[0].played, p: winsList[0].pct.toLocaleString(LOCALE[lang], { maximumFractionDigits: 1 }) + " %" }));
-  if (managers[0]) push("managers", rankLabel("Countries Managers"), "🎽", fillT("tk_mgr", { a: nm(managers[0]), n: managers[0].trophies, w: managers[0].wins, m: managers[0].played }));
-  return out;
-}
-function tkRandomEvent() {
-  if (!events.length) return null;
-  const day = events[0].date, pool = events.filter(e => e.date === day);
-  const e = pool[Math.floor(Math.random() * pool.length)];
-  return { tb: "history", label: t("m_history"), emoji: "🔔", text: evText(e) };
-}
-const tkBtn = it => { const b = el("button", { type: "button", className: "it" }, el("b", {}, it.emoji + " " + it.label), it.text); b.onclick = () => setTab(it.tb); return b; };
-function buildTicker() {
-  clearInterval(tkTimer);
-  const on = loaded && !tkOff();
-  tickEl.hidden = !on;
-  document.documentElement.classList.toggle("hasTick", on);
-  document.body.classList.toggle("hasTick", on);
-  vlineUI();
-  if (!on) return;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || innerWidth <= 700;
-  tickEl.className = calm ? "calm" : "";
-  const x = el("button", { type: "button", className: "tk-x", title: t("tk_close"), "aria-label": t("tk_close") }, "×");
-  x.onclick = () => { try { localStorage.setItem("fmu-tick", "off"); } catch (e) {} buildTicker(); };
-  const track = el("div", { className: "tk-track" });
-  const win = el("div", { className: "tk-win" }, track);
-  tickEl.replaceChildren(win, x);
-  const fixed = tkItems();
-  if (!fixed.length) { tickEl.hidden = true; return; }
-  if (calm) {
-    const show = () => {
-      const all = fixed.concat(tkRandomEvent() || []);
-      track.replaceChildren(tkBtn(all[tkIdx++ % all.length]));
-    };
-    show(); tkTimer = setInterval(() => { track.classList.add("out"); setTimeout(() => { show(); track.classList.remove("out"); }, 350); }, 6500);
-    return;
-  }
-  const fill = () => {
-    const parts = [];
-    for (const it of fixed.concat(tkRandomEvent() || [])) { parts.push(tkBtn(it), el("span", { className: "sep" }, "•")); }
-    track.replaceChildren(...parts);
-    track.style.animationDuration = Math.max(25, Math.round((track.scrollWidth + innerWidth) / 70)) + "s";
-  };
-  fill();
-  track.addEventListener("animationiteration", fill);
-  tickEl.ontouchstart = () => tickEl.classList.add("hold");
-  tickEl.ontouchend = () => setTimeout(() => tickEl.classList.remove("hold"), 1500);
-}
+// ===== Ligne de version =====
 function vlineUI() {
   const v = document.getElementById("vline");
   v.replaceChildren();
   const b = el("button", { type: "button" }, "FMU Rankings v" + PATCH_V + " · Patch Notes");
   b.onclick = () => setTab("patch");
   v.append(b);
-  if (tkOff()) {
-    const s = el("button", { type: "button" }, t("tk_show"));
-    s.onclick = () => { try { localStorage.removeItem("fmu-tick"); } catch (e) {} buildTicker(); };
-    v.append(" · ", s);
-  }
 }
-let tkW = innerWidth;
-addEventListener("resize", () => { if ((tkW <= 700) !== (innerWidth <= 700)) { tkW = innerWidth; buildTicker(); } });
 
 for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "patch", "about"]) document.getElementById("b-" + k).onclick = () => setTab(k);
 document.getElementById("favf").onclick = () => { favOnly = !favOnly; render(); };
@@ -961,7 +860,7 @@ render();
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
 Promise.all([get("clubs.json"), get("nations.json").catch(() => ({ nations: [] })), get("history.json").catch(() => ({ events: [] })), get("values.json").catch(() => ({ clubs: [], missing: [] })), get("wins.json").catch(() => ({ nations: [] })), get("managers.json").catch(() => ({ managers: [] }))])
-  .then(([c, n, h, v, w, m]) => { winsList = w.nations; managers = m.managers; clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; loaded = true; render(); swap(); buildTicker(); })
+  .then(([c, n, h, v, w, m]) => { winsList = w.nations; managers = m.managers; clubs = c.clubs; nations = n.nations; events = h.events; values = v.clubs; vMissing = v.missing || []; updated = c.updated; loaded = true; render(); swap(); })
   .catch(() => { document.getElementById("sub").textContent = t("loadfail"); });
 </script>
 </body>
