@@ -70,7 +70,13 @@ a{color:inherit;font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}.new{color:var(--c2)}
 td.txt{text-align:left}
 .tag{display:inline-block;white-space:nowrap;padding:0 8px;border-radius:99px;background:var(--line);font-size:.8rem}
-details.td summary{display:inline-block;cursor:pointer;list-style:none;padding:3px 12px;border:1.5px solid var(--line);border-radius:99px;font-size:.85rem;font-weight:600;user-select:none}
+.skel{display:grid;gap:10px;padding:6px 0}
+.skel[hidden]{display:none}
+.skel i{display:block;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--line) 25%,rgba(128,128,128,.12) 50%,var(--line) 75%);background-size:200% 100%;animation:sk 1.3s linear infinite}
+.skel i:nth-child(odd){opacity:.75}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
+details.td summary{display:inline-block;white-space:nowrap;cursor:pointer;list-style:none;padding:3px 12px;border:1.5px solid var(--line);border-radius:99px;font-size:.85rem;font-weight:600;user-select:none}
 details.td summary::-webkit-details-marker{display:none}
 details.td summary::after{content:" ▾"}
 details.td[open] summary::after{content:" ▴"}
@@ -185,6 +191,7 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
     <button id="b-about" aria-pressed="false" data-i18n="m_about">About &amp; Contact</button>
   </nav>
   <section>
+    <div class="skel" id="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="qrow"><input id="q" type="search" placeholder="Search…" aria-label="Search">
     <button type="button" id="favf" class="tb" aria-pressed="false"></button></div>
     <div class="wrap"><table>
@@ -261,12 +268,12 @@ const UI = {
     "O FMU Rankings é um projeto comunitário não oficial para o Football Management Ultra. Mostra rankings criados a partir das páginas dos clubes e das seleções nacionais do jogo."],
   a_how: ["How it works", "Comment ça marche", "Cómo funciona", "Come funziona", "So funktioniert es", "Como funciona"],
   a_how1: [
-    "The rankings refresh once a day, starting around <strong id=\"upd\">…</strong> (your local time). A full refresh can take up to an hour, so very recent results may appear a little later. The date under the title shows when the data was last refreshed.",
-    "Les classements sont actualisés une fois par jour, vers <strong id=\"upd\">…</strong> (votre heure locale). Une actualisation complète peut durer jusqu'à une heure : des résultats très récents peuvent donc apparaître un peu plus tard. La date sous le titre indique la dernière actualisation des données.",
-    "Las clasificaciones se actualizan una vez al día, hacia las <strong id=\"upd\">…</strong> (tu hora local). Una actualización completa puede tardar hasta una hora, así que los resultados más recientes pueden aparecer un poco después. La fecha bajo el título indica cuándo se actualizaron los datos por última vez.",
-    "Le classifiche si aggiornano una volta al giorno, verso le <strong id=\"upd\">…</strong> (ora locale). Un aggiornamento completo può richiedere fino a un'ora, quindi i risultati molto recenti possono comparire un po' più tardi. La data sotto il titolo indica l'ultimo aggiornamento dei dati.",
-    "Die Ranglisten werden einmal täglich aktualisiert, etwa um <strong id=\"upd\">…</strong> (Ihre Ortszeit). Eine vollständige Aktualisierung kann bis zu einer Stunde dauern, ganz aktuelle Ergebnisse erscheinen daher etwas später. Das Datum unter dem Titel zeigt, wann die Daten zuletzt aktualisiert wurden.",
-    "Os rankings são atualizados uma vez por dia, por volta das <strong id=\"upd\">…</strong> (a sua hora local). Uma atualização completa pode demorar até uma hora, por isso resultados muito recentes podem aparecer um pouco mais tarde. A data por baixo do título mostra quando os dados foram atualizados pela última vez."],
+    "The rankings refresh once a day, usually between 1 pm and 3 pm (French time). A full refresh can take up to an hour, so very recent results may appear a little later. The date under the title shows when the data was last refreshed.",
+    "Les classements sont actualisés une fois par jour, en règle générale entre 13 h et 15 h (heure de France). Une actualisation complète peut durer jusqu'à une heure : des résultats très récents peuvent donc apparaître un peu plus tard. La date sous le titre indique la dernière actualisation des données.",
+    "Las clasificaciones se actualizan una vez al día, por lo general entre las 13:00 y las 15:00 (hora de Francia). Una actualización completa puede tardar hasta una hora, así que los resultados más recientes pueden aparecer un poco después. La fecha bajo el título indica cuándo se actualizaron los datos por última vez.",
+    "Le classifiche si aggiornano una volta al giorno, di norma tra le 13:00 e le 15:00 (ora francese). Un aggiornamento completo può richiedere fino a un'ora, quindi i risultati molto recenti possono comparire un po' più tardi. La data sotto il titolo indica l'ultimo aggiornamento dei dati.",
+    "Die Ranglisten werden einmal täglich aktualisiert, in der Regel zwischen 13 und 15 Uhr (französische Zeit). Eine vollständige Aktualisierung kann bis zu einer Stunde dauern, ganz aktuelle Ergebnisse erscheinen daher etwas später. Das Datum unter dem Titel zeigt, wann die Daten zuletzt aktualisiert wurden.",
+    "Os rankings são atualizados uma vez por dia, em regra entre as 13h00 e as 15h00 (hora de França). Uma atualização completa pode demorar até uma hora, por isso resultados muito recentes podem aparecer um pouco mais tarde. A data por baixo do título mostra quando os dados foram atualizados pela última vez."],
   a_how2: [
     "<strong>Last Update</strong> lists what changed since the previous refresh: new trophies, clubs or countries entering a ranking, clubs removed, and changes in the value top 100.",
     "<strong>Dernière mise à jour</strong> liste ce qui a changé depuis l'actualisation précédente : nouveaux trophées, clubs ou pays qui entrent dans un classement, clubs retirés et changements dans le top 100 des valeurs.",
@@ -317,6 +324,13 @@ const UI = {
   b1: ["Other intercontinental", "Autre intercontinental", "Otro intercontinental", "Altra intercontinentale", "Anderer interkontinentaler", "Outro intercontinental"],
   b2: ["League", "Championnat", "Liga", "Campionato", "Liga", "Liga"],
   b3: ["National cup", "Coupe nationale", "Copa nacional", "Coppa nazionale", "Landespokal", "Taça nacional"],
+  a_how5: [
+    "Trophies are read from the game's pages, which only show the winner of a national cup, a league or an intercontinental competition from the start of the following season. A club that has just won its very first trophy will therefore appear in the rankings only once the next season begins. This is normal, no need to worry.",
+    "Les trophées sont lus sur les pages du jeu, qui n'affichent le vainqueur d'une coupe nationale, d'un championnat ou d'une compétition intercontinentale qu'à partir de la saison suivante. Un club qui vient de remporter son tout premier trophée n'apparaîtra donc dans les classements qu'au début de la prochaine saison. C'est normal, inutile de s'inquiéter.",
+    "Los trofeos se leen en las páginas del juego, que solo muestran al ganador de una copa nacional, una liga o una competición intercontinental a partir de la temporada siguiente. Por eso, un club que acaba de ganar su primer trofeo aparecerá en las clasificaciones solo cuando empiece la próxima temporada. Es normal, no hay de qué preocuparse.",
+    "I trofei vengono letti dalle pagine del gioco, che mostrano il vincitore di una coppa nazionale, di un campionato o di una competizione intercontinentale solo dalla stagione successiva. Un club che ha appena vinto il suo primo trofeo comparirà quindi nelle classifiche solo all'inizio della prossima stagione. È normale, nessun problema.",
+    "Die Titel werden von den Seiten des Spiels gelesen, die den Sieger eines nationalen Pokals, einer Liga oder eines interkontinentalen Wettbewerbs erst ab der folgenden Saison anzeigen. Ein Verein, der gerade seinen allerersten Titel gewonnen hat, erscheint daher erst mit Beginn der nächsten Saison in den Ranglisten. Das ist normal, kein Grund zur Sorge.",
+    "Os troféus são lidos nas páginas do jogo, que só mostram o vencedor de uma taça nacional, de um campeonato ou de uma competição intercontinental a partir da época seguinte. Um clube que acabou de ganhar o seu primeiro troféu só aparecerá, por isso, nos rankings no início da próxima época. É normal, não há motivo para preocupação."],
   a_cnt: [
     "For countries, red is the World Cup and blue the continental cups.",
     "Pour les pays, le rouge est la Coupe du monde et le bleu les coupes continentales.",
@@ -582,7 +596,7 @@ const rowEvent = e => el("tr", {},
 function setupAbout() {
   const a = document.getElementById("about");
   a.innerHTML = `<h2>${t("a_h2")}</h2><p>${t("a_p1")}</p>
-    <h3>${t("a_how")}</h3><ul><li>${t("a_how1")}</li><li>${t("a_how2")}</li><li>${t("a_how3")}</li><li>${t("a_how4")}</li></ul>
+    <h3>${t("a_how")}</h3><ul><li>${t("a_how1")}</li><li>${t("a_how2")}</li><li>${t("a_how3")}</li><li>${t("a_how4")}</li><li>${t("a_how5")}</li></ul>
     <h3>${t("a_rk")}</h3><ul><li>${t("a_rk1")}</li><li>${t("a_rk2")}</li><li>${t("a_rk3")}</li><li>${t("a_rk4")}</li><li>${t("a_rk5")}</li></ul>
     <p>${t("a_bub")} <span class="chip k0">${t("b0")}</span> <span class="chip k1">${t("b1")}</span> <span class="chip k2">${t("b2")}</span> <span class="chip k3">${t("b3")}</span></p>
     <p>${t("a_cnt")}</p>
@@ -590,9 +604,6 @@ function setupAbout() {
     <h3>${t("a_cred")}</h3><p>${t("a_cred_p")}</p>
     <div id="contact" hidden><h3>${t("a_contact")}</h3><div class="owner"><img id="ownerLogo" alt="">
       <div>${t("a_made")} <a id="ownerLink" target="_blank" rel="noopener"></a><br>${t("a_found")}</div></div></div>`;
-  const [h, m] = UPDATE_UTC.split(":").map(Number);
-  const d = new Date(); d.setUTCHours(h, m, 0, 0);
-  document.getElementById("upd").textContent = d.toLocaleTimeString(LOCALE[lang], { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
   if (!ABOUT.clubId) return;
   const logo = document.getElementById("ownerLogo");
   logo.src = `${BASE}/pics/club_logo.php?id=${ABOUT.clubId}&w=100&h=100`;
@@ -609,12 +620,13 @@ function render() {
   if (typeof themeUI === "function") themeUI();
   document.getElementById("totop").title = document.getElementById("totop").ariaLabel = t("totop");
   const isAbout = tab === "about", isHome = tab === "home", ranked = !isAbout && !isHome && tab !== "history";
-  document.querySelector(".qrow").hidden = isAbout || isHome;
+  document.getElementById("skel").hidden = loaded || isAbout;
+  document.querySelector(".qrow").hidden = isAbout || isHome || !loaded;
   const fb = document.getElementById("favf");
   fb.hidden = !ranked; fb.textContent = "★ " + t("fav"); fb.setAttribute("aria-pressed", favOnly);
-  document.querySelector(".wrap").hidden = isAbout || isHome;
+  document.querySelector(".wrap").hidden = isAbout || isHome || !loaded;
   document.getElementById("about").hidden = !isAbout;
-  document.getElementById("home").hidden = !isHome;
+  document.getElementById("home").hidden = !isHome || !loaded;
   for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "about"]) document.getElementById("b-" + k).setAttribute("aria-pressed", k === tab);
   if (isAbout) { setupAbout(); document.getElementById("sub").textContent = t("m_about"); return; }
   if (!loaded) { document.getElementById("sub").textContent = t("loading"); return; }
