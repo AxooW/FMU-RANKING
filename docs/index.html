@@ -224,12 +224,7 @@ details.td summary::after,details.td[open] summary::after{content:"▾";display:
 details.td[open] summary::after{transform:rotate(180deg)}
 details.td::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .3s ease,opacity .3s ease,content-visibility .3s allow-discrete}
 details.td[open]::details-content{block-size:auto;opacity:1}
-.ball{display:inline-block;cursor:pointer;margin-left:6px;animation:ballin 1.4s cubic-bezier(.2,.7,.3,1) both;transform-origin:50% 55%}
-.ball.hop{animation:ballhop .7s ease-out}
-h1:hover .ball{animation:ballhop .7s ease-out}
-@keyframes ballin{0%{transform:translateX(110px) rotate(720deg);opacity:0}15%{opacity:1}100%{transform:none;opacity:1}}
-@keyframes ballhop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(160deg)}55%{transform:translateY(0) rotate(250deg)}72%{transform:translateY(-5px) rotate(300deg)}100%{transform:translateY(0) rotate(360deg)}}
-#totop:not([hidden]){animation:topin .45s cubic-bezier(.3,1.6,.5,1)}
+h1:hover #totop:not([hidden]){animation:topin .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes topin{from{transform:translateY(24px) scale(.5);opacity:0}to{transform:none;opacity:1}}
 #totop span{display:inline-block;transition:transform .2s ease}
 #totop:hover span{transform:translateY(-3px)}
@@ -247,9 +242,7 @@ main.langswap{animation:langfade .4s ease-out}
 @media(max-width:700px){.menu{position:relative}.menu .ind{border-radius:99px}}
 #q{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;transform-origin:left center}
 #q:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent);transform:scaleX(1.012)}
-@media(max-width:700px){h1{white-space:nowrap;font-size:1.35rem}.ball{font-size:1rem;margin-left:4px}}
-@media (prefers-reduced-motion:reduce){.ball{animation:none}#rows tr:hover{transform:none}}
-/* ===== Bandeau ===== */
+@media(max-width:700px){h1{white-space:nowrap;font-size:1.35rem}@media (prefers-reduced-motion:reduce){/* ===== Bandeau ===== */
 #tick{position:fixed;left:0;right:0;bottom:0;height:38px;z-index:14;display:flex;align-items:center;background:var(--ink);color:var(--bg);font:600 .9rem system-ui,sans-serif;overflow:hidden;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
 #tick[hidden]{display:none}
 #tick .tk-win{flex:1;overflow:hidden;white-space:nowrap;position:relative;height:100%;display:flex;align-items:center}
@@ -275,7 +268,7 @@ html.hasTick #totop{bottom:52px}
 <body>
 <main>
 <div class="top">
-  <h1>FMU Rankings<span class="ball" id="ball" role="img" aria-label="football">⚽</span></h1>
+  <h1>FMU Rankings</h1>
   <div class="tools">
   <button type="button" id="theme" class="tb" aria-label="Theme"></button>
   <div id="lang" class="lb">
@@ -819,8 +812,6 @@ function moveInd(scroll) {
 }
 addEventListener("resize", () => moveInd());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveInd());
-const ballEl = document.getElementById("ball");
-ballEl.onclick = () => { ballEl.classList.remove("hop"); void ballEl.offsetWidth; ballEl.classList.add("hop"); };
 const replay = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
 
 function render() {
