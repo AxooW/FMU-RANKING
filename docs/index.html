@@ -209,6 +209,47 @@ section.swap .wrap,section.swap .home,section.swap .about{animation:fadein .28s 
 .vline{margin:14px 0 0;text-align:center;font:.8rem system-ui,sans-serif;color:var(--mute)}
 .vline button{font:inherit;color:inherit;background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline}
 
+
+/* ===== Bulle de retours ===== */
+#fbbtn{position:fixed;left:16px;bottom:16px;z-index:20;height:48px;min-width:48px;padding:0 14px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:600 .9rem system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}
+#fbbtn .fi{font-size:1.3rem;line-height:1}
+#fbbtn .fl{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s ease,margin .3s ease}
+#fbbtn:hover .fl,#fbbtn:focus-visible .fl{max-width:150px;margin-left:8px}
+#fbbtn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.32)}
+#fbpanel{position:fixed;left:16px;bottom:76px;z-index:21;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 100px);overflow:auto;background:var(--row);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:14px 16px;font:.9rem/1.4 system-ui,sans-serif;animation:fbin .22s ease-out}
+#fbpanel[hidden]{display:none}
+@keyframes fbin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+#fbpanel .fbh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#fbpanel .fbh b{font-size:1.05rem}
+#fbpanel .fbx{border:0;background:none;color:var(--mute);font-size:1.3rem;cursor:pointer;line-height:1;padding:2px 6px}
+#fbpanel .fbx:hover{color:var(--ink)}
+#fbpanel details.fbfaq{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+#fbpanel details.fbfaq summary{cursor:pointer;font-weight:600}
+#fbpanel .fbfaq .q{margin:10px 0 2px;font-weight:600}
+#fbpanel .fbfaq .a{margin:0;color:var(--mute);font-size:.85rem}
+#fbpanel .fbt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#fbpanel .fbt label{cursor:pointer;position:relative}
+#fbpanel .fbt input{position:absolute;opacity:0;pointer-events:none}
+#fbpanel .fbt span{display:inline-block;padding:4px 10px;border:1.5px solid var(--line);border-radius:99px;font-size:.82rem}
+#fbpanel .fbt input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fbpanel .fbt input:focus-visible+span{outline:2px solid var(--c1)}
+#fbpanel textarea,#fbpanel input.fbi{width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+#fbpanel textarea:focus,#fbpanel input.fbi:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 25%,transparent)}
+#fbpanel .fbcount{text-align:right;font-size:.75rem;color:var(--mute);margin:2px 0 8px}
+#fbpanel label.fbl{display:block;font-size:.82rem;font-weight:600;margin:4px 0}
+#fbpanel .fbnote{font-size:.74rem;color:var(--mute);margin:8px 0}
+#fbpanel .fbsend{width:100%;padding:9px 12px;border:0;border-radius:8px;background:var(--c1);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#fbpanel .fbsend:disabled{opacity:.6;cursor:default}
+#fbpanel .fbst{min-height:1.2em;margin:8px 0 0;font-size:.85rem}
+#fbpanel .fbst.err{color:var(--down)}
+#fbpanel .fbok{text-align:center;padding:14px 4px}
+#fbpanel .fbok p{margin:0 0 12px}
+#fbpanel .fbtest{background:rgba(224,168,0,.16);border:1px solid #e0a800;border-radius:8px;padding:4px 8px;font-size:.78rem;margin-bottom:8px}
+@media(max-width:700px){
+  #fbbtn{left:12px;bottom:12px;height:44px;min-width:44px;padding:0 12px}
+  #fbbtn .fl{display:none}
+  #fbpanel{left:8px;right:8px;width:auto;max-width:none;bottom:64px}
+}
 /* ===== Animations 2 ===== */
 :root{interpolate-size:allow-keywords}
 @media (hover:hover){
@@ -317,6 +358,37 @@ const UI = {
   c_af: ["Africa", "Afrique", "África", "Africa", "Afrika", "África"],
   c_as: ["Asia", "Asie", "Asia", "Asia", "Asien", "Ásia"],
   c_oc: ["Oceania", "Océanie", "Oceanía", "Oceania", "Ozeanien", "Oceânia"],
+  fb_btn: ["Feedback", "Un avis ?", "¿Opinión?", "Un parere?", "Feedback", "Opinião?"],
+  fb_title: ["Send feedback", "Envoyer un retour", "Enviar comentarios", "Invia un feedback", "Feedback senden", "Enviar comentário"],
+  fb_close: ["Close", "Fermer", "Cerrar", "Chiudi", "Schließen", "Fechar"],
+  fb_faq: ["Quick answers", "Réponses rapides", "Respuestas rápidas", "Risposte rapide", "Schnelle Antworten", "Respostas rápidas"],
+  fb_q1: ["Why isn't my club in a ranking?", "Pourquoi mon club n'est-il pas dans un classement ?", "¿Por qué mi club no está en una clasificación?", "Perché il mio club non è in una classifica?", "Warum fehlt mein Verein in einer Rangliste?", "Porque é que o meu clube não está num ranking?"],
+  fb_a1: ["Clubs Trophies only lists clubs that have won at least one trophy, and a very first trophy appears from the start of the next season. Clubs Value shows the top 100 clubs by world value.", "Clubs Trophies ne liste que les clubs ayant remporté au moins un trophée, et un tout premier trophée n'apparaît qu'à partir de la saison suivante. Clubs Value affiche les 100 premiers clubs selon la valeur mondiale.", "Clubs Trophies solo incluye clubes con al menos un trofeo, y el primer trofeo aparece desde el inicio de la temporada siguiente. Clubs Value muestra los 100 primeros clubes por valor mundial.", "Clubs Trophies elenca solo i club con almeno un trofeo e il primo trofeo compare dall'inizio della stagione successiva. Clubs Value mostra i primi 100 club per valore mondiale.", "Clubs Trophies listet nur Vereine mit mindestens einem Titel, und der allererste Titel erscheint ab Beginn der nächsten Saison. Clubs Value zeigt die 100 wertvollsten Vereine weltweit.", "O Clubs Trophies só lista clubes com pelo menos um troféu, e o primeiro troféu aparece a partir do início da época seguinte. O Clubs Value mostra os 100 primeiros clubes por valor mundial."],
+  fb_q2: ["When is the site updated?", "Quand le site est-il mis à jour ?", "¿Cuándo se actualiza el sitio?", "Quando viene aggiornato il sito?", "Wann wird die Seite aktualisiert?", "Quando é que o site é atualizado?"],
+  fb_a2: ["Once a day, usually between 1 pm and 3 pm (French time). The date of the last update is shown at the top of the page.", "Une fois par jour, en règle générale entre 13 h et 15 h (heure de France). La date de la dernière mise à jour est affichée en haut de la page.", "Una vez al día, por lo general entre las 13:00 y las 15:00 (hora de Francia). La fecha de la última actualización aparece en la parte superior.", "Una volta al giorno, di norma tra le 13:00 e le 15:00 (ora francese). La data dell'ultimo aggiornamento è in alto nella pagina.", "Einmal täglich, in der Regel zwischen 13 und 15 Uhr (französische Zeit). Das Datum der letzten Aktualisierung steht oben auf der Seite.", "Uma vez por dia, em regra entre as 13h00 e as 15h00 (hora de França). A data da última atualização aparece no topo da página."],
+  fb_q3: ["How are clubs ranked?", "Comment les clubs sont-ils classés ?", "¿Cómo se clasifican los clubes?", "Come sono classificati i club?", "Wie werden die Vereine eingestuft?", "Como são classificados os clubes?"],
+  fb_a3: ["By total number of trophies, then by the season of the most recent trophy, then by the importance of the trophies, then alphabetically.", "Par nombre total de trophées, puis par saison du trophée le plus récent, puis par importance des trophées, puis par ordre alphabétique.", "Por número total de trofeos, luego por la temporada del trofeo más reciente, después por la importancia de los trofeos y por último alfabéticamente.", "Per numero totale di trofei, poi per stagione del trofeo più recente, poi per importanza dei trofei e infine in ordine alfabetico.", "Nach der Gesamtzahl der Titel, dann nach der Saison des jüngsten Titels, dann nach der Bedeutung der Titel und zuletzt alphabetisch.", "Pelo número total de troféus, depois pela época do troféu mais recente, depois pela importância dos troféus e, por fim, por ordem alfabética."],
+  fb_q4: ["How are Countries Wins counted?", "Comment sont comptées les victoires de Countries Wins ?", "¿Cómo se cuentan las victorias en Countries Wins?", "Come sono contate le vittorie in Countries Wins?", "Wie werden die Siege bei Countries Wins gezählt?", "Como são contadas as vitórias em Countries Wins?"],
+  fb_a4: ["All matches of national teams since season 82 (friendlies, qualifiers and competitions), ranked by wins, then win rate.", "Tous les matchs des équipes nationales depuis la saison 82 (amicaux, qualifications et compétitions), classés par victoires, puis par pourcentage de victoires.", "Todos los partidos de las selecciones desde la temporada 82 (amistosos, clasificatorias y competiciones), ordenados por victorias y luego por porcentaje de victorias.", "Tutte le partite delle nazionali dalla stagione 82 (amichevoli, qualificazioni e competizioni), ordinate per vittorie e poi per percentuale di vittorie.", "Alle Spiele der Nationalmannschaften seit Saison 82 (Freundschaftsspiele, Qualifikation und Wettbewerbe), sortiert nach Siegen, dann nach Siegquote.", "Todos os jogos das seleções desde a época 82 (amigáveis, qualificação e competições), ordenados por vitórias e depois por percentagem de vitórias."],
+  fb_t1: ["Suggestion", "Suggestion", "Sugerencia", "Suggerimento", "Vorschlag", "Sugestão"],
+  fb_t2: ["Report an error", "Signaler une erreur", "Informar de un error", "Segnala un errore", "Fehler melden", "Reportar um erro"],
+  fb_t3: ["Improvement idea", "Idée d'amélioration", "Idea de mejora", "Idea di miglioramento", "Verbesserungsidee", "Ideia de melhoria"],
+  fb_t4: ["New ranking idea", "Idée de nouveau classement", "Idea de nueva clasificación", "Idea di nuova classifica", "Idee für eine neue Rangliste", "Ideia de novo ranking"],
+  fb_t5: ["Other", "Autre", "Otro", "Altro", "Sonstiges", "Outro"],
+  fb_msg: ["Your message…", "Votre message…", "Tu mensaje…", "Il tuo messaggio…", "Ihre Nachricht…", "A sua mensagem…"],
+  fb_club: ["Your club in the game (name and ID), so I can reply to you there", "Votre club dans le jeu (nom et identifiant), pour que je puisse vous répondre là-bas", "Tu club en el juego (nombre e ID), para poder responderte allí", "Il tuo club nel gioco (nome e ID), così posso risponderti lì", "Ihr Verein im Spiel (Name und ID), damit ich Ihnen dort antworten kann", "O seu clube no jogo (nome e ID), para lhe poder responder lá"],
+  fb_clubph: ["Club name – ID", "Nom du club – identifiant", "Nombre del club – ID", "Nome del club – ID", "Vereinsname – ID", "Nome do clube – ID"],
+  fb_ctx: ["Sent with your message: current page, language, site version and screen size.", "Envoyé avec votre message : la page affichée, la langue, la version du site et la taille de l'écran.", "Se envía con tu mensaje: la página actual, el idioma, la versión del sitio y el tamaño de pantalla.", "Inviato con il messaggio: pagina corrente, lingua, versione del sito e dimensione dello schermo.", "Wird mit Ihrer Nachricht gesendet: aktuelle Seite, Sprache, Seitenversion und Bildschirmgröße.", "Enviado com a mensagem: a página atual, o idioma, a versão do site e o tamanho do ecrã."],
+  fb_send: ["Send", "Envoyer", "Enviar", "Invia", "Senden", "Enviar"],
+  fb_sending: ["Sending…", "Envoi…", "Enviando…", "Invio…", "Senden…", "A enviar…"],
+  fb_ok: ["Thank you! Your message was sent. If you gave your club, I'll reply to you in the game.", "Merci ! Votre message a bien été envoyé. Si vous avez indiqué votre club, je vous répondrai dans le jeu.", "¡Gracias! Tu mensaje se ha enviado. Si indicaste tu club, te responderé en el juego.", "Grazie! Il tuo messaggio è stato inviato. Se hai indicato il tuo club, ti risponderò nel gioco.", "Danke! Ihre Nachricht wurde gesendet. Wenn Sie Ihren Verein angegeben haben, antworte ich Ihnen im Spiel.", "Obrigado! A sua mensagem foi enviada. Se indicou o seu clube, responderei no jogo."],
+  fb_err: ["Sorry, the message could not be sent. Please try again later.", "Désolé, le message n'a pas pu être envoyé. Réessayez plus tard.", "Lo sentimos, no se pudo enviar el mensaje. Inténtalo de nuevo más tarde.", "Spiacenti, non è stato possibile inviare il messaggio. Riprova più tardi.", "Leider konnte die Nachricht nicht gesendet werden. Bitte versuchen Sie es später erneut.", "Desculpe, não foi possível enviar a mensagem. Tente novamente mais tarde."],
+  fb_short: ["Please write a little more (at least 10 characters).", "Merci d'écrire un peu plus (au moins 10 caractères).", "Escribe un poco más (al menos 10 caracteres).", "Scrivi qualcosa in più (almeno 10 caratteri).", "Bitte schreiben Sie etwas mehr (mindestens 10 Zeichen).", "Escreva um pouco mais (pelo menos 10 caracteres)."],
+  fb_wait: ["Please wait a few seconds before sending another message.", "Patientez quelques secondes avant d'envoyer un autre message.", "Espera unos segundos antes de enviar otro mensaje.", "Attendi qualche secondo prima di inviare un altro messaggio.", "Bitte warten Sie einige Sekunden, bevor Sie eine weitere Nachricht senden.", "Aguarde alguns segundos antes de enviar outra mensagem."],
+  fb_again: ["Send another message", "Envoyer un autre message", "Enviar otro mensaje", "Invia un altro messaggio", "Weitere Nachricht senden", "Enviar outra mensagem"],
+  fb_test: ["Test mode: nothing is actually sent yet.", "Mode test : rien n'est réellement envoyé pour l'instant.", "Modo de prueba: por ahora no se envía nada.", "Modalità di prova: per ora non viene inviato nulla.", "Testmodus: derzeit wird nichts tatsächlich gesendet.", "Modo de teste: por enquanto nada é realmente enviado."],
+  a_fb: ["Feedback", "Vos retours", "Comentarios", "Feedback", "Feedback", "Comentários"],
+  a_fbp: ["The 💬 bubble at the bottom left lets you send a suggestion, report an error or propose a new ranking. If you give your club name and ID, I'll reply to you in the game. Your message is used only for that.", "La bulle 💬 en bas à gauche permet d'envoyer une suggestion, de signaler une erreur ou de proposer un nouveau classement. Si vous indiquez le nom et l'identifiant de votre club, je vous répondrai dans le jeu. Votre message ne sert qu'à cela.", "La burbuja 💬 de abajo a la izquierda permite enviar una sugerencia, informar de un error o proponer una nueva clasificación. Si indicas el nombre y el ID de tu club, te responderé en el juego. Tu mensaje solo se usa para eso.", "Il fumetto 💬 in basso a sinistra permette di inviare un suggerimento, segnalare un errore o proporre una nuova classifica. Se indichi nome e ID del tuo club, ti risponderò nel gioco. Il messaggio è usato solo per questo.", "Über die Blase 💬 unten links können Sie einen Vorschlag senden, einen Fehler melden oder eine neue Rangliste vorschlagen. Wenn Sie Namen und ID Ihres Vereins angeben, antworte ich Ihnen im Spiel. Ihre Nachricht wird nur dafür verwendet.", "O balão 💬 em baixo à esquerda permite enviar uma sugestão, reportar um erro ou propor um novo ranking. Se indicar o nome e o ID do seu clube, responderei no jogo. A mensagem só é usada para isso."],
   m_home: ["Home", "Accueil", "Inicio", "Home", "Startseite", "Início"],
   h_seeall: ["Full ranking", "Classement complet", "Clasificación completa", "Classifica completa", "Ganze Rangliste", "Classificação completa"],
   home_latest: ["Latest updates", "Dernières mises à jour", "Últimas novedades", "Ultimi aggiornamenti", "Neueste Updates", "Últimas atualizações"],
@@ -505,6 +577,8 @@ const ECO = [
 ];
 
 // À personnaliser : ton club (identifiant du lien /club/XXXX/) et l'heure UTC du cron de update.yml
+// Clé publique Web3Forms (https://web3forms.com) : vide = mode test, rien n'est envoyé
+const FEEDBACK_KEY = "";
 const ABOUT = { clubId: "28804162", clubName: "FC Nordsjælland" };
 const UPDATE_UTC = "05:23";
 
@@ -720,6 +794,8 @@ const rowEvent = e => el("tr", {},
 
 // Patch Notes : ajouter une entrée EN HAUT à chaque mise à jour du site (d = date ISO, facultative)
 const PATCH = [
+  { v: "1.9", d: "2026-12-29", n: [
+    ["New <b>💬 feedback bubble</b> at the bottom left: send a suggestion, report an error, share an improvement or a new ranking idea. Leave your club name and ID and I'll reply in the game. Quick answers to common questions are included.", "Nouvelle <b>bulle 💬 de retours</b> en bas à gauche : envoyez une suggestion, signalez une erreur, partagez une idée d'amélioration ou de nouveau classement. Indiquez le nom et l'identifiant de votre club et je vous répondrai dans le jeu. Des réponses rapides aux questions fréquentes sont incluses.", "Nueva <b>burbuja 💬 de comentarios</b> abajo a la izquierda: envía una sugerencia, informa de un error o comparte una idea de mejora o de nueva clasificación. Indica el nombre y el ID de tu club y te responderé en el juego. Incluye respuestas rápidas a las preguntas frecuentes.", "Nuovo <b>fumetto 💬 per i feedback</b> in basso a sinistra: invia un suggerimento, segnala un errore o condividi un'idea di miglioramento o di nuova classifica. Indica nome e ID del tuo club e ti risponderò nel gioco. Include risposte rapide alle domande frequenti.", "Neue <b>💬-Feedback-Blase</b> unten links: Vorschlag senden, Fehler melden, Verbesserungs- oder Ranglisten-Idee teilen. Geben Sie Namen und ID Ihres Vereins an, dann antworte ich im Spiel. Mit schnellen Antworten auf häufige Fragen.", "Novo <b>balão 💬 de comentários</b> em baixo à esquerda: envie uma sugestão, reporte um erro ou partilhe uma ideia de melhoria ou de novo ranking. Indique o nome e o ID do seu clube e responderei no jogo. Inclui respostas rápidas às perguntas frequentes."]] },
   { v: "1.8", d: "2026-12-29", n: [
     ["New <b>continent filter</b> on every ranking, between the search bar and Favorites: Europe, North America, South America, Africa, Asia or Oceania (same split as the game). Ranks are recalculated inside the chosen continent.", "Nouveau <b>filtre par continent</b> sur chaque classement, entre la barre de recherche et Favoris : Europe, Amérique du Nord, Amérique du Sud, Afrique, Asie ou Océanie (même découpage que le jeu). Les rangs sont recalculés dans le continent choisi.", "Nuevo <b>filtro por continente</b> en cada clasificación, entre la barra de búsqueda y Favoritos: Europa, América del Norte, América del Sur, África, Asia u Oceanía (la misma división que el juego). Los puestos se recalculan dentro del continente elegido.", "Nuovo <b>filtro per continente</b> in ogni classifica, tra la barra di ricerca e Preferiti: Europa, America del Nord, America del Sud, Africa, Asia od Oceania (la stessa suddivisione del gioco). Le posizioni sono ricalcolate all'interno del continente scelto.", "Neuer <b>Kontinent-Filter</b> in jeder Rangliste, zwischen Suchleiste und Favoriten: Europa, Nordamerika, Südamerika, Afrika, Asien oder Ozeanien (gleiche Einteilung wie im Spiel). Die Plätze werden innerhalb des gewählten Kontinents neu berechnet.", "Novo <b>filtro por continente</b> em cada ranking, entre a barra de pesquisa e Favoritos: Europa, América do Norte, América do Sul, África, Ásia ou Oceânia (a mesma divisão do jogo). As posições são recalculadas dentro do continente escolhido."]] },
   { v: "1.7", d: "2026-12-29", n: [
@@ -787,6 +863,7 @@ function setupAbout() {
     <p>${t("a_cnt")}</p>
     <h3>${t("a_links")}</h3><p>${t("a_links_p")}</p>
     <h3>${t("a_cred")}</h3><p>${t("a_cred_p")}</p>
+    <h3>${t("a_fb")}</h3><p>${t("a_fbp")}</p>
     <div id="contact" hidden><h3>${t("a_contact")}</h3><div class="owner"><img id="ownerLogo" alt="">
       <div>${t("a_made")} <a id="ownerLink" target="_blank" rel="noopener"></a><br>${t("a_found")}</div></div></div>`;
   if (!ABOUT.clubId) return;
@@ -798,6 +875,79 @@ function setupAbout() {
   document.getElementById("contact").hidden = false;
 }
 
+
+// ===== Bulle de retours =====
+const FB_NAMES = ["Suggestion", "Error report", "Improvement idea", "New ranking idea", "Other"];
+const FB_TABS = { home: "Home", history: "Last Update", clubs: "Clubs Trophies", values: "Clubs Value", nations: "Countries Trophies", wins: "Countries Wins", managers: "Countries Managers", patch: "Patch Notes", about: "About & Contact" };
+const fb = { open: false, type: "1", msg: "", club: "", sent: false };
+const fbBtn = el("button", { type: "button", id: "fbbtn" }, el("span", { className: "fi" }, "💬"), el("span", { className: "fl" }));
+fbBtn.setAttribute("aria-haspopup", "dialog");
+const fbPanel = el("div", { id: "fbpanel", hidden: true });
+fbPanel.setAttribute("role", "dialog");
+document.body.append(fbBtn, fbPanel);
+const fbCtx = () => `Page: ${FB_TABS[tab] || tab} | Continent: ${cont} | Lang: ${lang} | Theme: ${document.documentElement.dataset.theme || "auto"} | Site v${PATCH_V} | Screen: ${innerWidth}x${innerHeight} | ${navigator.userAgent.slice(0, 140)}`;
+function fbBuild() {
+  const label = t("fb_btn");
+  fbBtn.querySelector(".fl").textContent = label; fbBtn.title = label; fbBtn.setAttribute("aria-label", label);
+  fbPanel.setAttribute("aria-label", t("fb_title"));
+  const head = el("div", { className: "fbh" }, el("b", {}, t("fb_title")));
+  const x = el("button", { type: "button", className: "fbx", title: t("fb_close") }, "×"); x.setAttribute("aria-label", t("fb_close")); x.onclick = fbToggle;
+  head.append(x);
+  if (fb.sent) {
+    const again = el("button", { type: "button", className: "fbsend" }, t("fb_again"));
+    again.onclick = () => { fb.sent = false; fbBuild(); };
+    fbPanel.replaceChildren(head, el("div", { className: "fbok" }, el("p", {}, t("fb_ok")), again));
+    return;
+  }
+  const faq = el("details", { className: "fbfaq" }, el("summary", {}, t("fb_faq")));
+  for (let i = 1; i <= 4; i++) faq.append(el("p", { className: "q" }, t("fb_q" + i)), el("p", { className: "a" }, t("fb_a" + i)));
+  const types = el("div", { className: "fbt" });
+  for (let i = 1; i <= 5; i++) {
+    const r = el("input", { type: "radio", name: "fbtype", value: String(i), checked: fb.type === String(i) });
+    r.onchange = () => { fb.type = String(i); };
+    types.append(el("label", {}, r, el("span", {}, t("fb_t" + i))));
+  }
+  const msg = el("textarea", { rows: 5, maxLength: 1000, placeholder: t("fb_msg"), value: fb.msg });
+  msg.setAttribute("aria-label", t("fb_msg"));
+  const count = el("div", { className: "fbcount" }, `${fb.msg.length}/1000`);
+  msg.oninput = () => { fb.msg = msg.value; count.textContent = `${msg.value.length}/1000`; };
+  const clubL = el("label", { className: "fbl" }, t("fb_club"));
+  const club = el("input", { type: "text", className: "fbi", maxLength: 80, placeholder: t("fb_clubph"), value: fb.club });
+  club.oninput = () => { fb.club = club.value; };
+  clubL.htmlFor = club.id = "fbclub";
+  const hp = el("input", { type: "checkbox", name: "botcheck", tabIndex: -1, hidden: true });
+  const st = el("p", { className: "fbst" }); st.setAttribute("aria-live", "polite");
+  const send = el("button", { type: "submit", className: "fbsend" }, t("fb_send"));
+  const form = el("form", {}, types, msg, count, clubL, club, hp, el("p", { className: "fbnote" }, t("fb_ctx")), send, st);
+  form.onsubmit = async e => {
+    e.preventDefault(); st.className = "fbst";
+    const text = fb.msg.trim();
+    if (text.length < 10) { st.className = "fbst err"; st.textContent = t("fb_short"); return; }
+    let last = 0; try { last = +localStorage.getItem("fmu-fb") || 0; } catch (er) {}
+    if (Date.now() - last < 30000) { st.className = "fbst err"; st.textContent = t("fb_wait"); return; }
+    send.disabled = true; st.textContent = t("fb_sending");
+    let ok = false;
+    if (hp.checked) ok = true;
+    else if (!FEEDBACK_KEY) { await new Promise(r => setTimeout(r, 600)); ok = true; }
+    else {
+      try {
+        const name = FB_NAMES[+fb.type - 1];
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: FEEDBACK_KEY, subject: `[FMU Rankings] ${name} (v${PATCH_V})`, from_name: "FMU Rankings", type: name, club: fb.club.trim() || "(not given)", message: text + "\n\n" + fbCtx(), botcheck: "" }) });
+        ok = (await r.json()).success === true;
+      } catch (er) { ok = false; }
+    }
+    if (ok) { try { localStorage.setItem("fmu-fb", String(Date.now())); } catch (er) {} fb.sent = true; fb.msg = ""; fbBuild(); }
+    else { send.disabled = false; st.className = "fbst err"; st.textContent = t("fb_err"); }
+  };
+  fbPanel.replaceChildren(head, ...(FEEDBACK_KEY ? [] : [el("div", { className: "fbtest" }, t("fb_test"))]), faq, form);
+}
+function fbToggle() {
+  fb.open = !fb.open; fbPanel.hidden = !fb.open; fbBtn.setAttribute("aria-expanded", fb.open);
+  if (fb.open) { fbBuild(); const ta = fbPanel.querySelector("textarea"); if (ta) ta.focus({ preventScroll: true }); }
+}
+fbBtn.onclick = fbToggle;
+addEventListener("keydown", e => { if (e.key === "Escape" && fb.open) { fbToggle(); fbBtn.focus(); } });
 
 // Indicateur glissant du menu
 const indEl = document.getElementById("ind");
@@ -863,7 +1013,7 @@ function langUI() {
   llist.replaceChildren(...Object.entries(LANGS).map(([k, v]) => {
     const li = el("li", { role: "option", tabIndex: 0 }, lflag(k), v);
     li.setAttribute("aria-selected", k === lang);
-    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); moveInd(); replay(document.querySelector("main"), "langswap"); lbtn.focus(); };
+    const pick = () => { lang = k; try { localStorage.setItem("fmu-lang", lang); } catch (e) {} llist.hidden = true; lbtn.setAttribute("aria-expanded", "false"); langUI(); render(); moveInd(); fbBuild(); replay(document.querySelector("main"), "langswap"); lbtn.focus(); };
     li.onclick = pick;
     li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } else if (e.key === "Escape") { llist.hidden = true; lbtn.focus(); } };
     return li;
@@ -897,6 +1047,7 @@ document.getElementById("favf").onclick = () => { favOnly = !favOnly; render(); 
 document.getElementById("cont").onchange = e => { cont = e.target.value; render(); };
 document.getElementById("q").oninput = render;
 render();
+fbBuild();
 
 
 const get = f => fetch(f + "?t=" + Date.now()).then(r => r.json());
