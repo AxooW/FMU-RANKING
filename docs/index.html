@@ -167,7 +167,6 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
   #totop{right:12px;bottom:12px;width:40px;height:40px}
   .qrow .tb{padding:6px 8px}
   .tools{gap:6px}
-  table.t-clubs :is(th,td):nth-child(3),table.t-values :is(th,td):nth-child(3),table.t-managers :is(th,td):nth-child(3){display:none}
 }
 .flags { display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
 
@@ -249,6 +248,49 @@ section.swap .wrap,section.swap .home,section.swap .about{animation:fadein .28s 
   #fbbtn{left:12px;bottom:12px;height:44px;min-width:44px;padding:0 12px}
   #fbbtn .fl{display:none}
   #fbpanel{left:8px;right:8px;width:auto;max-width:none;bottom:64px}
+}
+
+/* ===== Téléphone : chaque ligne devient une carte ===== */
+@media(max-width:700px){
+  .wrap,.wrap:is(*){max-height:none;overflow:visible}
+  table.t-clubs,table.t-values,table.t-nations,table.t-wins,table.t-managers{display:block}
+  table.t-clubs tbody,table.t-values tbody,table.t-nations tbody,table.t-wins tbody,table.t-managers tbody{display:block}
+  table.t-clubs thead,table.t-values thead,table.t-nations thead,table.t-wins thead,table.t-managers thead{display:none}
+  table.t-clubs tr,table.t-values tr,table.t-nations tr,table.t-wins tr,table.t-managers tr{display:grid;grid-template-columns:34px 30px minmax(0,1fr) auto;column-gap:10px;row-gap:5px;align-items:center;padding:10px 8px 10px 6px;border-bottom:1px solid var(--line);background:var(--row)}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td{padding:0;border:0;background:none;text-align:left;min-width:0;display:block;animation:none}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) tr.p1{background:color-mix(in srgb,#e0a800 16%,var(--row));box-shadow:inset 4px 0 #e0a800}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) tr.p2{background:color-mix(in srgb,#aab2bd 18%,var(--row));box-shadow:inset 4px 0 #aab2bd}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) tr.p3{background:color-mix(in srgb,#b8692a 14%,var(--row));box-shadow:inset 4px 0 #b8692a}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) tr:is(.p1,.p2,.p3) td:first-child{box-shadow:none}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td.n{text-align:center}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td .nm{white-space:normal;word-break:break-word;font-size:1rem;line-height:1.25}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) img.logo,table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) img.flag{margin:0 auto}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) img.logo{width:30px;height:30px}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) img.flag{width:26px}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td.tot{text-align:right;font-size:1.4rem}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td.val{text-align:right}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers) td[data-l]:not(.n):not(.tot):not(.val):not(:has(.nm)):not(:has(img.logo)):not(:has(img.flag)):not(:has(details)):not(:has(img.t)):not(:has(.form)):not(:has(.lm))::before{content:attr(data-l) " : ";color:var(--mute);font-weight:400}
+  /* clubs : rang | logo | nom | total ; drapeau | dernier trophée ; détails */
+  table.t-clubs td:nth-child(1){grid-area:1/1}table.t-clubs td:nth-child(2){grid-area:1/2}table.t-clubs td:nth-child(4){grid-area:1/3}
+  table.t-clubs td:nth-child(7){grid-area:1/4/3/5}table.t-clubs td:nth-child(3){grid-area:2/2}table.t-clubs td:nth-child(6){grid-area:2/3;font-size:.85rem;color:var(--mute);font-weight:600}
+  table.t-clubs td:nth-child(5){grid-area:3/3/4/5}
+  /* valeur */
+  table.t-values td:nth-child(1){grid-area:1/1}table.t-values td:nth-child(2){grid-area:1/2}table.t-values td:nth-child(4){grid-area:1/3}
+  table.t-values td:nth-child(6){grid-area:1/4/3/5}table.t-values td:nth-child(3){grid-area:2/2}table.t-values td:nth-child(5){grid-area:2/3;font-size:.85rem;color:var(--mute);font-weight:600}
+  /* nations */
+  table.t-nations td:nth-child(1){grid-area:1/1}table.t-nations td:nth-child(2){grid-area:1/2}table.t-nations td:nth-child(3){grid-area:1/3}
+  table.t-nations td:nth-child(6){grid-area:1/4/3/5}table.t-nations td:nth-child(5){grid-area:2/3;font-size:.85rem;color:var(--mute);font-weight:600}
+  table.t-nations td:nth-child(4){grid-area:3/3/4/5}
+  /* victoires des nations */
+  table.t-wins td:nth-child(1){grid-area:1/1}table.t-wins td:nth-child(2){grid-area:1/2}table.t-wins td:nth-child(3){grid-area:1/3}
+  table.t-wins td:nth-child(8){grid-area:1/4}table.t-wins td:nth-child(4){grid-area:2/3/3/5}table.t-wins td:nth-child(5){grid-area:3/3/4/5}
+  table.t-wins td:nth-child(6){grid-area:4/3;font-size:.85rem;color:var(--mute);font-weight:400}table.t-wins td:nth-child(7){grid-area:4/4;font-size:.85rem;color:var(--mute);font-weight:400}
+  table.t-wins .lm{align-items:center;flex-direction:row;justify-content:flex-start;gap:8px}table.t-wins .lm img.flag{margin:0}table.t-wins .form{justify-content:flex-start}
+  /* sélectionneurs */
+  table.t-managers td:nth-child(1){grid-area:1/1}table.t-managers td:nth-child(2){grid-area:1/2}table.t-managers td:nth-child(4){grid-area:1/3}
+  table.t-managers td:nth-child(8){grid-area:1/4/3/5}table.t-managers td:nth-child(3){grid-area:2/2}table.t-managers td:nth-child(5){grid-area:2/3/3/4}
+  table.t-managers td:nth-child(6){grid-area:3/3;font-size:.85rem;color:var(--mute);font-weight:400}table.t-managers td:nth-child(7){grid-area:3/4;font-size:.85rem;color:var(--mute);font-weight:400}
+  details.td .dl{align-items:flex-start}
 }
 /* ===== Animations 2 ===== */
 :root{interpolate-size:allow-keywords}
@@ -809,6 +851,8 @@ const rowEvent = e => el("tr", {},
 
 // Patch Notes : ajouter une entrée EN HAUT à chaque mise à jour du site (d = date ISO, facultative)
 const PATCH = [
+  { v: "1.10", d: "2026-12-30", n: [
+    ["New <b>phone layout</b>: each club, country or manager is now a card that fits the screen, with the name on top, the flag, the last trophy and the details below. No more need to switch to desktop mode. Country names also show when you hover over a flag.", "Nouvel <b>affichage téléphone</b> : chaque club, pays ou sélectionneur devient une carte adaptée à l'écran, avec le nom en haut, puis le drapeau, le dernier trophée et les détails. Plus besoin de passer en mode ordinateur. Le nom du pays s'affiche aussi en survolant un drapeau.", "Nuevo <b>diseño para móvil</b>: cada club, país o seleccionador es ahora una tarjeta adaptada a la pantalla, con el nombre arriba, la bandera, el último trofeo y los detalles debajo. Ya no hace falta pasar al modo ordenador. El nombre del país también aparece al pasar el ratón sobre una bandera.", "Nuovo <b>layout per smartphone</b>: ogni club, paese o allenatore è ora una scheda adatta allo schermo, con il nome in alto, la bandiera, l'ultimo trofeo e i dettagli sotto. Non serve più passare alla modalità desktop. Il nome del paese compare anche passando il mouse su una bandiera.", "Neues <b>Handy-Layout</b>: Jeder Verein, jedes Land und jeder Trainer ist jetzt eine Karte, die auf den Bildschirm passt, mit dem Namen oben und darunter Flagge, letzter Titel und Details. Der Desktop-Modus ist nicht mehr nötig. Der Ländername erscheint auch, wenn man mit der Maus über eine Flagge fährt.", "Novo <b>layout para telemóvel</b>: cada clube, país ou selecionador é agora um cartão adaptado ao ecrã, com o nome em cima, a bandeira, o último troféu e os detalhes por baixo. Já não é preciso mudar para o modo computador. O nome do país também aparece ao passar o rato sobre uma bandeira."] ] },
   { v: "1.9", d: "2026-12-29", n: [
     ["New <b>💬 feedback bubble</b> at the bottom left: send a suggestion, report an error, share an improvement or a new ranking idea. Leave your club name and ID and I'll reply in the game. Quick answers to common questions are included.", "Nouvelle <b>bulle 💬 de retours</b> en bas à gauche : envoyez une suggestion, signalez une erreur, partagez une idée d'amélioration ou de nouveau classement. Indiquez le nom et l'identifiant de votre club et je vous répondrai dans le jeu. Des réponses rapides aux questions fréquentes sont incluses.", "Nueva <b>burbuja 💬 de comentarios</b> abajo a la izquierda: envía una sugerencia, informa de un error o comparte una idea de mejora o de nueva clasificación. Indica el nombre y el ID de tu club y te responderé en el juego. Incluye respuestas rápidas a las preguntas frecuentes.", "Nuovo <b>fumetto 💬 per i feedback</b> in basso a sinistra: invia un suggerimento, segnala un errore o condividi un'idea di miglioramento o di nuova classifica. Indica nome e ID del tuo club e ti risponderò nel gioco. Include risposte rapide alle domande frequenti.", "Neue <b>💬-Feedback-Blase</b> unten links: Vorschlag senden, Fehler melden, Verbesserungs- oder Ranglisten-Idee teilen. Geben Sie Namen und ID Ihres Vereins an, dann antworte ich im Spiel. Mit schnellen Antworten auf häufige Fragen.", "Novo <b>balão 💬 de comentários</b> em baixo à esquerda: envie uma sugestão, reporte um erro ou partilhe uma ideia de melhoria ou de novo ranking. Indique o nome e o ID do seu clube e responderei no jogo. Inclui respostas rápidas às perguntas frequentes."]] },
   { v: "1.8", d: "2026-12-29", n: [
@@ -1013,6 +1057,7 @@ function render() {
   document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map(h => el("th", {}, h))));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
     .map({ clubs: rowClub, nations: rowNation, wins: rowWins, managers: rowManager, values: rowValue, history: rowEvent }[tab]));
+  if (tab !== "history") { const hl = [...document.querySelectorAll("#head th")].map(h => h.textContent); document.querySelectorAll("#rows tr").forEach(tr => [...tr.children].forEach((td, i) => { if (hl[i]) td.dataset.l = hl[i]; })); }
   if (!list.length && favOnly && ranked) document.getElementById("rows").replaceChildren(el("tr", {}, el("td", { colSpan: 9, className: "txt" }, t("nofav"))));
   const what = t({ clubs: "w_clubs", nations: "w_nations", wins: "w_nations", managers: "w_clubs", values: "w_clubs", history: "w_events" }[tab]);
   document.getElementById("sub").textContent = `${list.length} ${what} · ${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`
