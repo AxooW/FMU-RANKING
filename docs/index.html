@@ -122,8 +122,19 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 #cont option{font-weight:400}
 #cont option[value=all]{font-weight:700}
 #cont.on{border-color:var(--c1);font-weight:600}
-#cont[hidden]{display:none}
-@media(max-width:700px){.qrow{flex-wrap:wrap}#q{flex:1 1 100%}#cont{flex:1 1 0;min-width:0;max-width:none}}
+#cont[hidden],#ctry[hidden]{display:none}
+#ctry{flex:none;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit;cursor:pointer;max-width:200px;font-weight:700}
+#ctry option{font-weight:400}#ctry option[value=all]{font-weight:700}
+#ctry:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent)}
+#ctry.on{border-color:var(--c1)}
+#sortbox{display:flex;gap:6px;align-items:center}
+#sortbox[hidden]{display:none}
+#sortsel{flex:1 1 auto;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);font:inherit;cursor:pointer;max-width:210px}
+#sortdir{padding:6px 12px!important;font-size:1.1rem!important}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--ink)}
+th.sorted{color:var(--ink)}
+@media(max-width:700px){.qrow{flex-wrap:wrap}#q{flex:1 1 100%}#cont,#ctry{flex:1 1 45%;min-width:0;max-width:none}#sortbox{flex:1 1 0;order:3}#qrow-fav{order:4}#favf{order:4}#sortsel{max-width:none}}
 .qrow .tb:hover{background:rgba(224,168,0,.32)}
 .qrow .tb[aria-pressed=true]{background:#e0a800;border-color:#e0a800;color:#1a1400;box-shadow:0 0 0 3px rgba(224,168,0,.3)}
 .nm{display:inline-flex;align-items:center;gap:6px}
@@ -360,6 +371,8 @@ main.langswap{animation:langfade .4s ease-out}
     <div class="skel" id="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="qrow"><input id="q" type="search" placeholder="Search…" aria-label="Search">
     <select id="cont"></select>
+    <select id="ctry" hidden></select>
+    <span id="sortbox" hidden><select id="sortsel" aria-label="Sort"></select><button type="button" id="sortdir" class="tb"></button></span>
     <button type="button" id="favf" class="tb" aria-pressed="false"></button></div>
     <div class="wrap"><table>
     <thead id="head"></thead>
@@ -440,6 +453,11 @@ const UI = {
   nofav: ["No favorites here yet: click the ☆ next to a name to add one.", "Aucun favori ici pour l'instant : cliquez sur ☆ à côté d'un nom pour en ajouter.", "Aún no hay favoritos aquí: pulsa ☆ junto a un nombre para añadir uno.", "Nessun preferito qui: clicca ☆ accanto a un nome per aggiungerlo.", "Noch keine Favoriten: Klicken Sie auf ☆ neben einem Namen, um einen hinzuzufügen.", "Ainda não há favoritos aqui: clique em ☆ ao lado de um nome para adicionar."],
   m_values: ["Clubs Value", "Valeur des clubs", "Valor de los clubes", "Valore dei club", "Vereinswert", "Valor dos clubes"],
   m_about: ["About & Contact", "À propos et contact", "Acerca de y contacto", "Info e contatti", "Info & Kontakt", "Sobre e contacto"],
+  s_allc: ["All countries", "Tous les pays", "Todos los países", "Tutti i paesi", "Alle Länder", "Todos os países"],
+  s_sort: ["Sort by", "Trier par", "Ordenar por", "Ordina per", "Sortieren nach", "Ordenar por"],
+  s_rank: ["Ranking", "Classement", "Clasificación", "Classifica", "Rangliste", "Classificação"],
+  s_asc: ["Ascending", "Croissant", "Ascendente", "Crescente", "Aufsteigend", "Ascendente"],
+  s_desc: ["Descending", "Décroissant", "Descendente", "Decrescente", "Absteigend", "Descendente"],
   h_club: ["Club", "Club", "Club", "Club", "Verein", "Clube"],
   h_country: ["Country", "Pays", "País", "Paese", "Land", "País"],
   h_trophies: ["Trophies", "Trophées", "Trofeos", "Trofei", "Titel", "Troféus"],
@@ -716,6 +734,53 @@ function evText(e) {
 const fmtDate = d => { try { return new Date(d + "T00:00:00Z").toLocaleDateString(LOCALE[lang], { timeZone: "UTC" }); } catch (e) { return d; } };
 const rankLabel = r => ({ "Clubs Trophies": t("m_clubs"), "Countries Trophies": t("m_nations"), "Clubs Value": t("m_values"), "Countries Wins": t("m_wins"), "Countries Managers": t("m_managers") })[r] || r;
 
+// ---- Tri (Clubs Trophies, Clubs Value, Countries Managers) ----
+const SORTABLE = {
+  clubs: [["rank", "s_rank"], ["name", "h_club"], ["country", "h_country"], ["last", "h_last"], ["total", "h_total"]],
+  values: [["rank", "s_rank"], ["name", "h_club"], ["country", "h_country"], ["economy", "h_economy"], ["value", "h_value"]],
+  managers: [["rank", "s_rank"], ["name", "h_club"], ["country", "h_country"], ["played", "h_matches"], ["wins", "h_wins"], ["trophies", "h_trophies"]]
+};
+const SORTCOL = { clubs: { 0: "rank", 3: "name", 5: "last", 6: "total" }, values: { 0: "rank", 3: "name", 4: "economy", 5: "value" },
+  managers: { 0: "rank", 3: "name", 5: "played", 6: "wins", 7: "trophies" } };
+const TEXTKEYS = new Set(["name", "country", "economy"]);
+const sortSt = {};
+const getSort = tb => sortSt[tb] || { k: "rank", d: 1 };
+function numVal(v) {
+  const m = String(v || "").replace(/[\s\u00a0\u202f,]/g, "").match(/([\d.]+)\s*([KMBkmb])?/);
+  if (!m) return 0;
+  return parseFloat(m[1]) * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || "").toLowerCase()] || 1);
+}
+function sortKey(tb, k, x) {
+  switch (k) {
+    case "name": return (x.name || "").toLowerCase();
+    case "country": return cname(x.country || x.cc || "", "").toLowerCase();
+    case "economy": return eco(x.economy || "").toLowerCase();
+    case "value": return numVal(x.value);
+    case "last": return x.last ? x.last.season : 0;
+    case "total": return x.total;
+    default: return x[k] != null ? x[k] : x.rank;
+  }
+}
+function sortList(tb, list) {
+  const { k, d } = getSort(tb);
+  if (k === "rank" && d === 1) return list;
+  return list.sort((a, b) => { const va = sortKey(tb, k, a), vb = sortKey(tb, k, b);
+    return (va < vb ? -1 : va > vb ? 1 : 0) * d || a.rank - b.rank; });
+}
+function setSort(tb, k) {
+  const cur = getSort(tb);
+  sortSt[tb] = cur.k === k ? { k, d: -cur.d } : { k, d: (TEXTKEYS.has(k) || k === "rank") ? 1 : -1 };
+  render();
+}
+function sortUI() {
+  const box = document.getElementById("sortbox"), opts = SORTABLE[tab];
+  box.hidden = !opts; if (!opts) return;
+  const sel = document.getElementById("sortsel"), st = getSort(tab);
+  sel.replaceChildren(...opts.map(([k, lab]) => el("option", { value: k }, `${t("s_sort")} : ${t(lab)}`)));
+  sel.value = st.k; sel.title = t("s_sort");
+  const btn = document.getElementById("sortdir");
+  btn.textContent = st.d === 1 ? "↑" : "↓"; btn.title = btn.ariaLabel = st.d === 1 ? t("s_asc") : t("s_desc");
+}
 const HEAD = () => ({
   clubs: ["#", "", "", t("h_club"), t("h_trophies"), t("h_last"), t("h_total")],
   nations: ["#", "", t("h_country"), t("h_trophies"), t("h_last"), t("h_total")],
@@ -749,6 +814,19 @@ function contUI() {
   sel.replaceChildren(...["all", "eu", "na", "sa", "af", "as", "oc"].map(k => { const o = el("option", { value: k }, t("c_" + k)); o.selected = k === cont; return o; }));
   sel.setAttribute("aria-label", t("c_all"));
   sel.classList.toggle("on", cont !== "all");
+}
+let ctry = "all";
+const CTAB = new Set(["clubs", "values", "managers"]);
+const cOf = x => String(x.country || x.cc || "").toLowerCase();
+function ctryUI(src, show) {
+  const sel = document.getElementById("ctry");
+  sel.hidden = !show; if (!show) return;
+  const n = {};
+  for (const x of src) { const c = cOf(x); if (c) n[c] = (n[c] || 0) + 1; }
+  if (ctry !== "all" && !n[ctry]) ctry = "all";
+  const arr = Object.keys(n).map(c => [c, cname(c, c.toUpperCase())]).sort((a, b) => a[1].localeCompare(b[1], LOCALE[lang]));
+  sel.replaceChildren(el("option", { value: "all" }, t("s_allc")), ...arr.map(([c, nm]) => el("option", { value: c }, `${nm} (${n[c]})`)));
+  sel.value = ctry; sel.setAttribute("aria-label", t("s_allc")); sel.classList.toggle("on", ctry !== "all");
 }
 let favOnly = false;
 const favKey = (tb, x) => (tb === "nations" || tb === "wins") ? "n:" + x.code : "c:" + x.id;
@@ -851,6 +929,9 @@ const rowEvent = e => el("tr", {},
 
 // Patch Notes : ajouter une entrée EN HAUT à chaque mise à jour du site (d = date ISO, facultative)
 const PATCH = [
+  { v: "1.11", d: "2026-12-30", n: [
+    ["<b>Sorting</b> in Clubs Trophies, Clubs Value and Countries Managers: click a column title (or use “Sort by” on your phone) to sort by club, country, last trophy, total, value, matches, wins... Click again to reverse. Ranks always keep their official number.", "<b>Tri</b> dans Clubs Trophies, Clubs Value et Countries Managers : cliquez sur le titre d'une colonne (ou utilisez « Trier par » sur téléphone) pour trier par club, pays, dernier trophée, total, valeur, matchs, victoires... Cliquez à nouveau pour inverser. Les rangs gardent toujours leur numéro officiel.", "<b>Orden</b> en Clubs Trophies, Clubs Value y Countries Managers: haz clic en el título de una columna (o usa «Ordenar por» en el móvil) para ordenar por club, país, último trofeo, total, valor, partidos, victorias... Haz clic otra vez para invertir. Las posiciones mantienen siempre su número oficial.", "<b>Ordinamento</b> in Clubs Trophies, Clubs Value e Countries Managers: clicca sul titolo di una colonna (o usa «Ordina per» su smartphone) per ordinare per club, paese, ultimo trofeo, totale, valore, partite, vittorie... Clicca di nuovo per invertire. Le posizioni mantengono sempre il loro numero ufficiale.", "<b>Sortierung</b> in Clubs Trophies, Clubs Value und Countries Managers: Klicken Sie auf eine Spaltenüberschrift (oder nutzen Sie „Sortieren nach“ auf dem Handy), um nach Verein, Land, letztem Titel, Gesamt, Wert, Spielen, Siegen... zu sortieren. Erneut klicken kehrt um. Die Ränge behalten immer ihre offizielle Nummer.", "<b>Ordenação</b> em Clubs Trophies, Clubs Value e Countries Managers: clique no título de uma coluna (ou use «Ordenar por» no telemóvel) para ordenar por clube, país, último troféu, total, valor, jogos, vitórias... Clique outra vez para inverter. As posições mantêm sempre o seu número oficial."],
+    ["New <b>country filter</b> in Clubs Trophies, Clubs Value and Countries Managers: show only the clubs of one country, for example the French clubs. Ranks are renumbered inside the chosen country, as for continents.", "Nouveau <b>filtre par pays</b> dans Clubs Trophies, Clubs Value et Countries Managers : n'affichez que les clubs d'un pays, par exemple les clubs français. Les rangs sont renumérotés dans le pays choisi, comme pour les continents.", "Nuevo <b>filtro por país</b> en Clubs Trophies, Clubs Value y Countries Managers: muestra solo los clubes de un país, por ejemplo los clubes franceses. Las posiciones se renumeran dentro del país elegido, como con los continentes.", "Nuovo <b>filtro per paese</b> in Clubs Trophies, Clubs Value e Countries Managers: mostra solo i club di un paese, ad esempio i club francesi. Le posizioni vengono rinumerate all'interno del paese scelto, come per i continenti.", "Neuer <b>Länderfilter</b> in Clubs Trophies, Clubs Value und Countries Managers: Zeigen Sie nur die Vereine eines Landes, zum Beispiel die französischen. Die Ränge werden innerhalb des gewählten Landes neu nummeriert, wie bei den Kontinenten.", "Novo <b>filtro por país</b> em Clubs Trophies, Clubs Value e Countries Managers: mostre apenas os clubes de um país, por exemplo os clubes franceses. As posições são renumeradas dentro do país escolhido, como nos continentes."] ] },
   { v: "1.10", d: "2026-12-30", n: [
     ["New <b>phone layout</b>: each club, country or manager is now a card that fits the screen, with the name on top, the flag, the last trophy and the details below. No more need to switch to desktop mode. Country names also show when you hover over a flag.", "Nouvel <b>affichage téléphone</b> : chaque club, pays ou sélectionneur devient une carte adaptée à l'écran, avec le nom en haut, puis le drapeau, le dernier trophée et les détails. Plus besoin de passer en mode ordinateur. Le nom du pays s'affiche aussi en survolant un drapeau.", "Nuevo <b>diseño para móvil</b>: cada club, país o seleccionador es ahora una tarjeta adaptada a la pantalla, con el nombre arriba, la bandera, el último trofeo y los detalles debajo. Ya no hace falta pasar al modo ordenador. El nombre del país también aparece al pasar el ratón sobre una bandera.", "Nuovo <b>layout per smartphone</b>: ogni club, paese o allenatore è ora una scheda adatta allo schermo, con il nome in alto, la bandiera, l'ultimo trofeo e i dettagli sotto. Non serve più passare alla modalità desktop. Il nome del paese compare anche passando il mouse su una bandiera.", "Neues <b>Handy-Layout</b>: Jeder Verein, jedes Land und jeder Trainer ist jetzt eine Karte, die auf den Bildschirm passt, mit dem Namen oben und darunter Flagge, letzter Titel und Details. Der Desktop-Modus ist nicht mehr nötig. Der Ländername erscheint auch, wenn man mit der Maus über eine Flagge fährt.", "Novo <b>layout para telemóvel</b>: cada clube, país ou selecionador é agora um cartão adaptado ao ecrã, com o nome em cima, a bandeira, o último troféu e os detalhes por baixo. Já não é preciso mudar para o modo computador. O nome do país também aparece ao passar o rato sobre uma bandeira."],
     ["The <b>feedback button</b> is now always visible at the bottom left, with its label.", "Le <b>bouton de retours</b> est maintenant toujours visible en bas à gauche, avec son texte.", "El <b>botón de opiniones</b> ahora está siempre visible abajo a la izquierda, con su texto.", "Il <b>pulsante dei commenti</b> è ora sempre visibile in basso a sinistra, con la sua scritta.", "Der <b>Feedback-Button</b> ist jetzt immer unten links sichtbar, mit Beschriftung.", "O <b>botão de opiniões</b> está agora sempre visível em baixo à esquerda, com o seu texto."] ] },
@@ -1035,6 +1116,7 @@ function render() {
   document.querySelector(".qrow").hidden = isAbout || isHome || !loaded;
   const fb = document.getElementById("favf");
   document.getElementById("cont").hidden = !ranked; if (ranked) contUI();
+  sortUI();
   fb.hidden = !ranked; fb.textContent = "★ " + t("fav"); fb.setAttribute("aria-pressed", favOnly);
   document.querySelector(".wrap").hidden = isAbout || isHome || !loaded;
   document.getElementById("about").hidden = tab !== "about";
@@ -1052,10 +1134,19 @@ function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   let src = { clubs, nations, wins: winsList, managers, values, history: events }[tab];
   if (ranked && cont !== "all") src = src.filter(x => contOf(tab, x) === cont).map((x, i) => ({ ...x, rank: i + 1 }));
+  ctryUI(src, CTAB.has(tab));
+  if (CTAB.has(tab) && ctry !== "all") src = src.filter(x => cOf(x) === ctry).map((x, i) => ({ ...x, rank: i + 1 }));
   const label = x => tab === "history" ? evText(x) : (tab === "nations" || tab === "wins") ? cname(x.code, x.name) : x.name;
-  const list = src.filter(x => (!favOnly || !ranked || FAV.has(favKey(tab, x))) && (!q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q)));
+  const list0 = src.filter(x => (!favOnly || !ranked || FAV.has(favKey(tab, x))) && (!q || label(x).toLowerCase().includes(q) || (x.name || "").toLowerCase().includes(q) || rankLabel(x.ranking || "").toLowerCase().includes(q)));
+  const list = SORTABLE[tab] ? sortList(tab, list0) : list0;
   document.querySelector("table").className = "t-" + tab;
-  document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map(h => el("th", {}, h))));
+  document.getElementById("head").replaceChildren(el("tr", {}, ...HEAD()[tab].map((h, i) => {
+    const k = SORTCOL[tab] && SORTCOL[tab][i];
+    if (!k) return el("th", {}, h);
+    const st = getSort(tab), th = el("th", { className: "sortable" + (st.k === k ? " sorted" : ""), title: t("s_sort") }, h + (st.k === k ? (st.d === 1 ? " ▴" : " ▾") : ""));
+    th.onclick = () => setSort(tab, k);
+    return th;
+  })));
   document.getElementById("rows").replaceChildren(...list.slice(0, tab === "history" ? 500 : list.length)
     .map({ clubs: rowClub, nations: rowNation, wins: rowWins, managers: rowManager, values: rowValue, history: rowEvent }[tab]));
   if (tab !== "history") { const hl = [...document.querySelectorAll("#head th")].map(h => h.textContent); document.querySelectorAll("#rows tr").forEach(tr => [...tr.children].forEach((td, i) => { if (hl[i]) td.dataset.l = hl[i]; })); }
@@ -1106,6 +1197,9 @@ function vlineUI() {
 for (const k of ["home", "clubs", "nations", "wins", "managers", "values", "history", "patch", "about"]) document.getElementById("b-" + k).onclick = () => setTab(k);
 document.getElementById("favf").onclick = () => { favOnly = !favOnly; render(); };
 document.getElementById("cont").onchange = e => { cont = e.target.value; render(); };
+document.getElementById("ctry").onchange = e => { ctry = e.target.value; render(); };
+document.getElementById("sortsel").onchange = e => { const c = getSort(tab); sortSt[tab] = { k: e.target.value, d: (TEXTKEYS.has(e.target.value) || e.target.value === "rank") ? 1 : -1 }; render(); };
+document.getElementById("sortdir").onclick = () => { const c = getSort(tab); sortSt[tab] = { k: c.k, d: -c.d }; render(); };
 document.getElementById("q").oninput = render;
 render();
 fbBuild();
