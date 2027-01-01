@@ -3,7 +3,7 @@
 Entrées : clubs.txt (un identifiant de club par ligne), cups.json (pays -> nom de la coupe),
 seed.csv (facultatif). FMU_EMAIL et FMU_PASSWORD en variables d'environnement.
 """
-import csv, json, os, re, sys, time
+import csv, json, os, random, re, sys, time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -209,6 +209,162 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
 MANAGER_FIRST = "2026-11-13"   # premier jour de la saison 178 (le Danemark a joué le 13/11) (début du classement des sélectionneurs)
 MANAGER_SEASON = 178
 OUT_MGR = ROOT / "docs" / "managers.json"
+
+# ---- Top Transferts : les plus gros transferts entre deux clubs, lus dans l'historique de chaque club ----
+OUT_TRANSFERS = ROOT / "docs" / "transfers.json"
+HIST_STATE = ROOT / "docs" / "hist_state.json"   # mémoire : clubs déjà lus + gros transferts retenus
+MIN_TRANSFER = 10_000_000_000   # 10 milliards (11 chiffres) : en dessous, le transfert est ignoré
+HIST_PER_DAY = 300              # historiques lus par jour (première exécution : tous les clubs)
+TOP_TRANSFERS = 50
+KEEP_TRANSFERS = 500            # transferts gardés en mémoire
+HIST = {"done": {}, "transfers": {}, "players": {}}
+START = time.time()
+HIST_DEADLINE_MIN = 300         # minutes depuis le début du script ; au-delà, on arrête de lire des historiques (lus les jours suivants). GitHub coupe à 360.
+PIC_REFRESH_DAYS = 7            # photo / statut « retraité » des joueurs du top : revérifiés toutes les semaines
+HIST_TODAY = set()
+TODAY = datetime.now(timezone.utc).date().isoformat()
+HIST_JS = """async (id) => {
+  const r = await fetch('/ajax/history.ajax.php', {method: 'POST', credentials: 'same-origin',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest'},
+    body: 'club_id=' + encodeURIComponent(id)});
+  return r.ok ? await r.text() : '';
+}"""
+
+
+def to_int(v):
+    """Montant en entier : on ignore points, virgules et espaces (et une éventuelle partie décimale)."""
+    s = re.sub(r"[.,]\d{1,2}$", "", str(v if v is not None else "").strip())
+    s = re.sub(r"\D", "", s)
+    return int(s) if s else 0
+
+
+def plan_history(cands):
+    """Choisit les clubs dont on lit l'historique aujourd'hui : d'abord ceux jamais lus, puis les plus anciens."""
+    global HIST
+    first = not HIST_STATE.exists()
+    HIST = jload(HIST_STATE, {"done": {}, "transfers": {}})
+    HIST.setdefault("done", {})
+    HIST.setdefault("transfers", {})
+    HIST.setdefault("players", {})
+    order = list(dict.fromkeys(cands))
+    random.Random(TODAY).shuffle(order)                       # pas les mêmes clubs d'un jour à l'autre
+    order.sort(key=lambda c: HIST["done"].get(c, ""))         # (tri stable : jamais lus d'abord)
+    n = len(order) if first else HIST_PER_DAY
+    HIST_TODAY.update(order[:n])
+    print(f"Historiques des transferts : {len(HIST_TODAY)} clubs à lire aujourd'hui"
+          + (" (première lecture complète)" if first else "") + f", {len(HIST['transfers'])} gros transferts en mémoire.")
+
+
+def fetch_history(pg, cid):
+    txt = pg.evaluate(HIST_JS, cid) or ""
+    i = txt.find("{")
+    d = json.loads(txt[i:]) if i >= 0 else None
+    if not isinstance(d, dict) or "transfers" not in d:
+        raise ValueError("réponse inattendue")
+    return d
+
+
+def keep_transfers(d, cid, me):
+    """Garde les transferts >= MIN_TRANSFER entre deux clubs (les ventes à l'agent, club 0, sont ignorées)."""
+    n = 0
+    for v in (d.get("transfers") or {}).values():
+        if not isinstance(v, dict):
+            continue
+        for p in (v.get("players") or {}).values():
+            if not isinstance(p, dict):
+                continue
+            buyer, seller = str(p.get("buyer") or "0"), str(p.get("seller") or "0")
+            price = to_int(p.get("price"))
+            if price < MIN_TRANSFER or "0" in (buyer, seller) or cid not in (buyer, seller):
+                continue
+            other_id = seller if buyer == cid else buyer
+            other = {"id": other_id, "name": p.get("club_name") or "", "country": p.get("club_country") or ""}
+            mine = {"id": cid, "name": me.get("name", ""), "country": me.get("country", ""), "logo": me.get("logo", "")}
+            rec = {"k": f"{p.get('player_id')}-{p.get('time')}", "pid": str(p.get("player_id")),
+                   "name": p.get("player_name") or "", "pc": p.get("player_country") or "",
+                   "price": price, "season": to_int(v.get("season")), "t": to_int(p.get("time")),
+                   "seller": mine if seller == cid else other, "buyer": mine if buyer == cid else other}
+            old = HIST["transfers"].get(rec["k"])
+            if old:   # même transfert vu des deux côtés : on complète ce qui manque (logo, pays...)
+                for side in ("seller", "buyer"):
+                    for f, val in rec[side].items():
+                        if val and not old[side].get(f):
+                            old[side][f] = val
+            else:
+                HIST["transfers"][rec["k"]] = rec
+                n += 1
+    return n
+
+
+def read_history(pg, cid, html):
+    """Historique des transferts d'un club (une demande de plus). Un échec ne change rien au reste."""
+    if time.time() - START > HIST_DEADLINE_MIN * 60:
+        return      # trop tard : ce club sera lu un des jours suivants (il n'est pas marqué comme lu)
+    try:
+        d = fetch_history(pg, cid)
+        n = keep_transfers(d, cid, parse_basic(html) or {})
+        HIST["done"][cid] = TODAY
+        if n:
+            print(f"[{cid}] {n} nouveau(x) gros transfert(s)")
+    except Exception as e:
+        print(f"[{cid}] historique illisible : {e}")
+
+
+def top_records():
+    return sorted(HIST["transfers"].values(), key=lambda r: (-r["price"], r["t"]))[:TOP_TRANSFERS]
+
+
+def check_player(pg, pid):
+    """Page du joueur : visage (réglages de l'image) s'il est en activité. Retraité = la page n'existe plus."""
+    pg.goto(f"{BASE}/players/{pid}/", wait_until="domcontentloaded")
+    html = pg.content()
+    m = re.search(r"player_pic2\.php\?([^'\"\s]+)", html)
+    if m and f"var player_id = {pid}" in html:
+        q = re.sub(r"&w=\d+", "", m.group(1).replace("&amp;", "&"))
+        return {"live": True, "pic": q}
+    if "top_menu" in html:      # page du jeu normale, mais sans ce joueur : il a pris sa retraite
+        return {"live": False, "pic": None}
+    return None                  # page illisible (panne, connexion...) : on réessaie plus tard
+
+
+def refresh_players(pg):
+    """Vérifie les joueurs du top 50 : nouveaux, ou pas vérifiés depuis PIC_REFRESH_DAYS jours."""
+    pl = HIST["players"]
+    today = datetime.fromisoformat(TODAY).date()
+    n = 0
+    for r in top_records():
+        info = pl.get(r["pid"])
+        if info and (not info["live"] or (today - datetime.fromisoformat(info["chk"]).date()).days < PIC_REFRESH_DAYS):
+            continue        # retraité (définitif) ou vérifié récemment
+        try:
+            res = check_player(pg, r["pid"])
+        except Exception as e:
+            print(f"[joueur {r['pid']}] erreur : {e}")
+            res = None
+        time.sleep(PAUSE)
+        if res is None:
+            continue
+        pl[r["pid"]] = {**res, "chk": TODAY}
+        n += 1
+    print(f"Photos des joueurs du top : {n} vérifiés.")
+
+
+def write_transfers(stamp, cands):
+    cset = set(cands)
+    HIST["done"] = {c: d for c, d in HIST["done"].items() if c in cset}
+    best = sorted(HIST["transfers"].values(), key=lambda r: (-r["price"], r["t"]))[:KEEP_TRANSFERS]
+    HIST["transfers"] = {r["k"]: r for r in best}
+    HIST["players"] = {p: v for p, v in HIST["players"].items() if any(r["pid"] == p for r in best)}
+    top = []
+    for i, r in enumerate(best[:TOP_TRANSFERS], 1):
+        info = HIST["players"].get(r["pid"]) or {}
+        top.append({"rank": i, "pid": r["pid"], "name": r["name"], "pc": r["pc"], "price": r["price"], "season": r["season"],
+                    "live": bool(info.get("live")), "pic": info.get("pic") if info.get("live") else None,
+                    "seller": r["seller"], "buyer": r["buyer"]})
+    HIST_STATE.write_text(json.dumps(HIST, ensure_ascii=False), encoding="utf-8")
+    OUT_TRANSFERS.write_text(json.dumps({"updated": stamp, "min_price": MIN_TRANSFER, "read": len(HIST["done"]),
+                                         "clubs": len(cset), "top": top}, ensure_ascii=False), encoding="utf-8")
+    print(f"Top Transferts : {len(top)} transferts affichés ({len(HIST['done'])}/{len(cset)} clubs lus au moins une fois).")
 
 
 def match_dict(mid, date, gh, ga, home, opp_href):
@@ -521,6 +677,9 @@ def read_club(pg, cid, cups, data):
             SEASON = int(m.group(1))
         keep_value(html)
         c = parse(html, cups)
+        if c and cid in HIST_TODAY:
+            time.sleep(PAUSE)
+            read_history(pg, cid, html)
     except Exception as e:
         print(f"[{cid}] erreur : {e}")
         c = None
@@ -534,7 +693,11 @@ def read_rich(pg, cid):
     """Club ajouté à la main dans rich.txt : on ne lit que sa valeur."""
     try:
         pg.goto(f"{BASE}/club/{cid}/", wait_until="domcontentloaded")
-        ok = keep_value(pg.content())
+        html = pg.content()
+        ok = keep_value(html)
+        if ok and cid in HIST_TODAY:
+            time.sleep(PAUSE)
+            read_history(pg, cid, html)
     except Exception as e:
         print(f"[{cid}] erreur : {e}")
         ok = False
@@ -574,6 +737,7 @@ def main():
     today_d = datetime.now(timezone.utc).date().isoformat()
     data, nations, new_clubs, unknown, failed = {}, [], [], set(), []
     known = set(ids)
+    plan_history(ids + rich_ids)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         pg = browser.new_page()
@@ -638,12 +802,14 @@ def main():
                     "last": {"tier": last[0], "name": last[1], "season": last[2]}})
             time.sleep(PAUSE)
         for cid in new_clubs:
+            HIST_TODAY.add(cid)
             if read_club(pg, cid, cups, data):
                 ids.append(cid)
                 print(f"Nouveau club ajouté : {data[cid]['name']} ({cid})")
         for cid in rich_ids:  # clubs riches sans trophée : seule leur valeur est lue
             if cid not in VALUES:
                 read_rich(pg, cid)
+        refresh_players(pg)
         browser.close()
 
     # Échecs de lecture : un club n'est retiré qu'après MAX_FAILS jours d'échec consécutifs
@@ -797,6 +963,7 @@ def main():
     print(f"Countries Wins : {len(ranked_w)} pays classés.")
     OUT_MGR.write_text(json.dumps({"updated": stamp, "managers": managers}, ensure_ascii=False), encoding="utf-8")
     print(f"Countries Managers : {len(managers)} clubs classés.")
+    write_transfers(stamp, list(dict.fromkeys(ids + rich_ids)))
     OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
     OUT_VAL.write_text(json.dumps({"version": 2, "updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
                                   ensure_ascii=False), encoding="utf-8")
