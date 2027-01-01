@@ -33,6 +33,7 @@ h1{font:800 2rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 4px}
 .menu button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .menu .grp{margin:14px 12px 2px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 .menu button:focus-visible,#q:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.rkintro{background:var(--row);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:12px 16px;margin:0 0 12px;line-height:1.5;font-size:.95rem}
 .about{background:var(--row);border:1px solid var(--line);border-radius:12px;padding:20px 24px;max-width:none;line-height:1.55}
 .about h2{font:700 1.25rem var(--display);margin:0 0 6px}
 .about h3{font:700 1rem var(--display);margin:20px 0 4px}
@@ -145,7 +146,7 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 .hr .nmx{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hr .fig{font:700 1.15rem var(--display);font-variant-numeric:tabular-nums}
 .hr .ic{display:flex;justify-content:center}
-.hr img.logo{width:30px;height:30px}.hr img.flag{width:30px}
+.hr img.logo{width:30px;height:30px}.hr img.flag{width:30px}.hr img.ph{width:34px;height:34px}
 .he{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:.9rem}
 .he:first-of-type{border-top:0}
 .he .dd{color:var(--mute);white-space:nowrap}
@@ -305,6 +306,12 @@ section.swap .wrap,section.swap .home,section.swap .about{animation:fadein .28s 
 .tc .nm{min-width:0}
 .tc img{margin:0!important}
 .tc img.logo{width:30px;height:30px}
+@media(min-width:701px){
+  table.t-transfers td:is(:nth-child(3),:nth-child(5)) .tc{justify-content:center;text-align:center}
+  table.t-transfers td:is(:nth-child(3),:nth-child(5)) .tc .nm{white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:190px;line-height:1.25;text-align:center}
+  table.t-transfers td:is(:nth-child(3),:nth-child(5)) .tc .nm a{display:block;text-align:center}
+  table.t-transfers td.fee{min-width:120px;padding-left:14px;padding-right:14px}
+}
 img.ph{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#c9d0da}
 td.fee{font-weight:800;white-space:nowrap;text-align:center}
 td.ssn{white-space:nowrap;font-weight:600}
@@ -376,6 +383,7 @@ main.langswap{animation:langfade .4s ease-out}
   </nav>
   <section>
     <div class="skel" id="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="rkintro" id="rkintro" hidden></div>
     <div class="qrow"><input id="q" type="search" placeholder="Search…" aria-label="Search">
     <select id="cont"></select>
     <select id="ctry" hidden></select>
@@ -878,7 +886,7 @@ function homeCard(tb, titleKey, rows, fig) {
   const go = el("button", { type: "button" }, t("h_seeall") + " →"); go.onclick = () => setTab(tb);
   card.append(el("h3", {}, rankLabel(titleKey), go));
   for (const x of rows) card.append(el("div", { className: "hr" }, badge(x.rank),
-    el("span", { className: "ic" }, tb === "nations" || tb === "wins" ? flag(x.code) : logoImg(x)),
+    el("span", { className: "ic" }, tb === "nations" || tb === "wins" ? flag(x.code) : tb === "transfers" ? playerPic(x) : logoImg(x)),
     el("span", { className: "nmx" }, tb === "nations" || tb === "wins" ? cname(x.code, x.name) : x.name), el("span", { className: "fig" }, fig(x))));
   return card;
 }
@@ -1088,6 +1096,7 @@ function render() {
   document.getElementById("totop").title = document.getElementById("totop").ariaLabel = t("totop");
   const isPatch = tab === "patch", isAbout = tab === "about" || isPatch, isHome = tab === "home", ranked = !isAbout && !isHome && tab !== "history";
   document.getElementById("skel").hidden = loaded || isAbout;
+  document.getElementById("rkintro").hidden = true;
   document.querySelector(".qrow").hidden = isAbout || isHome || !loaded;
   const fb = document.getElementById("favf");
   const noFav = tab === "transfers";
@@ -1106,6 +1115,8 @@ function render() {
   if (tab === "about") { setupAbout(); document.getElementById("sub").textContent = t("m_about"); return; }
   if (!loaded) { document.getElementById("sub").textContent = t("loading"); return; }
   if (isHome) { renderHome(); document.getElementById("sub").textContent = `${t("updated")} ${new Date(updated).toLocaleString(LOCALE[lang])}`; return; }
+  const ik = { clubs: "a_rk1", values: "a_rk2", nations: "a_rk3", wins: "a_rk4", managers: "a_rk5", transfers: "a_rk7" }[tab];
+  const ib = document.getElementById("rkintro"); ib.hidden = !ik; if (ik) ib.innerHTML = t(ik);
   const q = document.getElementById("q").value.trim().toLowerCase();
   let src = { clubs, nations, wins: winsList, managers, values, transfers, history: events }[tab];
   if (ranked && cont !== "all") src = src.filter(x => contOf(tab, x) === cont).map((x, i) => ({ ...x, rank: i + 1 }));
