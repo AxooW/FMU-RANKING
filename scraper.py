@@ -214,7 +214,7 @@ OUT_MGR = ROOT / "docs" / "managers.json"
 OUT_TRANSFERS = ROOT / "docs" / "transfers.json"
 HIST_STATE = ROOT / "docs" / "hist_state.json"   # mémoire : clubs déjà lus + gros transferts retenus
 MIN_TRANSFER = 10_000_000_000   # 10 milliards (11 chiffres) : en dessous, le transfert est ignoré
-HIST_PER_DAY = 300              # historiques lus par jour (première exécution : tous les clubs)
+HIST_PER_DAY = 150              # historiques lus par jour (première exécution : tous les clubs)
 TOP_TRANSFERS = 50
 KEEP_TRANSFERS = 500            # transferts gardés en mémoire
 HIST = {"done": {}, "transfers": {}, "players": {}}
@@ -361,10 +361,22 @@ def write_transfers(stamp, cands):
         top.append({"rank": i, "pid": r["pid"], "name": r["name"], "pc": r["pc"], "price": r["price"], "season": r["season"],
                     "live": bool(info.get("live")), "pic": info.get("pic") if info.get("live") else None,
                     "seller": r["seller"], "buyer": r["buyer"]})
+    # Last Update : un transfert qui entre dans le top 50 est signalé (la toute première fois, on mémorise juste le top actuel)
+    events = []
+    baseline = "top_seen" in HIST
+    seen = set(HIST.get("top_seen", []))
+    for r, rec in zip(top, best[:TOP_TRANSFERS]):
+        if baseline and rec["k"] not in seen:
+            p = {"n": r["name"], "r": r["rank"], "v": f"{r['price'] / 1e6:,.2f}M", "s": r["seller"].get("name") or "?", "b": r["buyer"].get("name") or "?", "y": r["season"]}
+            events.append(("Top Transfers", "tr50in", p,
+                           f"{r['name']} enters the Top Transfers at #{r['rank']}: {p['s']} → {p['b']} for {p['v']} (S{r['season']})",
+                           {"pic": r["pic"]}))
+    HIST["top_seen"] = sorted(seen | {rec["k"] for rec in best[:TOP_TRANSFERS]})
     HIST_STATE.write_text(json.dumps(HIST, ensure_ascii=False), encoding="utf-8")
     OUT_TRANSFERS.write_text(json.dumps({"updated": stamp, "min_price": MIN_TRANSFER, "read": len(HIST["done"]),
                                          "clubs": len(cset), "top": top}, ensure_ascii=False), encoding="utf-8")
     print(f"Top Transferts : {len(top)} transferts affichés ({len(HIST['done'])}/{len(cset)} clubs lus au moins une fois).")
+    return [EV(*e) for e in events]
 
 
 def match_dict(mid, date, gh, ga, home, opp_href):
@@ -963,7 +975,9 @@ def main():
     print(f"Countries Wins : {len(ranked_w)} pays classés.")
     OUT_MGR.write_text(json.dumps({"updated": stamp, "managers": managers}, ensure_ascii=False), encoding="utf-8")
     print(f"Countries Managers : {len(managers)} clubs classés.")
-    write_transfers(stamp, list(dict.fromkeys(ids + rich_ids)))
+    for lab, txt, ref in write_transfers(stamp, list(dict.fromkeys(ids + rich_ids))):
+        new_ev.append({"date": today, "season": SEASON, "ranking": lab, "text": txt, "ref": ref})
+        print("Last Update :", lab, "-", txt)
     OUT_HIST.write_text(json.dumps({"events": (new_ev + hist)[:3000]}, ensure_ascii=False), encoding="utf-8")
     OUT_VAL.write_text(json.dumps({"version": 2, "updated": stamp, "top": TOP_VALUE, "missing": missing_ranks, "clubs": top},
                                   ensure_ascii=False), encoding="utf-8")
