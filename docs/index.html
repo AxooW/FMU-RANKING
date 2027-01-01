@@ -578,6 +578,8 @@ const UI = {
     "I trofei vengono letti dalle pagine del gioco, che mostrano il vincitore di una coppa nazionale, di un campionato o di una competizione intercontinentale solo dalla stagione successiva. Un club che ha appena vinto il suo primo trofeo comparirà quindi nelle classifiche solo all'inizio della prossima stagione. È normale, nessun problema.",
     "Die Titel werden von den Seiten des Spiels gelesen, die den Sieger eines nationalen Pokals, einer Liga oder eines interkontinentalen Wettbewerbs erst ab der folgenden Saison anzeigen. Ein Verein, der gerade seinen allerersten Titel gewonnen hat, erscheint daher erst mit Beginn der nächsten Saison in den Ranglisten. Das ist normal, kein Grund zur Sorge.",
     "Os troféus são lidos nas páginas do jogo, que só mostram o vencedor de uma taça nacional, de um campeonato ou de uma competição intercontinental a partir da época seguinte. Um clube que acabou de ganhar o seu primeiro troféu só aparecerá, por isso, nos rankings no início da próxima época. É normal, não há motivo para preocupação."],
+  b_wc: ["World Cup", "Coupe du monde", "Copa del Mundo", "Coppa del Mondo", "Weltmeisterschaft", "Campeonato do Mundo"],
+  b_cc: ["Continental competition", "Compétition continentale", "Competición continental", "Competizione continentale", "Kontinentaler Wettbewerb", "Competição continental"],
   a_cnt: [
     "For countries, red is the World Cup and blue the continental cups.",
     "Pour les pays, le rouge est la Coupe du monde et le bleu les coupes continentales.",
@@ -1118,8 +1120,8 @@ function render() {
   const ik = { clubs: "a_rk1", values: "a_rk2", nations: "a_rk3", wins: "a_rk4", managers: "a_rk5", transfers: "a_rk7" }[tab];
   const chips = `<p>${t("a_bub")} <span class="chip k0">${t("b0")}</span> <span class="chip k1">${t("b1")}</span> <span class="chip k2">${t("b2")}</span> <span class="chip k3">${t("b3")}</span></p>`;
   const ib = document.getElementById("rkintro"); ib.hidden = !ik && tab !== "history";
-  if (tab === "history") ib.innerHTML = `<strong>${t("a_how")}</strong><ul>${["a_how1", "a_how2", "a_how3", "a_how4", "a_how5"].map(k => `<li>${t(k)}</li>`).join("")}</ul>`;
-  else if (ik) ib.innerHTML = t(ik) + (tab === "clubs" ? chips : tab === "nations" ? chips + `<p>${t("a_cnt")}</p>` : "");
+  if (tab === "history") ib.innerHTML = `<strong>${t("a_how")}</strong><ul>${["a_how1", "a_how2", "a_how4", "a_how5"].map(k => `<li>${t(k)}</li>`).join("")}</ul>`;
+  else if (ik) ib.innerHTML = t(ik) + (tab === "clubs" ? chips : tab === "nations" ? `<p>${t("a_bub")} <span class="chip k0">${t("b_wc")}</span> <span class="chip k1">${t("b_cc")}</span></p>` : "");
   const q = document.getElementById("q").value.trim().toLowerCase();
   let src = { clubs, nations, wins: winsList, managers, values, transfers, history: events }[tab];
   if (ranked && cont !== "all") src = src.filter(x => contOf(tab, x) === cont).map((x, i) => ({ ...x, rank: i + 1 }));
