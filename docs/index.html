@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMU Rankings</title>
 <meta name="description" content="Unofficial rankings for Football Management Ultra: club trophies, club value, country trophies and wins, national team managers.">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FMU Rankings">
 <meta property="og:title" content="FMU Rankings">
@@ -18,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--display:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--bg:#eef1f5;--ink:#14213d;--mute:#5b6577;--line:#d3d9e3;--row:#fff;--c0:#d64545;--c1:#3b6fd4;--c2:#c99a00;--c3:#2f8f52;--up:#1f9d55;--down:#d64545;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#10151f;--ink:#e8ecf3;--mute:#9aa5b8;--line:#263044;--row:#161d2b;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}
+:root{--display:"Inter",system-ui,"Segoe UI",Roboto,Arial,sans-serif;--bg:#f2f2f2;--ink:#111111;--mute:#666666;--line:#d9d9d9;--row:#fff;--c0:#d64545;--c1:#3b6fd4;--c2:#c99a00;--c3:#2f8f52;--up:#1f9d55;--down:#d64545;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#000000;--ink:#ececec;--mute:#9a9a9a;--line:#2a2a2a;--row:#0f0f0f;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000000;--ink:#ececec;--mute:#9a9a9a;--line:#2a2a2a;--row:#0f0f0f;--c0:#ef6b6b;--c1:#6c99f0;--c2:#e6b830;--c3:#55b87a;--up:#4cc27f;--down:#ef6b6b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif}
 main{max-width:1320px;margin:0 auto;padding:24px 16px 48px}
@@ -87,11 +88,11 @@ details.td summary:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 details.td .dl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
 details.td .chip{margin:0}
 .medal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font:800 1rem var(--display);color:#2b2200;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.m1{background:linear-gradient(145deg,#ffe27a,#e0a800)}.m2{background:linear-gradient(145deg,#f1f3f6,#aab2bd)}.m3{background:linear-gradient(145deg,#f0b27a,#b8692a)}
+.m1{background:linear-gradient(145deg,#ffe27a,#e0a800)}.m2{background:linear-gradient(145deg,#f2f2f2,#b4b4b4)}.m3{background:linear-gradient(145deg,#f0b27a,#b8692a)}
 tr.p1 td{background:color-mix(in srgb,#e0a800 16%,var(--row))}
-tr.p2 td{background:color-mix(in srgb,#aab2bd 18%,var(--row))}
+tr.p2 td{background:color-mix(in srgb,#b4b4b4 18%,var(--row))}
 tr.p3 td{background:color-mix(in srgb,#b8692a 14%,var(--row))}
-tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-shadow:inset 4px 0 #aab2bd}tr.p3 td:first-child{box-shadow:inset 4px 0 #b8692a}
+tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-shadow:inset 4px 0 #b4b4b4}tr.p3 td:first-child{box-shadow:inset 4px 0 #b8692a}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .tools{display:flex;gap:8px;align-items:center}
 .tb{font-size:1.05rem;line-height:1;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--row);color:var(--ink);cursor:pointer}
@@ -114,7 +115,7 @@ tr.p1 td:first-child{box-shadow:inset 4px 0 #e0a800}tr.p2 td:first-child{box-sha
 .lm.rW b{color:var(--up)}.lm.rL b{color:var(--down)}.lm.rD b{color:var(--mute)}
 .form{display:flex;gap:4px;justify-content:center}
 .fp{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#fff}
-.fp.rW{background:var(--up)}.fp.rL{background:var(--down)}.fp.rD{background:#8a93a6}
+.fp.rW{background:var(--up)}.fp.rL{background:var(--down)}.fp.rD{background:#8c8c8c}
 .qrow[hidden],.home[hidden],#totop[hidden],.lb ul[hidden]{display:none}
 .qrow{display:flex;gap:8px;margin-bottom:12px;font-family:system-ui,sans-serif}
 .qrow .tb{white-space:nowrap;font:inherit;font-size:.95rem;font-weight:700;padding:6px 16px;border:2px solid #e0a800;background:rgba(224,168,0,.16);color:var(--ink)}
@@ -265,7 +266,7 @@ section.swap .wrap,section.swap .home,section.swap .about{animation:fadein .28s 
   table.t-clubs tr,table.t-values tr,table.t-nations tr,table.t-wins tr,table.t-managers tr,table.t-transfers tr{display:grid;grid-template-columns:34px 30px minmax(0,1fr) auto;column-gap:10px;row-gap:5px;align-items:center;padding:10px 8px 10px 6px;border-bottom:1px solid var(--line);background:var(--row)}
   table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) td{padding:0;border:0;background:none;text-align:left;min-width:0;display:block;animation:none}
   table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) tr.p1{background:color-mix(in srgb,#e0a800 16%,var(--row));box-shadow:inset 4px 0 #e0a800}
-  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) tr.p2{background:color-mix(in srgb,#aab2bd 18%,var(--row));box-shadow:inset 4px 0 #aab2bd}
+  table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) tr.p2{background:color-mix(in srgb,#b4b4b4 18%,var(--row));box-shadow:inset 4px 0 #b4b4b4}
   table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) tr.p3{background:color-mix(in srgb,#b8692a 14%,var(--row));box-shadow:inset 4px 0 #b8692a}
   table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) tr:is(.p1,.p2,.p3) td:first-child{box-shadow:none}
   table:is(.t-clubs,.t-values,.t-nations,.t-wins,.t-managers,.t-transfers) td.n{text-align:center}
@@ -314,7 +315,7 @@ section.swap .wrap,section.swap .home,section.swap .about{animation:fadein .28s 
   table.t-transfers td.fee{min-width:120px;padding-left:14px;padding-right:14px}
 }
 table.t-history img.ph{width:30px;height:30px}
-img.ph{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#c9d0da}
+img.ph{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#cfcfcf}
 td.fee{font-weight:800;white-space:nowrap;text-align:center}
 td.ssn{white-space:nowrap;font-weight:600}
 .menu button[hidden]{display:none}
@@ -830,7 +831,7 @@ function rowClub0(c) {
     el("td", { className: "tot" }, String(c.total)));
 }
 const money = p => (p / 1e6).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "M";
-const SILH = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#c9d0da"/><circle cx="24" cy="19" r="8.5" fill="#fff"/><path d="M7 44c1-10 8-15 17-15s16 5 17 15z" fill="#fff"/></svg>');
+const SILH = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#cfcfcf"/><circle cx="24" cy="19" r="8.5" fill="#fff"/><path d="M7 44c1-10 8-15 17-15s16 5 17 15z" fill="#fff"/></svg>');
 const playerPic = x => { const i = el("img", { className: "ph", alt: "", loading: "lazy", src: x.pic ? `${BASE}/pics/player_pic2.php?${x.pic}&w=96` : SILH });
   i.onerror = () => { i.onerror = null; i.src = SILH; }; return i; };
 const tClub = c => el("div", { className: "tc" }, logoImg(c), c.country ? flag(c.country) : "", el("span", { className: "nm" }, clubLink0(c)));
